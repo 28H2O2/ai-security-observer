@@ -466,5 +466,18 @@
     "status": "reference",
     "checkedAt": "2026-11-19",
     "notes": "本轮实际读取所列材料；未接入采集器，不表示已复核该机构全部发布。"
+  },
+  {
+    "id": "bitdefender",
+    "name": "Bitdefender Labs",
+    "shortName": "Bitdefender",
+    "url": "https://www.bitdefender.com/en-gb/blog/labs",
+    "endpoint": "https://www.bitdefender.com/en-gb/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign",
+    "method": "manual",
+    "category": "research",
+    "description": "恶意样本与攻击活动的原始调查，区分载荷能力与已确认受害。",
+    "status": "reference",
+    "checkedAt": "2026-11-22",
+    "notes": "本轮实际读取所列原始报告；未接入采集，不代表已复核全部发布。"
   }
 ]

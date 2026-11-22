@@ -1,31 +1,31 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 135,
+  "total": 138,
   "byKind": {
-    "advisory": 44,
-    "incident": 38,
+    "advisory": 46,
+    "incident": 39,
     "research": 53
   },
   "byRisk": {
     "abuse": 20,
-    "attack": 100,
+    "attack": 103,
     "autonomy": 11,
     "failure": 4
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 126
+    "primary": 129
   },
   "withCve": 50,
   "statuses": {
-    "scored": 104,
+    "scored": 107,
     "insufficient_evidence": 16,
     "not_applicable": 15,
     "needs_review": 0
   },
-  "assessed": 135,
+  "assessed": 138,
   "applicability": {
-    "applicable": 120,
+    "applicable": 123,
     "notApplicable": 15,
     "undetermined": 0
   },

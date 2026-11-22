@@ -15,9 +15,9 @@ const audit=read('research/cve-verification-2026-10-23.json');
 const imported=items.filter(item=>item.sourceId==='cve'&&audit.records.some(r=>r.cveId===item.externalId));
 
 test('8条公告与已核验资料对应，保留项目日期、版本和来源，不混入真实事件',()=>{
- assert.equal(items.length,135);assert.equal(imported.length,8);
- assert.equal(items.filter(item=>item.evidence==='primary').length,126);
- assert.equal(items.filter(item=>item.kind==='incident').length,38);
+ assert.equal(items.length,138);assert.equal(imported.length,8);
+ assert.equal(items.filter(item=>item.evidence==='primary').length,129);
+ assert.equal(items.filter(item=>item.kind==='incident').length,39);
  for(const item of imported){
   const evidence=audit.records.find(record=>record.cveId===item.externalId);
   assert.ok(evidence,item.id);assert.equal(item.kind,'advisory');

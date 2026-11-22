@@ -6,9 +6,37 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('11-22 补录区分恶意 Git 元数据、非默认合并与实际投递证据',()=>{
+ const get=id=>items.find(i=>i.id===id);
+ const added=items.filter(i=>i.reviewedAt==='2026-11-22');
+ assert.equal(added.length,3);
+ assert.equal(makeBriefing(items,'2026-11-22','daily').total,0);
+ const config=get('advisory-mcp-git-repository-config-execution');
+ const merge=get('advisory-mcp-git-merge-include-execution');
+ assert.equal(config.originalPublishedAt,'2026-11-11');
+ assert.equal(config.affectedPackages[0].fixedVersion,'2026.11.11');
+ assert.equal(merge.originalPublishedAt,'2026-11-18');
+ assert.equal(merge.affectedPackages[0].fixedVersion,'2026.11.18');
+ assert.match(merge.preconditions.join(' '),/fast_forward_only=false/);
+ for(const item of [config,merge]){
+  assert.equal(item.kind,'advisory');
+  assert.deepEqual(item.cveIds,[]);
+  assert.match(item.preconditions.join(' '),/普通 clone/);
+  assert.equal(item.riskAssessment.activity,'controlled_poc');
+  assert.equal(item.riskAssessment.score,61);
+ }
+ const malware=get('primary-bitdefender-agent-repository-malware');
+ assert.equal(malware.originalPublishedAt,'2026-11-17');
+ assert.equal(malware.kind,'incident');
+ assert.equal(malware.riskAssessment.activity,'observed_attempts');
+ assert.equal(malware.riskAssessment.score,70);
+ assert.match(malware.limitations,/不是受害人数/);
+ assert.ok(added.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
 test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-21');
+ assert.equal(meta.updatedAt,'2026-11-22');
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
  assert.equal(makeBriefing(items,'2026-11-20','daily').total,3);
@@ -38,7 +66,7 @@ test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
 
 test('11-20 保留可选功能、非默认清理、未知入口及对应 CVE 的 KEV 边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(makeBriefing(items,'2026-11-17','daily').total,3);
+ assert.equal(makeBriefing(items,'2026-11-17','daily').total,4);
  const ms=get('research-microsoft-copilot-device-code-phishing');
  assert.equal(ms.kind,'research');
  assert.equal(ms.originalPublishedAt,'2026-11-17');
@@ -251,8 +279,8 @@ test('11-10 更新保留原始披露日期，5 条早于上次审阅的资料按
 
 test('11-11 核验保留旧公告日期、上海 CVE 日期和未完成的外传边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-21');
- assert.equal(makeBriefing(items,'2026-11-11','daily').total,3);
+ assert.equal(meta.updatedAt,'2026-11-22');
+ assert.equal(makeBriefing(items,'2026-11-11','daily').total,4);
  assert.equal(get('advisory-agent-router-mcp-session-subject').originalPublishedAt,'2026-10-07');
  assert.equal(get('advisory-agent-router-mcp-session-subject').riskAssessment.activity,'attack_path');
  const dynatrace=get('cve-2026-123809');

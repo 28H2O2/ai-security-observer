@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-21",
+    "updatedAt": "2026-11-22",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
@@ -63,7 +63,7 @@
       "mode": "daily",
       "start": "2026-11-18",
       "end": "2026-11-18",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -74,6 +74,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-mcp-git-merge-include-execution",
             "cve-2026-130638",
             "cve-2026-133161"
           ]
@@ -89,13 +90,14 @@
       "mode": "daily",
       "start": "2026-11-17",
       "end": "2026-11-17",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
-            "primary-agent-framework-pypi-malware"
+            "primary-agent-framework-pypi-malware",
+            "primary-bitdefender-agent-repository-malware"
           ]
         },
         {
@@ -203,7 +205,7 @@
       "mode": "daily",
       "start": "2026-11-11",
       "end": "2026-11-11",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -214,6 +216,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-mcp-git-repository-config-execution",
             "cve-2026-100307",
             "cve-2026-125926"
           ]
@@ -1903,7 +1906,7 @@
       "mode": "weekly",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "total": 13,
+      "total": 15,
       "sections": [
         {
           "kind": "incident",
@@ -1911,6 +1914,7 @@
           "itemIds": [
             "primary-amazon-cairn-monai-intrusion",
             "primary-agent-framework-pypi-malware",
+            "primary-bitdefender-agent-repository-malware",
             "primary-gtig-exploit-agent-staging"
           ]
         },
@@ -1920,6 +1924,7 @@
           "itemIds": [
             "cve-2026-130901",
             "cve-2026-133195",
+            "advisory-mcp-git-merge-include-execution",
             "cve-2026-130638",
             "cve-2026-133161",
             "cve-2026-126681",
@@ -1942,7 +1947,7 @@
       "mode": "weekly",
       "start": "2026-11-09",
       "end": "2026-11-15",
-      "total": 14,
+      "total": 15,
       "sections": [
         {
           "kind": "incident",
@@ -1959,6 +1964,7 @@
           "itemIds": [
             "cve-2026-129130",
             "cve-2026-110279",
+            "advisory-mcp-git-repository-config-execution",
             "cve-2026-100307",
             "cve-2026-125926",
             "cve-2026-124848",

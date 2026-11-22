@@ -8028,6 +8028,180 @@
       },
       "itemFingerprint": "83c2f81bd0fe788e738afd3f403b8a70702422121306d6fd685b06f34550e8c7",
       "reviewNotes": "自动评估尚未人工复核；需核对权限前提、来源分歧、评测外推及逐维锚点。"
+    },
+    {
+      "itemId": "advisory-mcp-git-repository-config-execution",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 2,
+        "S": 2,
+        "A": 2
+      },
+      "confidence": "high",
+      "evidence": {
+        "I": {
+          "reason": "服务用户权限下命令执行，可接触其环境中的凭据。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "F": {
+          "reason": "需保留恶意 Git 元数据的交付渠道；普通 clone 不满足条件。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "S": {
+          "reason": "限该 MCP Git 服务及列出的版本，未测量部署总数。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "A": {
+          "reason": "公告提供研究复现，不据此认定已在野利用。",
+          "sources": [
+            "s1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2",
+          "label": "维护者公告 GHSA-6hqx-gqrx-c5r2",
+          "locator": "Patched versions / Original report / Attack delivery / Steps to reproduce",
+          "accessedAt": "2026-11-22"
+        }
+      ],
+      "activity": "controlled_poc",
+      "reason": "评估该公告的明确配置执行机制，保留特殊交付和触发前提。",
+      "assessedAt": "2026-11-22",
+      "reviewed": false,
+      "consequences": {
+        "potential": "可按 MCP 服务进程的权限执行命令并接触其可访问的凭据。",
+        "observed": "研究者复现配置执行，维护者发布修复；实际受害未知。"
+      },
+      "itemFingerprint": "83a8e7cb88104e334f704beeb129d65545eb8851ab93ecabc285cd0ed2d7f06d",
+      "reviewNotes": "自动评估尚未人工复核；需复核 F 的交付/授权条件、S 的配置范围及真实投递与成功感染的边界。"
+    },
+    {
+      "itemId": "advisory-mcp-git-merge-include-execution",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 2,
+        "S": 2,
+        "A": 2
+      },
+      "confidence": "high",
+      "evidence": {
+        "I": {
+          "reason": "过滤器命令可在服务用户权限下执行。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "F": {
+          "reason": "需恶意 .git/config、包含文件创建、冲突与显式非快进合并共同满足。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "S": {
+          "reason": "限明确版本和特殊仓库配置；不从容器 root 推定生产权限。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "A": {
+          "reason": "公告给出带对照的容器 PoC，未确认在野利用。",
+          "sources": [
+            "s1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v",
+          "label": "维护者公告 GHSA-9vjp-x34c-xg6v",
+          "locator": "Affected versions / Summary / Proof of concept / Impact / Patch",
+          "accessedAt": "2026-11-22"
+        }
+      ],
+      "activity": "controlled_poc",
+      "reason": "评估该公告的明确配置执行机制，保留特殊交付和触发前提。",
+      "assessedAt": "2026-11-22",
+      "reviewed": false,
+      "consequences": {
+        "potential": "回滚进程可按 MCP 服务用户权限执行攻击者定义的命令。",
+        "observed": "受控容器中触发回滚命令执行；没有生产受害数量。"
+      },
+      "itemFingerprint": "518147f1e8f0b2beac8b685a6a9f002b99dfd8a77ac14f046aa2597830705426",
+      "reviewNotes": "自动评估尚未人工复核；需复核 F 的交付/授权条件、S 的配置范围及真实投递与成功感染的边界。"
+    },
+    {
+      "itemId": "primary-bitdefender-agent-repository-malware",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 3
+      },
+      "confidence": "medium",
+      "evidence": {
+        "I": {
+          "reason": "载荷具备以开发者权限执行代码和收集凭据的能力。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "F": {
+          "reason": "评估项目指令路径：常规仓库阅读可接触载荷，但执行仍依赖助手遵从及授权；钩子路径另有信任条件。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "S": {
+          "reason": "已观察特定仓库内容及配置；目标工具名称不等于多个产品均有漏洞。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "A": {
+          "reason": "原始调查提供 22 个恶意 GitHub 链接及载荷指标，支持实际投递尝试，未证实成功感染。",
+          "sources": [
+            "s1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://www.bitdefender.com/en-gb/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign",
+          "label": "Bitdefender 原始调查与指标列表",
+          "locator": "When a project instruction file becomes a security risk / A second path / What the payload does / Indicators of Compromise",
+          "accessedAt": "2026-11-22"
+        }
+      ],
+      "activity": "observed_attempts",
+      "reason": "评估恶意项目指令投递及其潜在代码执行后果，未把样本能力写成确认失窃。",
+      "assessedAt": "2026-11-22",
+      "reviewed": false,
+      "consequences": {
+        "potential": "载荷可接触开发者凭据，并尝试借令牌权限扩大仓库及软件包污染。",
+        "observed": "发现恶意仓库内容并分析样本；成功执行或失窃人数未披露。"
+      },
+      "itemFingerprint": "ce5c2eef610cabf0827268a2daf5949a678867ea868260ff0bb8bb1025e1d56a",
+      "reviewNotes": "自动评估尚未人工复核；需复核 F 的交付/授权条件、S 的配置范围及真实投递与成功感染的边界。"
     }
   ]
 }

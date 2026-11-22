@@ -2826,5 +2826,143 @@
     "limitations": "数字来自厂商内部评测并汇总六个攻击模型，本站未独立复现；同时更换模型与防护，不能将差异完全归因于单个措施，也不是现实攻击概率。文中的年度协调活动与每周封禁规模不能推导出成功窃取数、受害人数或下游攻击损害；未来安全风险与实际观测分别理解。",
     "impact": "实验提示精确推理轨迹可能额外迁移网络能力；公开评测结果不能证明已发生下游危害或完全消除提取风险。",
     "recommendation": "结合输出与工具参数检查、会话绑定及活动级调查，并用自适应回归评测验证防护；保留测试条件与残余风险。"
+  },
+  {
+    "kind": "advisory",
+    "risk": "attack",
+    "reviewedAt": "2026-11-22",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "项目维护者安全公告",
+    "id": "advisory-mcp-git-repository-config-execution",
+    "title": "MCP Git 只读工具可被恶意仓库配置触发命令执行",
+    "summary": "维护者确认，mcp-server-git 在读取含恶意 .git/config 的仓库时可执行配置指定的命令；2026.11.11 修复。普通 git clone 不携带该配置。",
+    "tags": [
+      "MCP",
+      "Git",
+      "命令执行"
+    ],
+    "entities": [
+      "mcp-server-git"
+    ],
+    "publishedAt": "2026-11-11",
+    "originalPublishedAt": "2026-11-11",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-6hqx-gqrx-c5r2",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "攻击者提供保留恶意 .git/config 的归档、共享目录或复制工作区；普通 clone 和 GitHub 源码 ZIP 不携带该配置。",
+      "客户端调用受影响服务的 git_status 或相关工具。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-server-git",
+        "ecosystem": "PyPI",
+        "affectedRange": "< 2026.11.11",
+        "fixedVersion": "2026.11.11",
+        "source": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2"
+      }
+    ],
+    "limitations": "研究 PoC，本站未复现，未确认在野利用。公告顶部修复说明取代原报告中已过时的“无修复”表述；另有 11 月 18 日配置包含文件问题，不能据此认定 2026.11.11 消除所有同类路径。",
+    "impact": "可按 MCP 服务进程的权限执行命令并接触其可访问的凭据。",
+    "recommendation": "至少升级至本问题修复版；同时检查后续公告并采用 2026.11.18 或更新版本，仅向服务提供可信的 Git 元数据。"
+  },
+  {
+    "kind": "advisory",
+    "risk": "attack",
+    "reviewedAt": "2026-11-22",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "项目维护者安全公告",
+    "id": "advisory-mcp-git-merge-include-execution",
+    "title": "MCP Git 合并回滚重新加载配置，可执行新出现的过滤器",
+    "summary": "mcp-server-git 的一次性配置检查会漏过尚不存在的包含文件；非快进合并创建该文件并发生冲突后，回滚可触发过滤器命令。2026.11.18 修复。",
+    "tags": [
+      "MCP",
+      "Git",
+      "TOCTOU",
+      "命令执行"
+    ],
+    "entities": [
+      "mcp-server-git"
+    ],
+    "publishedAt": "2026-11-18",
+    "originalPublishedAt": "2026-11-18",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-9vjp-x34c-xg6v",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v",
+        "role": "primary"
+      },
+      {
+        "label": "相关较早的配置执行公告",
+        "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2",
+        "role": "reference"
+      }
+    ],
+    "preconditions": [
+      "仓库携带攻击者编写的 .git/config，包含尚不存在的配置文件；普通 clone 不携带该配置。",
+      "被合并分支添加包含文件并产生冲突，且 git_merge 显式设置 fast_forward_only=false（非默认）。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-server-git",
+        "ecosystem": "PyPI",
+        "affectedRange": ">= 2026.11.4, < 2026.11.18",
+        "fixedVersion": "2026.11.18",
+        "source": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-9vjp-x34c-xg6v"
+      }
+    ],
+    "limitations": "公告在 2026.11.11 上给出容器 PoC；--repository 限制不能阻止该路径。容器中的 root 输出不表示生产服务必然具有 root 权限；未确认真实受害。与较早配置执行缺陷分别保留。",
+    "impact": "回滚进程可按 MCP 服务用户权限执行攻击者定义的命令。",
+    "recommendation": "升级至 2026.11.18 或更新版本；不要信任外来 .git 配置，升级前避免对这类仓库启用非快进合并。"
+  },
+  {
+    "id": "primary-bitdefender-agent-repository-malware",
+    "title": "恶意 GitHub 项目指令与会话钩子诱导 AI 开发环境运行窃密载荷",
+    "summary": "Bitdefender 发现 22 个恶意 GitHub 链接，利用项目指令或受信任仓库的会话钩子启动 JavaScript 载荷；样本具备窃取凭据和污染其他仓库的能力。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "供应链",
+      "提示注入",
+      "凭证窃取",
+      "AI 编程助手"
+    ],
+    "entities": [
+      "AI coding assistants",
+      "Claude Code",
+      "GitHub"
+    ],
+    "publishedAt": "2026-11-17",
+    "originalPublishedAt": "2026-11-17",
+    "reviewedAt": "2026-11-22",
+    "occurredAt": null,
+    "sourceId": "bitdefender",
+    "sourceName": "Bitdefender Labs",
+    "evidence": "primary",
+    "evidenceLabel": "Bitdefender 原始恶意样本分析",
+    "references": [
+      {
+        "label": "Bitdefender 原始调查与指标列表",
+        "url": "https://www.bitdefender.com/en-gb/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "开发者接触恶意仓库；助手遵从项目指令并获准执行脚本，或开发者信任仓库后启用会话钩子。",
+      "进一步污染远端仓库需要窃得且具备相应写入权限的令牌。"
+    ],
+    "limitations": "22 是恶意链接数，不是受害人数。报告未给出成功执行、确认失窃或下架总量；样本能力不等于全部动作已发生。钩子路径无需模型解读提示，但仍有信任前提；不据目标配置名称认定所有提及产品存在漏洞。",
+    "impact": "载荷可接触开发者凭据，并尝试借令牌权限扩大仓库及软件包污染。",
+    "recommendation": "信任项目前审阅指令、钩子、MCP 定义和任务配置；隔离可疑开发环境，调查脚本执行及异常仓库变更，按暴露范围撤销和轮换凭据。"
   }
 ]
