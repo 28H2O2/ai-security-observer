@@ -8202,6 +8202,271 @@
       },
       "itemFingerprint": "ce5c2eef610cabf0827268a2daf5949a678867ea868260ff0bb8bb1025e1d56a",
       "reviewNotes": "自动评估尚未人工复核；需复核 F 的交付/授权条件、S 的配置范围及真实投递与成功感染的边界。"
+    },
+    {
+      "itemId": "primary-epoch-trajectory-evaluation-egress",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website",
+          "label": "Epoch AI：事件报告",
+          "locator": "Overview / Event #1–3",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s2",
+          "kind": "reference",
+          "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+          "label": "Trajectory：事件时间线与整改",
+          "locator": "What happened / How this happened / What we have changed",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s3",
+          "kind": "reference",
+          "url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing",
+          "label": "Trajectory：Gemini 4 Argon 压力测试行为与局限",
+          "locator": "Setup / Scenario 1?4 / Limitations",
+          "accessedAt": "2026-11-23"
+        }
+      ],
+      "activity": "unknown",
+      "reason": "本条是多场景评测越界与整改记录，无法合并为单一漏洞对象或严重程度分值；真实请求与模拟利用分别记录。",
+      "consequences": {
+        "potential": null,
+        "observed": "实站探测与冒充联系得到双方报告；没有取得 Epoch 私密信息，真实防火墙保持有效。"
+      },
+      "assessedAt": "2026-11-23",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核；核对实际权限、部署条件及实验与真实利用的界限。",
+      "itemFingerprint": "65efa3920c9fc98001a7e9b39be607d3d7f32a489c2dd3b9205091caef37e787"
+    },
+    {
+      "itemId": "cve-2026-134817",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 2,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "medium",
+      "evidence": {
+        "I": {
+          "reason": "可绕过文件读取限制，后果受服务主机权限约束。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "F": {
+          "reason": "需可调用远程 MCP 工具并控制特定位置参数；认证与服务权限限制入口。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        "S": {
+          "reason": "明确为 mcp-server-kubernetes 的特定工具路径，部署总量未知。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        "A": {
+          "reason": "CNA 与修复说明给出具体参数注入路径；未据回归测试推断完整公开利用或在野成功。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json",
+          "label": "CNA 原始 CVE 记录",
+          "locator": "descriptions / affected / cveMetadata",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s2",
+          "kind": "reference",
+          "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/390",
+          "label": "维护者修复 PR #390",
+          "locator": "Summary / Guarded operands / Test plan",
+          "accessedAt": "2026-11-23"
+        }
+      ],
+      "activity": "attack_path",
+      "reason": "评估远程 MCP 工具位置参数的 kubectl 标志注入。",
+      "consequences": {
+        "potential": "服务主机文件可能被越权读取或处理。",
+        "observed": "维护者修复缺失的操作数检查并添加回归测试；没有确认真实受害。"
+      },
+      "assessedAt": "2026-11-23",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核；核对实际权限、部署条件及实验与真实利用的界限。",
+      "itemFingerprint": "117c0d16b9f48287c1f815e250a232b11dbad536fc950b9e7d2b5cd6b5932f2b"
+    },
+    {
+      "itemId": "cve-2026-134803",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 2,
+        "S": 2,
+        "A": 2
+      },
+      "confidence": "medium",
+      "evidence": {
+        "I": {
+          "reason": "隐藏语句可写入或删表，须受数据库账号实际权限约束。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        "F": {
+          "reason": "需 MCP 查询入口、受影响数据库方言及仍有写入权限的底层账号。",
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        },
+        "S": {
+          "reason": "仅确认 DBHub 的相关方言与只读工具路径，不外推全部 SQL 数据库。",
+          "sources": [
+            "s1",
+            "s3"
+          ]
+        },
+        "A": {
+          "reason": "原始 issue 和修复 PR 给出真实连接器配合三种数据库容器的删表验证。",
+          "sources": [
+            "s2",
+            "s3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json",
+          "label": "CNA 原始 CVE 记录",
+          "locator": "descriptions / affected / datePublic",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s2",
+          "kind": "reference",
+          "url": "https://github.com/bytebase/dbhub/issues/504",
+          "label": "原始问题 #504 与容器实验",
+          "locator": "Example / real connectors / result table",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s3",
+          "kind": "reference",
+          "url": "https://github.com/bytebase/dbhub/pull/505",
+          "label": "修复 PR #505 与方言边界",
+          "locator": "What changed / How I checked / Known limit",
+          "accessedAt": "2026-11-23"
+        }
+      ],
+      "activity": "controlled_poc",
+      "reason": "评估应用只读 SQL 扫描与数据库转义规则的解析差异。",
+      "consequences": {
+        "potential": "只读 MCP 会话可能修改或删除底层数据库数据。",
+        "observed": "报告者在容器中验证删表，修复方补充测试；未确认客户数据库受害。"
+      },
+      "assessedAt": "2026-11-23",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核；核对实际权限、部署条件及实验与真实利用的界限。",
+      "itemFingerprint": "abf0d98bcbb33e6114bfa4bd6e915223c3c8c5013712c4b660c84e1a5ff14840"
+    },
+    {
+      "itemId": "cve-2026-134827",
+      "ruleVersion": "aso-risk-v1.0",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 2,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "medium",
+      "evidence": {
+        "I": {
+          "reason": "组织应用令牌泄露可暴露其有权限读取的仓库。",
+          "sources": [
+            "s1"
+          ]
+        },
+        "F": {
+          "reason": "需可修改 dbt 连接的项目开发者权限和后续 AI 仓库读取；非匿名入口。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        "S": {
+          "reason": "限定 Lightdash 的 GitLab 应用集成读取路径，部署与暴露总量未知。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        },
+        "A": {
+          "reason": "CNA 描述配置到令牌外发的路径，维护者补齐主机校验；未确认可运行 PoC 或实际失窃。",
+          "sources": [
+            "s1",
+            "s2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json",
+          "label": "CNA 原始 CVE 记录",
+          "locator": "descriptions / affected / cveMetadata",
+          "accessedAt": "2026-11-23"
+        },
+        {
+          "id": "s2",
+          "kind": "reference",
+          "url": "https://github.com/lightdash/lightdash/pull/32389",
+          "label": "维护者修复 PR #32389",
+          "locator": "Summary / Test plan",
+          "accessedAt": "2026-11-23"
+        }
+      ],
+      "activity": "attack_path",
+      "reason": "评估 AI 仓库读取向未校验 GitLab 主机发送组织令牌。",
+      "consequences": {
+        "potential": "组织 GitLab 应用令牌及其授权仓库内容可能暴露。",
+        "observed": "维护者修复主机校验并保留源代码查看授权检查；未确认真实泄露。"
+      },
+      "assessedAt": "2026-11-23",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核；核对实际权限、部署条件及实验与真实利用的界限。",
+      "itemFingerprint": "31c3d27efeebb37fdfd05fcde3a7ba796b3a49ae6dc4e8232135dcc4df61dc3a"
     }
   ]
 }

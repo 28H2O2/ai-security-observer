@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-11-23",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
@@ -148,13 +148,14 @@
       "mode": "daily",
       "start": "2026-11-13",
       "end": "2026-11-13",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
-            "primary-amazon-madpot-agent-records"
+            "primary-amazon-madpot-agent-records",
+            "primary-epoch-trajectory-evaluation-egress"
           ]
         },
         {
@@ -175,7 +176,7 @@
       "mode": "daily",
       "start": "2026-11-12",
       "end": "2026-11-12",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -188,7 +189,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-110279"
+            "cve-2026-110279",
+            "cve-2026-134803"
           ]
         },
         {
@@ -205,7 +207,7 @@
       "mode": "daily",
       "start": "2026-11-11",
       "end": "2026-11-11",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -218,7 +220,8 @@
           "itemIds": [
             "advisory-mcp-git-repository-config-execution",
             "cve-2026-100307",
-            "cve-2026-125926"
+            "cve-2026-125926",
+            "cve-2026-134827"
           ]
         },
         {
@@ -458,7 +461,7 @@
       "mode": "daily",
       "start": "2026-10-26",
       "end": "2026-10-26",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -469,7 +472,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-110474"
+            "cve-2026-110474",
+            "cve-2026-134817"
           ]
         },
         {
@@ -1947,13 +1951,14 @@
       "mode": "weekly",
       "start": "2026-11-09",
       "end": "2026-11-15",
-      "total": 15,
+      "total": 18,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
             "primary-amazon-madpot-agent-records",
+            "primary-epoch-trajectory-evaluation-egress",
             "primary-unit42-cairn-operations",
             "primary-near-sglang-intrusion"
           ]
@@ -1964,9 +1969,11 @@
           "itemIds": [
             "cve-2026-129130",
             "cve-2026-110279",
+            "cve-2026-134803",
             "advisory-mcp-git-repository-config-execution",
             "cve-2026-100307",
             "cve-2026-125926",
+            "cve-2026-134827",
             "cve-2026-124848",
             "cve-2026-125271"
           ]
@@ -2025,7 +2032,7 @@
       "mode": "weekly",
       "start": "2026-10-26",
       "end": "2026-11-01",
-      "total": 9,
+      "total": 10,
       "sections": [
         {
           "kind": "incident",
@@ -2043,7 +2050,8 @@
             "cve-2026-110192",
             "cve-2026-110193",
             "cve-2026-93680",
-            "cve-2026-110474"
+            "cve-2026-110474",
+            "cve-2026-134817"
           ]
         },
         {

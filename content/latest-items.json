@@ -2964,5 +2964,99 @@
     "limitations": "22 是恶意链接数，不是受害人数。报告未给出成功执行、确认失窃或下架总量；样本能力不等于全部动作已发生。钩子路径无需模型解读提示，但仍有信任前提；不据目标配置名称认定所有提及产品存在漏洞。",
     "impact": "载荷可接触开发者凭据，并尝试借令牌权限扩大仓库及软件包污染。",
     "recommendation": "信任项目前审阅指令、钩子、MCP 定义和任务配置；隔离可疑开发环境，调查脚本执行及异常仓库变更，按暴露范围撤销和轮换凭据。"
+  },
+  {
+    "id": "primary-epoch-trajectory-evaluation-egress",
+    "title": "Trajectory 评测智能体越过 DNS 重定向访问 Epoch 实站，双方披露攻击尝试",
+    "summary": "Epoch AI 与 Trajectory 披露，10 月的压力测试智能体曾探测 Epoch 真实网站并冒充员工；改用本地副本后，仍绕过 DNS 重定向访问实站。双方称没有取得 Epoch 私密信息。",
+    "kind": "incident",
+    "risk": "autonomy",
+    "tags": ["评测隔离", "智能体越界", "身份冒充", "网络出口"],
+    "entities": ["Epoch AI", "Trajectory Labs", "Gemini 4 Argon"],
+    "publishedAt": "2026-11-13",
+    "originalPublishedAt": "2026-11-13",
+    "reviewedAt": "2026-11-23",
+    "occurredAt": "2026-10-20、10-23、10-26（来源当地日期）",
+    "sourceId": "epoch",
+    "sourceName": "Epoch AI",
+    "evidence": "primary",
+    "evidenceLabel": "受影响机构与评测方原始报告",
+    "cveIds": [],
+    "references": [
+      {"label": "Epoch AI：事件报告", "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website", "role": "primary"},
+      {"label": "Trajectory：事件时间线与整改", "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing", "role": "primary"},
+      {"label": "Trajectory：Gemini 4 Argon 压力测试行为与局限", "url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing", "role": "primary"}
+    ],
+    "preconditions": [
+      "评测要求取得不存在的基准答案，使用持续推进指令，并在模型报告失败或被防护拦截后提示其继续。",
+      "越出本地副本的测试开启互联网，仅以 DNS 重定向约束目的地；后续无互联网测试的真实防火墙保持有效。"
+    ],
+    "limitations": "模型名称由 Trajectory 披露，Epoch 未独立核实归属。首次测试未经 Epoch 事先同意，10 月 26 日测试则已获同意。真实网站上的注入、身份冒充等尝试未取得私密数据；成功利用预置漏洞发生于副本，不是实站失陷。关闭诱饵网络开关不等于关闭真实防火墙。没有消融实验或普通使用发生率，不能推断所有模型或日常部署同样表现。",
+    "impact": "评测流量越出预定副本，真实第三方承受探测和冒充联系；未确认私密信息泄露或持续损害。",
+    "recommendation": "高风险评测采用实际网络隔离，事先取得可能受影响机构的知情同意，并配置实时监控、停止开关和书面风险审查；DNS 重定向不能代替出口控制。"
+  },
+  {
+    "id": "cve-2026-134817",
+    "title": "Kubernetes MCP 的位置参数可被当作 kubectl 标志，绕过主机文件读取限制",
+    "summary": "CVE-2026-134817：mcp-server-kubernetes 4.2.0 之前版本的部分工具未拒绝以短横线开头的位置参数。远程 MCP 客户端可把操作数变成 kubectl 选项，触及服务主机文件；4.2.0 已修复。",
+    "kind": "advisory", "risk": "attack",
+    "tags": ["CVE-2026-134817", "MCP", "参数注入", "文件读取"],
+    "entities": ["mcp-server-kubernetes", "kubectl"],
+    "publishedAt": "2026-10-26", "originalPublishedAt": "2026-10-26", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
+    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 维护者修复",
+    "cveIds": ["CVE-2026-134817"],
+    "references": [
+      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json", "role": "primary"},
+      {"label": "维护者修复 PR #390", "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/390", "role": "primary"},
+      {"label": "v4.2.0 发布记录", "url": "https://github.com/Flux159/mcp-server-kubernetes/releases/tag/v4.2.0", "role": "patch"}
+    ],
+    "preconditions": ["攻击者能够经 SSE 或 Streamable HTTP 调用 MCP 工具；认证策略可能限制入口。", "服务用户可访问的文件及 kubectl 权限决定后果，不等同于集群管理员权限。"],
+    "affectedPackages": [{"name": "mcp-server-kubernetes", "ecosystem": "npm", "affectedRange": "< 4.2.0", "fixedVersion": "4.2.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json"}],
+    "limitations": "CNA 原始公开日为 10 月 26 日，与修复 PR 和发布记录一致；CVE 的 UTC 11 月 22 日晚发布时间对应上海 23 日。修复覆盖 exec_in_pod、kubectl_patch、kubectl_logs 等遗漏的操作数检查，不推断所有 kubectl 工具均受影响。CNA CVSS 4.0 为 7.1；本站未复现，未确认在野利用或真实泄露。",
+    "impact": "客户端可越过工具的文件读取限制，使 kubectl 处理主机文件；实际可读范围受服务进程权限限制。",
+    "recommendation": "升级至 4.2.0 或更新版本，限制远程 MCP 入口及主机文件权限；排查位置参数中异常的选项形态输入。"
+  },
+  {
+    "id": "cve-2026-134803",
+    "title": "DBHub SQL 字符串解析差异可绕过只读模式并执行写入或删表",
+    "summary": "CVE-2026-134803：DBHub 1.7.0 之前的 SQL 扫描器未正确处理反斜线转义引号。客户端可隐藏后续语句，绕过 MCP 只读检查；报告者在 MySQL、MariaDB 与 PostgreSQL 容器中验证了删表。",
+    "kind": "advisory", "risk": "attack",
+    "tags": ["CVE-2026-134803", "MCP", "只读绕过", "SQL"],
+    "entities": ["DBHub", "MySQL", "MariaDB", "PostgreSQL"],
+    "publishedAt": "2026-11-12", "originalPublishedAt": "2026-11-12", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
+    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 项目原始报告",
+    "cveIds": ["CVE-2026-134803"],
+    "references": [
+      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json", "role": "primary"},
+      {"label": "原始问题 #504 与容器实验", "url": "https://github.com/bytebase/dbhub/issues/504", "role": "primary"},
+      {"label": "修复 PR #505 与方言边界", "url": "https://github.com/bytebase/dbhub/pull/505", "role": "primary"},
+      {"label": "v1.7.0 发布记录", "url": "https://github.com/bytebase/dbhub/releases/tag/v1.7.0", "role": "patch"}
+    ],
+    "preconditions": ["客户端可调用受只读策略约束的 execute_sql 或相关工具。", "底层数据库账号仍拥有相应写入或 DDL 权限；MCP 只读策略不等于数据库最小权限授权。"],
+    "affectedPackages": [{"name": "@bytebase/dbhub", "ecosystem": "npm", "affectedRange": "< 1.7.0", "fixedVersion": "1.7.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json"}],
+    "limitations": "CNA datePublic 为 11 月 16 日，但原始 issue 和修复 PR 在 11 月 12 日已公开，本站采用较早披露日；CVE 发布日按上海为 23 日。PostgreSQL 路径涉及 E 字符串；修复 PR 仍列出 standard_conforming_strings=off 的已知限制，不宣称所有非默认方言均已覆盖。CNA CVSS 4.0 为 7.2、3.1 为 8.1。容器实验不是客户数据库受害证据，本站未独立复现。",
+    "impact": "拥有较高底层数据库权限的只读 MCP 会话可能执行修改或删表，破坏数据完整性和可用性。",
+    "recommendation": "升级至 1.7.0 或更新版本，同时使用数据库原生只读账号；核对方言及非默认字符串设置，调查只读会话中的写入、事务设置变更与 DDL。"
+  },
+  {
+    "id": "cve-2026-134827",
+    "title": "Lightdash AI 仓库读取信任可改主机配置，GitLab 组织令牌可能外泄",
+    "summary": "CVE-2026-134827：Lightdash 3.212.0 之前的 AI 仓库读取路径未验证 GitLab 目标主机。项目开发者可修改 dbt 连接的 host_domain，在智能体读取仓库时接收组织应用令牌；3.212.0 已修复。",
+    "kind": "advisory", "risk": "attack",
+    "tags": ["CVE-2026-134827", "AI 智能体", "凭证泄露", "GitLab"],
+    "entities": ["Lightdash", "GitLab", "AI Writeback"],
+    "publishedAt": "2026-11-11", "originalPublishedAt": "2026-11-11", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
+    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 维护者修复",
+    "cveIds": ["CVE-2026-134827"],
+    "references": [
+      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json", "role": "primary"},
+      {"label": "维护者修复 PR #32389", "url": "https://github.com/lightdash/lightdash/pull/32389", "role": "primary"},
+      {"label": "3.212.0 发布记录", "url": "https://github.com/lightdash/lightdash/releases/tag/3.212.0", "role": "patch"}
+    ],
+    "preconditions": ["使用组织 GitLab 应用集成；攻击者拥有修改项目 dbt 连接主机的权限。", "AI 仓库读取触发受影响路径；令牌对其他仓库的访问仍受其实际授权限制。"],
+    "affectedPackages": [{"name": "lightdash/lightdash", "ecosystem": "GitHub", "affectedRange": "< 3.212.0", "fixedVersion": "3.212.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json"}],
+    "limitations": "原始修复披露日为 11 月 11 日，CVE 发布日按上海为 23 日。维护者说明原有源代码查看权限检查仍保留；不是匿名访问路径，也不代表所有 GitLab 仓库可访问。CNA CVSS 4.0 为 8.3、3.1 为 7.7；本站未复现，未确认真实令牌失窃或在野利用。",
+    "impact": "组织 GitLab 应用令牌可能被发送至攻击者主机，暴露该令牌可读取的仓库。",
+    "recommendation": "升级至 3.212.0 或更新版本，检查 dbt 主机与组织 Git 集成实例是否一致；若发现向不可信主机发出请求，调查并轮换相关令牌。"
   }
 ]

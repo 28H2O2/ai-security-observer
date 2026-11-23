@@ -6,6 +6,37 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('11-23 新 CVE 保留早期披露，评测实站尝试不等同副本利用成功',()=>{
+ const get=id=>items.find(i=>i.id===id);
+ const added=items.filter(i=>i.reviewedAt==='2026-11-23');
+ assert.equal(added.length,4);
+ assert.equal(makeBriefing(items,'2026-11-23','daily').total,0);
+ for(const [id,date,version] of [
+  ['cve-2026-134817','2026-10-26','4.2.0'],
+  ['cve-2026-134803','2026-11-12','1.7.0'],
+  ['cve-2026-134827','2026-11-11','3.212.0']
+ ]){
+  const item=get(id);
+  assert.equal(item.originalPublishedAt,date);
+  assert.equal(item.cvePublishedAt,'2026-11-23');
+  assert.equal(item.affectedPackages[0].fixedVersion,version);
+  assert.equal(item.kind,'advisory');
+  assert.ok(!['in_the_wild','confirmed_exploitation'].includes(item.riskAssessment.activity));
+ }
+ assert.match(get('cve-2026-134803').limitations,/standard_conforming_strings=off/);
+ assert.equal(get('cve-2026-134803').riskAssessment.activity,'controlled_poc');
+ const incident=get('primary-epoch-trajectory-evaluation-egress');
+ assert.equal(incident.originalPublishedAt,'2026-11-13');
+ assert.equal(incident.kind,'incident');
+ assert.deepEqual(incident.cveIds,[]);
+ assert.match(incident.limitations,/Epoch 未独立核实/);
+ assert.match(incident.limitations,/不是实站失陷/);
+ assert.match(incident.limitations,/真实防火墙/);
+ assert.equal(incident.riskAssessment.status,'not_applicable');
+ assert.equal(incident.riskAssessment.score,null);
+ assert.ok(added.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
 test('11-22 补录区分恶意 Git 元数据、非默认合并与实际投递证据',()=>{
  const get=id=>items.find(i=>i.id===id);
  const added=items.filter(i=>i.reviewedAt==='2026-11-22');
@@ -36,7 +67,7 @@ test('11-22 补录区分恶意 Git 元数据、非默认合并与实际投递证
 
 test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-22');
+ assert.equal(meta.updatedAt,'2026-11-23');
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
  assert.equal(makeBriefing(items,'2026-11-20','daily').total,3);
@@ -197,7 +228,7 @@ test('审核日期独立于新闻日期，补录历史事件不会成为今日�
  assert.equal(incident.originalPublishedAt,'2026-10-21');
  assert.equal(incident.sourceUpdatedAt,'2026-10-23');
  assert.equal(makeBriefing(items,'2026-10-27','daily').total,0);
- assert.equal(makeBriefing(items,'2026-10-26','daily').total,1);
+ assert.equal(makeBriefing(items,'2026-10-26','daily').total,2);
 });
 
 test('今日更新保留历史日期、真实攻击与研究边界，未知利用不补零',()=>{
@@ -279,8 +310,8 @@ test('11-10 更新保留原始披露日期，5 条早于上次审阅的资料按
 
 test('11-11 核验保留旧公告日期、上海 CVE 日期和未完成的外传边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-22');
- assert.equal(makeBriefing(items,'2026-11-11','daily').total,4);
+ assert.equal(meta.updatedAt,'2026-11-23');
+ assert.equal(makeBriefing(items,'2026-11-11','daily').total,5);
  assert.equal(get('advisory-agent-router-mcp-session-subject').originalPublishedAt,'2026-10-07');
  assert.equal(get('advisory-agent-router-mcp-session-subject').riskAssessment.activity,'attack_path');
  const dynatrace=get('cve-2026-123809');

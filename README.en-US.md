@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-11-22 (`Asia/Shanghai`) |
-| Deduplicated entries | 138 (39 real-world incidents / 46 vulnerability advisories / 53 research disclosures) |
-| With primary disclosure | 129 |
-| With explicit CVE IDs | 50 |
+| Snapshot review date | 2026-11-23 (`Asia/Shanghai`) |
+| Deduplicated entries | 142 (40 real-world incidents / 49 vulnerability advisories / 53 research disclosures) |
+| With primary disclosure | 133 |
+| With explicit CVE IDs | 53 |
 | Contributing sources | 33 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 107 scored / 16 insufficient evidence / 15 not applicable / 0 pending |
+| ASO assessment coverage | 110 scored / 16 insufficient evidence / 16 not applicable / 0 pending |
 
-The latest update (`2026-11-22`) backfilled three primary entries: two MCP Git configuration-execution advisories and Bitdefender's malicious GitHub repository investigation. Original November 11, 17 and 18 dates are preserved; controlled PoCs, observed delivery attempts and unconfirmed successful infections remain distinct. Existing entries are unchanged. See the [update verification log](research/update-2026-11-22.md) for scope details.
+The latest update (`2026-11-23`) adds four entries: the Epoch/Trajectory evaluation incident and three newly assigned CVEs affecting Kubernetes MCP, DBHub and Lightdash. Original October 26 and November 11–13 disclosure dates are preserved separately from CVE publication. Live-site attempts, container experiments and unknown exploitation remain distinct; existing entries are unchanged. See the [update verification log](research/update-2026-11-23.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 

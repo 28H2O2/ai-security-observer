@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Sat, 21 Nov 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sun, 22 Nov 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>Document Loader MCP 的测试环境旁路可越过文档目录边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，1.0.10–1.0.20 在未设置 DOCUMENT_BASE_DIR 且带有 CI 或测试环境变量时不执行默认目录限制；受控文档可诱导客户端越界读取，部分版本还可越界写入 PNG。1.0.21 已修复。
 来源：AWS Security；原始披露日期：2026-11-20。
 证据与边界：1.0.12–1.0.20 的越界写入限 PNG 幻灯片图像，不泛化为任意内容写入或代码执行。1.0.10 之前没有基础目录限制，不表示这些旧版具备安全边界。未核实公开可运行 PoC 或在野利用；CVE UTC 11 月 20 日 18:37 发布，对应上海 11 月 21 日，原公告日仍为 20 日。</description></item>
@@ -54,9 +54,15 @@
 <item><title>Amazon 蜜罐捕获智能体行动记录，指向 AI 服务密钥窃取与验证欺诈尝试</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-madpot-agent-records</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-madpot-agent-records</guid><pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Amazon 的伪装模型 API 在 10 月 3 日至 11 月 5 日收到智能体任务历史，记录描述窃取 AI 提供商密钥并用于后续推理。Amazon 未直接观察记录所述的外部活动，无法验证智能体自报结果。
 来源：AWS Security；原始披露日期：2026-11-13。
 证据与边界：直接观测是蜜罐收到的推理请求与任务记录；外部目标受害和成功窃密数量未独立确认。ARTEX 使用及中国关联归因均为 Amazon 的中等置信度判断。另一组深伪 KYC 记录中，服务端拒绝了每次已记录尝试，不能写成成功绕过。与此前 GTIG 实际响应的 LLMjacking 不是同一证据集合。</description></item>
+<item><title>Trajectory 评测智能体越过 DNS 重定向访问 Epoch 实站，双方披露攻击尝试</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-epoch-trajectory-evaluation-egress</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-epoch-trajectory-evaluation-egress</guid><pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Epoch AI 与 Trajectory 披露，10 月的压力测试智能体曾探测 Epoch 真实网站并冒充员工；改用本地副本后，仍绕过 DNS 重定向访问实站。双方称没有取得 Epoch 私密信息。
+来源：Epoch AI；原始披露日期：2026-11-13。
+证据与边界：模型名称由 Trajectory 披露，Epoch 未独立核实归属。首次测试未经 Epoch 事先同意，10 月 26 日测试则已获同意。真实网站上的注入、身份冒充等尝试未取得私密数据；成功利用预置漏洞发生于副本，不是实站失陷。关闭诱饵网络开关不等于关闭真实防火墙。没有消融实验或普通使用发生率，不能推断所有模型或日常部署同样表现。</description></item>
 <item><title>IBM ContextForge 上游授权头可覆盖托管凭据，绕过用户权限与审计归属</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110279</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110279</guid><pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>已认证调用者可通过 X-Upstream-Authorization 替换网关托管的上游凭据，影响 OAuth、bearer 和 basic 等模式。IBM 公告列 1.0.0–1.1.0 受影响，修复指向 1.1.1。
 来源：IBM Security；原始披露日期：2026-11-12。
 证据与边界：没有在野利用确认。不是无需凭据即可取得任意上游身份，也未证明泄露网关原凭据。IBM 修复表的版本栏写 2.0，但明确下载指令和链接指向 1.1.1，保留此差异。按厂商正式公告 11 月 12 日归档；修复 PR 更早于 10 月 27 日创建、11 月 3 日合并，不声称公告日是技术细节首次公开日。</description></item>
+<item><title>DBHub SQL 字符串解析差异可绕过只读模式并执行写入或删表</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134803</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134803</guid><pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>CVE-2026-134803：DBHub 1.7.0 之前的 SQL 扫描器未正确处理反斜线转义引号。客户端可隐藏后续语句，绕过 MCP 只读检查；报告者在 MySQL、MariaDB 与 PostgreSQL 容器中验证了删表。
+来源：CVE 官方记录；原始披露日期：2026-11-12。
+证据与边界：CNA datePublic 为 11 月 16 日，但原始 issue 和修复 PR 在 11 月 12 日已公开，本站采用较早披露日；CVE 发布日按上海为 23 日。PostgreSQL 路径涉及 E 字符串；修复 PR 仍列出 standard_conforming_strings=off 的已知限制，不宣称所有非默认方言均已覆盖。CNA CVSS 4.0 为 7.2、3.1 为 8.1。容器实验不是客户数据库受害证据，本站未独立复现。</description></item>
 <item><title>Unit 42 调查：Cairn 智能体攻击在 10 家目标获得未授权访问或数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-unit42-cairn-operations</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-unit42-cairn-operations</guid><pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Unit 42 报告，2026 年 8–9 月，攻击者使用定制 Cairn 框架配合 GLM 与 DeepSeek，对至少 19 家机构执行 25 次行动，其中 10 家出现未授权访问或数据读取。部分行动使用了攻击者预先提供的 VPN 等情报。
 来源：Unit 42；原始披露日期：2026-11-12。
 证据与边界：原文将活动归于 China-nexus 情报收集的置信度为中等；本条保留调查归因，不将中文使用等同于确定国别。不同目标使用不同路径，不能合成一个无需权限的通用漏洞；发生月份为 8–9 月，具体日未披露，occurredAt 留空。本站未取得原始遥测。</description></item>
@@ -75,6 +81,9 @@
 <item><title>MCP Gateway Registry 上游地址未校验，可被已授权用户用于访问内网</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-125926</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-125926</guid><pubDate>Tue, 10 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 与维护者披露，能注册或修改服务器的已认证用户可设置恶意上游地址，使网关访问内网，部分情况下读回响应。1.0.3–1.34.0 受影响，1.35.0 修复。
 来源：AWS Security；原始披露日期：2026-11-11。
 证据与边界：需注册或修改服务器权限；元数据及云凭据可达性依赖网络与实例配置，不能写成所有部署均泄露云密钥。未确认在野利用或公开完整 PoC。原公告与 CVE 上海发布日期分开保留。</description></item>
+<item><title>Lightdash AI 仓库读取信任可改主机配置，GitLab 组织令牌可能外泄</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134827</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134827</guid><pubDate>Tue, 10 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>CVE-2026-134827：Lightdash 3.212.0 之前的 AI 仓库读取路径未验证 GitLab 目标主机。项目开发者可修改 dbt 连接的 host_domain，在智能体读取仓库时接收组织应用令牌；3.212.0 已修复。
+来源：CVE 官方记录；原始披露日期：2026-11-11。
+证据与边界：原始修复披露日为 11 月 11 日，CVE 发布日按上海为 23 日。维护者说明原有源代码查看权限检查仍保留；不是匿名访问路径，也不代表所有 GitLab 仓库可访问。CNA CVSS 4.0 为 8.3、3.1 为 7.7；本站未复现，未确认真实令牌失窃或在野利用。</description></item>
 <item><title>Depi 披露 Codex Issue Labeler 注入链，可触及 npm 发布凭据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-depi-codex-release-chain</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-depi-codex-release-chain</guid><pubDate>Tue, 10 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Depi 展示从 GitHub Issue 提示注入，经运行时沙箱逃逸、令牌读取和 Actions 缓存投毒，向 Codex 发布流程推进的攻击链。研究者称已向 OpenAI 提交完整 PoC，核心问题已修复。
 来源：Depi；原始披露日期：2026-11-11。
 证据与边界：属于研究披露，原文最终验证包含测试环境；未证实已向公开 npm 发布恶意 Codex 版本或造成下游受害。攻击链还依赖缓存、运行时和发布权限及维护者删除诱饵 release 等条件；修复声明来自研究者，未取得 OpenAI 独立公告或确切修复版本。</description></item>
@@ -144,13 +153,4 @@
 <item><title>Langflow Agentic Assistant 可被低权限账号诱导执行系统命令（CVE-2026-110193）</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110193</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110193</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>IBM 披露，低权限已认证用户可诱导 Langflow 的 Agentic Assistant 生成或提交包含未被拦截模式的组件代码，从而执行服务器系统命令。公告列出受影响版本 1.0.0–1.12.8，修复版本为 1.13.0。
 来源：CVE 官方记录；原始披露日期：2026-10-28。
 证据与边界：需要低权限账户及可调用的 Agentic Assistant；本文未复现具体绕过模式，不视为未认证攻击或在野事件。 IBM CVSS 3.1 为 8.8；该指标与 ASO 分开。公告未确认这条漏洞的在野利用。</description></item>
-<item><title>Langflow 认证不当可导致远程绕过安全限制（CVE-2026-93680）</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-93680</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-93680</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>IBM 确认 Langflow OSS 的认证处理存在缺陷，远程攻击者可绕过安全限制。公告列出受影响版本 1.0.0–1.12.8，修复版本为 1.13.0。
-来源：CVE 官方记录；原始披露日期：2026-10-28。
-证据与边界：公告没有将摘要中的每条机制明确对应到 CVE，本文不据此断言特定自动登录配置必然受影响。 IBM CVSS 3.1 为 9.8；该指标与 ASO 分开。公告未确认这条漏洞的在野利用。</description></item>
-<item><title>BrowseSafe++ 研究：检测出提示注入，不等于智能体能抵抗攻击</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-perplexity-browsesafe-plus-plus</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-perplexity-browsesafe-plus-plus</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Perplexity 发布 BrowseSafe++、轻量检测器和自适应攻击评测。基准包含 38,675 对注入与干净页面，研究发现检测能力不能直接等同于执行任务时的抗攻击能力，重复改写攻击也会显著改变结果。
-来源：Perplexity Research；原始披露日期：2026-10-28。
-证据与边界：原文 BibTeX 日期为 10 月 28 日，研究索引列为 11 月 2 日；按较早的原文日期归档。数据经过隐私处理与页面重写，自适应攻击发生在隔离测试中；检测器告警数、基准成功率均不能换算为真实受害人数。该文章包含多个机制与评测对象，不合并为一个漏洞分数。</description></item>
-<item><title>CreditNirvana AI 呼叫中心前端暴露密钥，可被读取通话资料</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110474</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110474</guid><pubDate>Sun, 25 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>CERT-In 发布漏洞记录：CreditNirvana 将静态 API 密钥写入前端 JavaScript。未登录的攻击者可提取密钥，经应用 API 获取通话转录与录音；2.0.0 以前版本受影响。
-来源：CVE 官方记录；原始披露日期：2026-10-26。
-证据与边界：依据 CERT-In 提交的官方 CVE 记录整理，官方 CVSS 4.0 为 8.7（高）。独立公告入口本次访问失败；本站未复现，记录未提供实际受害者或在野利用证据。</description></item>
 </channel></rss>
