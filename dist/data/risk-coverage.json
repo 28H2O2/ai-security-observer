@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 142,
+  "total": 161,
   "byKind": {
-    "advisory": 49,
-    "incident": 40,
-    "research": 53
+    "advisory": 61,
+    "incident": 42,
+    "research": 58
   },
   "byRisk": {
-    "abuse": 20,
-    "attack": 106,
+    "abuse": 23,
+    "attack": 122,
     "autonomy": 12,
     "failure": 4
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 133
+    "primary": 152
   },
-  "withCve": 53,
+  "withCve": 65,
   "statuses": {
-    "scored": 110,
-    "insufficient_evidence": 16,
-    "not_applicable": 16,
+    "scored": 125,
+    "insufficient_evidence": 17,
+    "not_applicable": 19,
     "needs_review": 0
   },
-  "assessed": 142,
+  "assessed": 161,
   "applicability": {
-    "applicable": 126,
-    "notApplicable": 16,
+    "applicable": 142,
+    "notApplicable": 19,
     "undetermined": 0
   },
   "pending": [
@@ -176,6 +176,16 @@
       "title": "Junie CLI 文件工具可修改项目目录之外的文件",
       "status": "insufficient_evidence",
       "reason": "具体入口及公开利用证据不足，暂不生成总分。",
+      "missingDimensions": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "itemId": "research-unit42-neural-override",
+      "title": "Unit 42 分析具备模型辅助功能的 Neural Override 样本",
+      "status": "insufficient_evidence",
+      "reason": "已分析的样本支持 Windows 主机潜在损害，但缺少投递条件和实际受害证据，不能给总分。",
       "missingDimensions": [
         "F",
         "A"

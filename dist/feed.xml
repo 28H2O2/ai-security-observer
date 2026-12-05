@@ -2,7 +2,64 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Sun, 22 Nov 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Fri, 04 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Kiro Crew 的默认权限允许同机用户读取会话数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>macOS 与 Linux 上的旧版 Kiro Crew 以过宽权限创建本地数据存储，其他本地用户可能读取代理日志、会话与配置。
+来源：AWS Security；原始披露日期：2026-12-03。
+证据与边界：AWS 明确 Windows 不受影响。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Strands Box 在 macOS 上的目录保护缺陷可能导致沙箱越界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-141517</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-141517</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版 Strands Box 对私有状态目录的路径等价性判断不完整，特定本地授权配置下可能出现沙箱外代码执行。
+来源：AWS Security；原始披露日期：2026-12-02。
+证据与边界：AWS 12 月 3 日的 RSS 更正仍指向同一公告，保留 12 月 2 日 PST 首发日期。适用范围为 macOS。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>AWS HealthOmics MCP 的工作流检查可能在服务主机执行代码</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版服务器在检查不受信任的工作流包时，可能载入该包中的代码，影响 MCP 服务主机。
+来源：AWS Security；原始披露日期：2026-12-02。
+证据与边界：AWS 12 月 3 日更新公告保留原首发日。维护者公告的受影响上限为 0.1.9，与 AWS 的小于 0.1.10 一致。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Unit 42 分析具备模型辅助功能的 Neural Override 样本</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究人员跟踪多个 Windows 木马版本。样本存在模型辅助的决策逻辑及若干可工作的常规恶意功能，工业控制模块未取得。
+来源：Palo Alto Networks Unit 42；原始披露日期：2026-12-02。
+证据与边界：样本含占位或未实现功能。研究团队未取得 SCADA 通信模块，无法验证该能力；未确认工业系统受害或目标已被攻陷。</description></item>
+<item><title>Amazon Q 开发工具对已批准的 MCP 配置校验不完整</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137931</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137931</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Language Servers for AWS 的 MCP 同意检查遗漏部分启动设置，修改配置后可能继续沿用旧授权。
+来源：AWS Security；原始披露日期：2026-12-01。
+证据与边界：AWS 将它列为 CVE-2026-12957 修复后仍存的独立问题。插件版本不能替代运行时版本。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Amazon Q 开发工具的 MCP 批准匹配未同时校验工作区和配置</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137932</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137932</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版运行时的 MCP 授权规则可能把旧批准错误应用于已改变的配置或其他工作区。
+来源：AWS Security；原始披露日期：2026-12-01。
+证据与边界：这是 CVE-2026-12957 修复后的另一项独立缺陷。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Amazon Q 的代码审查工具可能在开发主机执行未经授权的命令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137933</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137933</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>受影响工作区内容可能触发 Amazon Q 代码审查工具的输入处理缺陷，造成开发主机命令执行。
+来源：AWS Security；原始披露日期：2026-12-01。
+证据与边界：AWS 指出 Eclipse 和 Visual Studio 插件未注册受影响工具。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Amazon Q 的 Shell 工具可越过工作区读取文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137934</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137934</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版运行时的边界检查可能漏过工作区链接指向的外部文件，智能体可在缺少预期确认时读取这些文件。
+来源：AWS Security；原始披露日期：2026-12-01。
+证据与边界：修改性、破坏性及可联网命令依然需要批准。内容进入聊天本身并不等于外传。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Amazon Q 的聊天文件工具可能在工作区外创建文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137935</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137935</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版运行时对工作区链接的边界判断不完整，文件工具可在缺少预期确认时越界创建文件。
+来源：AWS Security；原始披露日期：2026-12-01。
+证据与边界：AWS 将它列为 CVE-2026-12958 修复后仍存的独立问题，披露后果限于创建新文件。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Microsoft 在 ISP 入侵中发现与 CyberStrikeAI 关联的基础设施</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-cyberstrikeai-isp</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-cyberstrikeai-isp</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>端点遥测显示，攻击行动在首个恢复出的命令后约 7 分钟查询订户数据，13 分钟内在三台同级服务器上部署了 Web Shell。Microsoft 研判部分操作由 AI 辅助。
+来源：Microsoft Security Blog；原始披露日期：2026-12-01。
+证据与边界：Microsoft 将主案例的部分活动与 AI 辅助关联，未证实完整自主或端到端控制。另有 7 起相似事件，Microsoft 未将其关联到同一控制台或共享基础设施。</description></item>
+<item><title>Strands Agents Tools 跨主机重定向可泄露 API 密钥</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137930</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137930</guid><pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版 HTTP 工具在特定 API 密钥配置下可能把密钥发送给重定向后的其他主机。
+来源：AWS Security；原始披露日期：2026-11-30。
+证据与边界：AWS 将直接后果限定为密钥泄露。旧包已弃用，不再接收更新。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>open-multi-agent 文件工具可能越出默认工作区</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145356</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145356</guid><pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>默认工作区边界检查可被不可信仓库提供的链接误导，导致内置文件工具越界读取或写入。
+来源：CVE 官方记录；原始披露日期：2026-11-28。
+证据与边界：11 月 28 日取 CNA datePublic，维护者 PR 和 1.27.0 发布说明另行核对。维护者说明本项与 CVE-2026-108600 独立。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>SCAN-MCP 研究抽样验证 MCP 单工具与组合风险</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-agent-smith-scan-mcp</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-agent-smith-scan-mcp</guid><pubDate>Wed, 25 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>作者分析 10,121 个 MCP 服务和 90,200 个工具。在抽样的 100 个服务里，150 项报告中的 124 项通过沙箱验证，其中 19 项涉及工具组合。
+来源：arXiv（论文作者）；原始披露日期：2026-11-26。
+证据与边界：全语料共 27,123 项工具报告，只有抽样结果经过这里描述的人工验证。报告条数不能换算为已证实漏洞数或线上受害规模。</description></item>
+<item><title>Argus 研究用 Linux 内核策略约束智能体的越权操作</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-argus-kernel-agent-defense</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-argus-kernel-agent-defense</guid><pubDate>Wed, 25 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究团队在 ORBIT 基准中评估用 eBPF 监控并约束智能体操作的原型，并单列正常任务误报及平台限制。
+来源：arXiv（论文作者）；原始披露日期：2026-11-26。
+证据与边界：论文区分检测和实际拦截，指出 TLS 可观测性及跨进程树多智能体的覆盖限制。未提供生产环境防护率。</description></item>
+<item><title>Kiro Web 的部分模型会把外部内容误当作工具指令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-136267</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-136267</guid><pubDate>Tue, 24 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>在 AWS 披露的受影响模型会话中，不可信内容可触发托管开发环境的命令执行，未出现预期确认提示。
+来源：AWS Security；原始披露日期：2026-11-25。
+证据与边界：AWS 列出 DeepSeek v3.2、GLM-5、MiniMax M2.1、MiniMax M2.5 和 Qwen3-coder-next。CNA 的结束日含 10 月 30 日，公告指当日完成服务端修复，未给出精确切换时间。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Amazon ECS MCP 排障工具遗漏敏感信息脱敏</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135614</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135614</guid><pubDate>Mon, 23 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版排障工具在默认脱敏配置下可能返回任务定义中的容器环境变量值与秘密引用。
+来源：AWS Security；原始披露日期：2026-11-24。
+证据与边界：默认脱敏失效涉及环境变量值和秘密引用，AWS 未称任意秘密值均可读取。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Unit 42 追踪到逾十场借助自主智能体的真实入侵行动</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-unit42-agent-campaigns</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-unit42-agent-campaigns</guid><pubDate>Mon, 23 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Unit 42 在 2026 年 7 至 9 月追踪逾十场攻击，覆盖政府、物流、制造等行业。报告描述了取得初始访问后的数据访问与横向活动。
+来源：Palo Alto Networks Unit 42；原始披露日期：2026-11-24。
+证据与边界：公开报告抽样描述跨行业入侵，具体活动的成功程度各不相同。与其他厂商报告是否有重复受害方尚未确认；十余场是行动数量。</description></item>
+<item><title>Claude Code 预印本发现权限答复可改变后续拒绝规则</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-claude-code-permission-policy-replies</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-claude-code-permission-policy-replies</guid><pubDate>Mon, 23 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在自有环境中观察到，受托回答部分权限提示的一方可影响 Claude Code 的持久授权策略，越过原有拒绝规则。
+来源：arXiv（论文作者）；原始披露日期：2026-11-24。
+证据与边界：作者在自有机器与账号上测试，并在论文中报告 2.1.327 仍可观察到该行为。受影响版本全集、官方修复及在野利用未确认。</description></item>
+<item><title>AgentDojo 实验发现自学习防御策略可能误拒正常请求</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-sed-agentdojo-policy-poisoning</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-sed-agentdojo-policy-poisoning</guid><pubDate>Mon, 23 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>作者在 SED 的 AgentDojo 实验中发现，一次成功的提示注入可能令防御学到过宽的规则。10 次 Nemotron 试验均出现至少一次正常任务被拒。
+来源：arXiv（论文作者）；原始披露日期：2026-11-24。
+证据与边界：主要实验限于 AgentDojo Slack 任务和一种成员管理能力，只评估 SED；部分模型抵抗初始注入。论文页内日期与 arXiv v1 提交日期有别。</description></item>
 <item><title>Document Loader MCP 的测试环境旁路可越过文档目录边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，1.0.10–1.0.20 在未设置 DOCUMENT_BASE_DIR 且带有 CI 或测试环境变量时不执行默认目录限制；受控文档可诱导客户端越界读取，部分版本还可越界写入 PNG。1.0.21 已修复。
 来源：AWS Security；原始披露日期：2026-11-20。
 证据与边界：1.0.12–1.0.20 的越界写入限 PNG 幻灯片图像，不泛化为任意内容写入或代码执行。1.0.10 之前没有基础目录限制，不表示这些旧版具备安全边界。未核实公开可运行 PoC 或在野利用；CVE UTC 11 月 20 日 18:37 发布，对应上海 11 月 21 日，原公告日仍为 20 日。</description></item>
@@ -96,61 +153,4 @@
 <item><title>微软演示改写少量神经元植入智能体后门，触发后可执行命令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-lazarus-weight-backdoor</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-lazarus-weight-backdoor</guid><pubDate>Mon, 09 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>微软研究披露，修改模型权重中少于 10 个休眠神经元即可植入触发行为，无需重新训练。被修改模型在普通评测中表现正常，触发字符串出现后可输出攻击者命令，由智能体按已有权限执行。
 来源：Microsoft Security；原始披露日期：2026-11-10。
 证据与边界：这是研究演示，微软明确表示尚未观察到攻击者将该技术武器化。攻击者必须能修改随后被加载的模型权重，后果取决于智能体获授的工具权限。本次仅核对两篇微软原文，未逐项复核链接 PDF 的模型、样本和成功率，不宣称所有模型或托管服务受影响。</description></item>
-<item><title>NEAR AI 披露 SGLang 漏洞遭利用，旧服务账户和智能体数据被访问</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-near-sglang-intrusion</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-near-sglang-intrusion</guid><pubDate>Sun, 08 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>NEAR AI 称攻击者借 SGLang 远程代码执行进入推理服务器，下载约 100 名用户的账户资料，并访问 18 个旧版智能体的聊天、配置和日志。两名 Cloud 客户的 API 密钥已撤销。
-来源：NEAR AI；原始披露日期：2026-11-09。
-证据与边界：补录 11 月 9 日披露。厂商未给出 CVE、受影响 SGLang 版本、精确入口条件和补丁版本，不与其他 SGLang 问题合并。11 月 8 日在被控服务器上处理的请求可能被观察，包括机密模式请求；这是可能暴露，未证实全部被窃。未发现存储的 Private Chat 对话或上传文件遭访问是厂商调查结论，非本站独立审计。</description></item>
-<item><title>DeepMind 用智能体群搜索提示注入，合成评测显示攻击预算影响防御结果</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-deepmind-adaptive-injection-swarms</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-deepmind-adaptive-injection-swarms</guid><pubDate>Sun, 08 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者以 100 个合成工具场景评估自适应注入，把无关工具调用设为攻击目标。主实验中，即使最稳健的被测模型也会在较高搜索预算下失败；结果衡量指令边界，不代表生产系统入侵率。
-来源：Google DeepMind；原始披露日期：2026-11-09。
-证据与边界：主实验关闭 Gemini 的安全分类器和模型外提示注入防护，攻击目标刻意选择非恶意动作。每场景最多 320 次评估，ARR 是预算内未找到成功攻击的比例，不是现实攻击概率。论文另有保留外部防护的 AgentDojo 对照，不能混用两组结果；本站未复现。</description></item>
-<item><title>ChatGPT 的 HTML 预览沙箱可绕过 Lockdown Mode，聊天记录有外传风险</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-checkpoint-chatgpt-lockdown-bypass</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-checkpoint-chatgpt-lockdown-bypass</guid><pubDate>Wed, 04 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point Research 披露，ChatGPT 代码块的 HTML 预览沙箱允许弹窗，而 window.open 只在外层被改写。预览页创建嵌套 iframe 并调用其 contentWindow.open，即可绕过确认提示和 Lockdown Mode。Classic 客户端不需要用户手势。OpenAI 于 9 月 18 日移除相关沙箱权限。
-来源：Check Point Research；原始披露日期：2026-11-05。
-证据与边界：演示由 Check Point 完成，本站未复现；原文没有报告在野利用或真实受害者。攻击可经恶意提示、恶意 GPT 或共享聊天投递。浏览器中的恶意软件投放和弹窗仍需要用户点击，零点击只见于 Classic 客户端。原文称 OpenAI 已在 9 月 18 日修复并经复测确认，OpenAI 的独立公告本次未读取。</description></item>
-<item><title>SurrealDB MCP 标识符解析不一致，可越过工具限制执行查询</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-surrealdb-mcp-statement-injection</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-surrealdb-mcp-statement-injection</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>SurrealDB 公告指出，MCP 对转义反引号的检查与 SurrealQL 词法规则不一致，特制工具参数可进入原始查询执行。公告列出 4.0.0 以前版本受影响，4.0.0 修复。
-来源：GitHub Advisories；原始披露日期：2026-11-03。
-证据与边界：公告未列 CVE 编号，也未交代所有部署的认证要求。任意查询在 MCP 连接所持权限内执行，不能推断为操作系统命令执行或整个数据库服务未认证失陷；未确认在野利用。</description></item>
-<item><title>Instatic 的 AI/MCP 读取工具缺少对象授权，可读取其他用户草稿</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-121458</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-121458</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>维护者确认，具有 ai.chat 和 content.edit.own 权限的已认证用户可通过 MCP 读取或枚举其他用户的私有草稿。普通 HTTP 接口会拒绝相同访问；0.0.21 已修复。
-来源：GitHub Advisories；原始披露日期：2026-11-03。
-证据与边界：维护者测试 0.0.20，称行为可追溯到 0.0.5；CVE 结构化版本从 0.0.12 起，两者差异未归一化。维护者 CVSS 3.1 为 6.5，CNA CVSS 4.0 为 7.1，分开保留。PoC 使用研究者本地账户和测试数据，未确认在野受害。</description></item>
-<item><title>GitBook 确认基础设施凭据遭未授权访问，要求客户轮换集成密钥</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gitbook-infrastructure-credentials</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gitbook-infrastructure-credentials</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>GitBook 披露一次使用 AI 智能体的定向攻击，攻击者取得部分基础设施凭据。集成令牌、Git Sync 密钥、API 令牌及访客向 Assistant 提交的问题可能被访问；具体攻击入口尚未公开。
-来源：GitBook；原始披露日期：2026-11-03。
-证据与边界：原文记录攻击发生于 11 月 2 日 19:00 CET（上海 11 月 3 日 02:00），11 月 3 日发布通知；保留来源日历日期。AI 参与是厂商的描述，所用模型、入口、实际外传范围和客户数量尚未披露；未发现内容被修改不等于已排除数据读取。</description></item>
-<item><title>英国 NCSC 预警：AI 将加快漏洞利用，关键基础设施需加强韧性</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-ncsc-ai-cni-outlook</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-ncsc-ai-cni-outlook</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>英国 NCSC 发布威胁研判，认为到 2028 年，AI 驱动的恶意软件很可能被用于针对英国关键基础设施的勒索攻击。报告要求组织补齐长期存在的漏洞与安全投入缺口，同时利用 AI 加强防御。
-来源：英国 NCSC；原始披露日期：2026-11-03。
-证据与边界：这是对未来威胁的研判，不是已经发生的具体勒索事件，也不意味着 AI 攻击已导致英国关键基础设施停运。不能把预测概率当作单一漏洞的风险评分。</description></item>
-<item><title>Check Point 分析海鸥越狱包：全局指令会持续向 Codex 输出插入广告</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-haiou-prompt-adware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-haiou-prompt-adware</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point 在攻击者公开服务器上发现 Haiou 工具包，并分析其 Codex 4.5.0 版本。安装器改写全局提示和 Skill，特定问候词触发第三方模型网关广告，影响后续会话输出。
-来源：Check Point Research；原始披露日期：2026-11-03。
-证据与边界：发现工具包被犯罪行为者使用，不证明作者参与犯罪，也不证明该网关窃密。广告触发是研究测试；未披露真实受害总量。Claude Code 版本未含同样广告机制，研究测试中 Sonnet 5 拒绝了载荷，不能扩大为所有工具均受影响。</description></item>
-<item><title>Voluntary Servitude 实验：伪造安全警告可诱导智能体改变推荐</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-voluntary-servitude</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-voluntary-servitude</guid><pubDate>Mon, 02 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Technion 与 Zenity 研究者将虚构风险写成普通评论，使智能体排除合法选项并推荐攻击者目标。论文在六个模型、十类消费服务及四个浏览器智能体上测试，载荷不含直接命令。
-来源：Technion / Zenity；原始披露日期：2026-11-03。
-证据与边界：测量的是选择和推荐，不是实际付款、软件安装或身体伤害。浏览器实验每个智能体每种攻击仅 20 次；防护实验只针对非自适应攻击者，不能据此宣称普遍修复或真实用户受害率。</description></item>
-<item><title>AWS Serverless MCP 路径限制不足，可越界读取或覆盖 JSON 文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-116635</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-116635</guid><pubDate>Sun, 01 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 确认，攻击者影响 MCP 智能体提交的项目名后，可通过路径穿越读取部署目录之外的 JSON；启用写入时还可覆盖文件。awslabs.aws-serverless-mcp-server 0.2.1 已修复。
-来源：AWS Security；原始披露日期：2026-11-02。
-证据与边界：公告时间为 11 月 2 日 13:30 PST（上海 11 月 3 日 05:30）；按来源公告日期归档，CVE 发布日按上海为 11 月 3 日。读取限 JSON；不能将部署元数据覆盖写成任意载荷写入或代码执行。公告未确认在野利用。</description></item>
-<item><title>AWS AI-DLC 旧版追溯报告工具可被制品内容注入浏览器脚本</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-120497</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-120497</guid><pubDate>Sun, 01 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 公告指出，旧 aidlc-traceability 将未经安全处理的制品标题或描述嵌入 HTML，用户打开生成的报告时可执行脚本。修复已在 7 月 3 日的提交 96cf0ea 中完成。
-来源：AWS Security；原始披露日期：2026-11-02。
-证据与边界：11 月 2 日 11:00 PST 公告对应上海 11 月 3 日 03:00，保留来源公告日期；不是 11 月新产生的缺陷。CLI 7 月 16 日已从原仓库移除。公告限定脚本可读取或改写报告及所含本地路径，不能访问其他本地文件或凭据；未确认在野利用。</description></item>
-<item><title>GTIG 调查：失窃模型密钥经转售网关消耗企业付费额度</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gtig-llmjacking-mixers</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gtig-llmjacking-mixers</guid><pubDate>Sun, 01 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>GTIG 与 Mandiant 报告多起 2026 年 LLMjacking 事件。一个使用失窃第三方密钥的转售服务在不足八小时内发起逾 50 万次模型调用，将接近 100 万美元的 token 费用转给受害组织。
-来源：Google Threat Intelligence Group；原始披露日期：2026-11-02。
-证据与边界：费用和调用量是调查方的观测，非本站审计；具体受害组织和该案例发生日期未公开。报告汇总多个入口与行动，不能将每个攻击者的持久化、提权或云服务权限拼成同一事件；关于未来超过挖矿盗用的判断属于预测。</description></item>
-<item><title>MCPhantom 研究：智能体仍会安装已归档且缺少补丁的 MCP 服务</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-glow-mcphantom</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-glow-mcphantom</guid><pubDate>Sun, 01 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Glow Labs 从实际编程会话发现智能体选用已弃用的 MCP 参考服务，并披露其中四项缺陷。Puppeteer 服务存在经提示注入启动任意进程的路径；维护者表示该归档项目不再发布修复。
-来源：Glow Labs；原始披露日期：2026-11-02。
-证据与边界：页面顶部为 11 月 2 日，作者区为 11 月 3 日，保留较早日期并记录差异。98% 是研究者所审查的弃用安装会话内比例，未披露样本总数；下载量不等于受害机器数。真实会话中的弃用安装没有恶意参与者；原文称未观察到漏洞利用，本站未核实公开 PoC。</description></item>
-<item><title>Trigger.dev 确认部分组织的环境变量被未授权访问</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-trigger-env-exposure</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-trigger-env-exposure</guid><pubDate>Sat, 31 Oct 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Trigger.dev 在 11 月 1 日的状态公告中确认，攻击者未授权访问了部分组织的环境变量。平台称已封堵本次攻击使用的利用路径，并向受影响账户所有者发送缓解措施。
-来源：Trigger.dev；原始披露日期：2026-11-01。
-证据与边界：公告时间为 11 月 1 日 22:50 UTC（北京时间 11 月 2 日 06:50），本站保留来源日期。公告未公开漏洞机制、攻击权限、组织数量或具体变量内容；不据此推定 AI 参与攻击，也不认定所有用户受影响。</description></item>
-<item><title>Cursor 扩展市场发现被篡改的 Claude Code 扩展，载荷尝试植入 SSH 后门</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-cursor-claude-extension-compromise</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-cursor-claude-extension-compromise</guid><pubDate>Wed, 28 Oct 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Cursor 确认，其 VS Code 扩展市场一度分发被篡改的 Anthropic.claude-code 2.1.312 与 2.1.313。Windows 和 macOS 载荷收集主机信息、写入 SSH 公钥并设置持久化；这些恶意版本并非 Anthropic 制作。
-来源：Cursor；原始披露日期：2026-10-29。
-证据与边界：公告限定于该市场、版本和时间窗。多数普通权限主机上，SSH 服务启用及隧道步骤会因权限和代码问题失败；不能据此声称所有安装者均被远程接管。受影响主机数未披露，官方其他分发渠道未被认定受影响。</description></item>
-<item><title>Epoch AI 受控实验：开放权重模型利用补丁发布时差读取 Firefox 本地文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-epoch-firefox-patch-gap</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-epoch-firefox-patch-gap</guid><pubDate>Wed, 28 Oct 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Epoch AI 在隔离实验中，让 GLM 5.3 根据公开但尚未送达用户的修复信息构建利用链。研究报告称，对六个 Firefox 版本的测试均实现了访问页面后读取并外传本地文件。
-来源：Epoch AI；原始披露日期：2026-10-29。
-证据与边界：实验针对 9 月 17 日至 10 月 26 日发布的六个版本，使用受控环境与预先提供的资料。利用链还依赖一个当时未公开、已在 Firefox 159.0 修复的漏洞；不能推断现行版本仍可利用，也不是现实受害者记录。约 1,000 美元是环境建立后的单版本边际 API 成本，不是全部研究成本。</description></item>
-<item><title>Langflow 代码生成控制缺陷可导致远程代码执行（CVE-2026-110186）</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110186</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110186</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>IBM 确认 Langflow OSS 对代码生成的控制不当，可使远程攻击者执行任意代码。公告列出受影响版本 1.0.0–1.12.8，修复版本为 1.13.0。
-来源：CVE 官方记录；原始披露日期：2026-10-28。
-证据与边界：公告未给出完整请求链，本文不将 MCP 工具枚举或自动登录细节无条件对应到该编号。 IBM CVSS 3.1 为 9.8；该指标与 ASO 分开。公告未确认这条漏洞的在野利用。</description></item>
-<item><title>Langflow 凭据保护不足可向已认证用户暴露敏感信息（CVE-2026-110192）</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110192</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110192</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>IBM 确认 Langflow OSS 的凭据保护不足，可导致远程已认证攻击者获取敏感信息。公告列出受影响版本 1.0.0–1.12.8，修复版本为 1.13.0。
-来源：CVE 官方记录；原始披露日期：2026-10-28。
-证据与边界：正文明确要求认证；不能因公告摘要中的措辞而将此条标成无需认证，也不能把信息暴露等同于代码执行。 IBM CVSS 3.1 为 6.5；该指标与 ASO 分开。公告未确认这条漏洞的在野利用。</description></item>
-<item><title>Langflow Agentic Assistant 可被低权限账号诱导执行系统命令（CVE-2026-110193）</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110193</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110193</guid><pubDate>Tue, 27 Oct 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>IBM 披露，低权限已认证用户可诱导 Langflow 的 Agentic Assistant 生成或提交包含未被拦截模式的组件代码，从而执行服务器系统命令。公告列出受影响版本 1.0.0–1.12.8，修复版本为 1.13.0。
-来源：CVE 官方记录；原始披露日期：2026-10-28。
-证据与边界：需要低权限账户及可调用的 Agentic Assistant；本文未复现具体绕过模式，不视为未认证攻击或在野事件。 IBM CVSS 3.1 为 8.8；该指标与 ASO 分开。公告未确认这条漏洞的在野利用。</description></item>
 </channel></rss>

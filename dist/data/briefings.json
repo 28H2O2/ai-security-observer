@@ -1,10 +1,225 @@
 {
   "meta": {
-    "updatedAt": "2026-11-23",
+    "updatedAt": "2026-12-05",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
+    {
+      "mode": "daily",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-144226"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-02",
+      "end": "2026-12-02",
+      "total": 3,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-141517",
+            "cve-2026-142134"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-unit42-neural-override"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-01",
+      "end": "2026-12-01",
+      "total": 6,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-microsoft-cyberstrikeai-isp"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-137931",
+            "cve-2026-137932",
+            "cve-2026-137933",
+            "cve-2026-137934",
+            "cve-2026-137935"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-137930"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-145356"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-26",
+      "end": "2026-11-26",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-agent-smith-scan-mcp",
+            "research-argus-kernel-agent-defense"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-25",
+      "end": "2026-11-25",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-136267"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-24",
+      "end": "2026-11-24",
+      "total": 4,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-unit42-agent-campaigns"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-135614"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-claude-code-permission-policy-replies",
+            "research-sed-agentdojo-policy-poisoning"
+          ]
+        }
+      ]
+    },
     {
       "mode": "daily",
       "start": "2026-11-20",
@@ -1906,6 +2121,77 @@
     }
   ],
   "weekly": [
+    {
+      "mode": "weekly",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "total": 11,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-microsoft-cyberstrikeai-isp"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-144226",
+            "cve-2026-141517",
+            "cve-2026-142134",
+            "cve-2026-137931",
+            "cve-2026-137932",
+            "cve-2026-137933",
+            "cve-2026-137934",
+            "cve-2026-137935",
+            "cve-2026-137930"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-unit42-neural-override"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "total": 8,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-unit42-agent-campaigns"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-145356",
+            "cve-2026-136267",
+            "cve-2026-135614"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-agent-smith-scan-mcp",
+            "research-argus-kernel-agent-defense",
+            "research-claude-code-permission-policy-replies",
+            "research-sed-agentdojo-policy-poisoning"
+          ]
+        }
+      ]
+    },
     {
       "mode": "weekly",
       "start": "2026-11-16",

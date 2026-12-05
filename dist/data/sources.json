@@ -479,5 +479,17 @@
     "status": "reference",
     "checkedAt": "2026-11-22",
     "notes": "本轮实际读取所列原始报告；未接入采集，不代表已复核全部发布。"
+  },
+  {
+    "id": "arxiv",
+    "name": "arXiv（论文作者）",
+    "shortName": "arXiv",
+    "url": "https://arxiv.org/",
+    "endpoint": "https://arxiv.org/list/cs.CR/recent",
+    "method": "manual",
+    "category": "research",
+    "description": "跟踪作者公开的 AI 安全预印本，核对版本、实验限制与披露日期。",
+    "status": "manual",
+    "notes": "逐篇核验论文版本与实验材料；预印本不代表已完成同行评审。"
   }
 ]

@@ -136,12 +136,12 @@ test('条目材料变化使旧分数失效，键顺序变化不影响指纹',()=
 test('覆盖清单区分已评分、证据不足、不适用和尚未逐项评估',()=>{
   const coverage=riskCoverage(items);
   assert.deepEqual(coverage,read('dist/data/risk-coverage.json'));
-  assert.equal(coverage.total,142);assert.equal(coverage.withCve,53);
-  assert.equal(coverage.assessed,142);
-  assert.deepEqual(coverage.statuses,{scored:110,insufficient_evidence:16,not_applicable:16,needs_review:0});
-  assert.deepEqual(coverage.applicability,{applicable:126,notApplicable:16,undetermined:0});
-  assert.equal(coverage.pending.length,16);
-  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,16);
+  assert.equal(coverage.total,161);assert.equal(coverage.withCve,65);
+  assert.equal(coverage.assessed,161);
+  assert.deepEqual(coverage.statuses,{scored:125,insufficient_evidence:17,not_applicable:19,needs_review:0});
+  assert.deepEqual(coverage.applicability,{applicable:142,notApplicable:19,undetermined:0});
+  assert.equal(coverage.pending.length,17);
+  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,17);
   assert.ok(dataset.assessments.every(a=>a.reviewed===false));
 });
 
@@ -149,8 +149,9 @@ test('风险排序降序，同分按日期再按 ID，未评分放最后',()=>{
   const result=filterItems(items,{sort:'risk'});
   assert.equal(result[0].id,'pdf-2026-0004');
   assert.equal(result[0].riskAssessment.score,84);
-  for(let index=1;index<110;index++)assert.ok(result[index-1].riskAssessment.score>=result[index].riskAssessment.score);
-  assert.ok(result.slice(110).every(item=>!hasRiskScore(item.riskAssessment)));
+  const scoredCount=items.filter(item=>hasRiskScore(item.riskAssessment)).length;
+  for(let index=1;index<scoredCount;index++)assert.ok(result[index-1].riskAssessment.score>=result[index].riskAssessment.score);
+  assert.ok(result.slice(scoredCount).every(item=>!hasRiskScore(item.riskAssessment)));
   const base=items[0];
   const scored=validateAssessment(example,exampleItem);
   const fixtures=[
@@ -204,11 +205,11 @@ test('0 分仍是有效评分，不与 null 混排',()=>{
 });
 
 test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',()=>{
-  assert.equal(filterItems(items,{assessment:'scored'}).length,110);
-  assert.equal(filterItems(items,{assessment:'pending'}).length,16);
-  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,16);
-  assert.equal(filterItems(items).length,142);
-  assert.equal(filterItems(facts,{assessment:'pending'}).length,142);
+  assert.equal(filterItems(items,{assessment:'scored'}).length,125);
+  assert.equal(filterItems(items,{assessment:'pending'}).length,17);
+  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,19);
+  assert.equal(filterItems(items).length,161);
+  assert.equal(filterItems(facts,{assessment:'pending'}).length,161);
   assert.equal(filterItems(facts,{assessment:'scored'}).length,0);
   assert.match(riskAssessmentMarkup(facts[0]),/待评估/);
   assert.equal(riskBadge(undefined),'');

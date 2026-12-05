@@ -6,6 +6,30 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('12-05 增量保留原始披露日期、版本范围和利用证据',()=>{
+ const get=id=>items.find(item=>item.id===id);
+ const added=items.filter(item=>item.reviewedAt==='2026-12-05');
+ assert.equal(meta.updatedAt,'2026-12-05');
+ assert.equal(added.length,19);
+ assert.equal(makeBriefing(items,'2026-12-05','daily').total,0);
+ assert.ok(added.every(item=>!item.riskAssessment.reviewed&&!item.riskAssessment.stale));
+ for(const [number,fixed] of [[137931,'1.78.0'],[137932,'1.71.0'],[137933,'1.81.0'],[137934,'1.81.0'],[137935,'1.74.0']]){
+  const item=get('cve-2026-'+number);
+  assert.equal(item.kind,'advisory');
+  assert.equal(item.originalPublishedAt,'2026-12-01');
+  assert.equal(item.cvePublishedAt,'2026-12-02');
+  assert.equal(item.affectedPackages[0].fixedVersion,fixed);
+  assert.equal(item.riskAssessment.activity,'attack_path');
+ }
+ const backfill=get('cve-2026-145356');
+ assert.equal(backfill.originalPublishedAt,'2026-11-28');
+ assert.equal(backfill.cvePublishedAt,'2026-12-05');
+ assert.equal(backfill.affectedPackages[0].fixedVersion,'1.27.0');
+ assert.equal(get('primary-microsoft-cyberstrikeai-isp').riskAssessment.activity,'in_the_wild');
+ assert.equal(get('research-claude-code-permission-policy-replies').riskAssessment.activity,'controlled_poc');
+ assert.equal(get('research-unit42-neural-override').riskAssessment.score,null);
+});
+
 test('11-23 新 CVE 保留早期披露，评测实站尝试不等同副本利用成功',()=>{
  const get=id=>items.find(i=>i.id===id);
  const added=items.filter(i=>i.reviewedAt==='2026-11-23');
@@ -67,7 +91,6 @@ test('11-22 补录区分恶意 Git 元数据、非默认合并与实际投递证
 
 test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-23');
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
  assert.equal(makeBriefing(items,'2026-11-20','daily').total,3);
@@ -221,9 +244,9 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
  const latest=filterItems(items)[0];
- assert.equal(latest.id,'cve-2026-130901');
- assert.equal(latest.originalPublishedAt,'2026-11-20');
- assert.equal(latest.reviewedAt,'2026-11-21');
+ assert.equal(latest.id,'cve-2026-144226');
+ assert.equal(latest.originalPublishedAt,'2026-12-03');
+ assert.equal(latest.reviewedAt,'2026-12-05');
  const incident=items.find(i=>i.id==='primary-litellm-release-compromise-october');
  assert.equal(incident.originalPublishedAt,'2026-10-21');
  assert.equal(incident.sourceUpdatedAt,'2026-10-23');
@@ -310,7 +333,6 @@ test('11-10 更新保留原始披露日期，5 条早于上次审阅的资料按
 
 test('11-11 核验保留旧公告日期、上海 CVE 日期和未完成的外传边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(meta.updatedAt,'2026-11-23');
  assert.equal(makeBriefing(items,'2026-11-11','daily').total,5);
  assert.equal(get('advisory-agent-router-mcp-session-subject').originalPublishedAt,'2026-10-07');
  assert.equal(get('advisory-agent-router-mcp-session-subject').riskAssessment.activity,'attack_path');

@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-11-23 (`Asia/Shanghai`) |
-| Deduplicated entries | 142 (40 real-world incidents / 49 vulnerability advisories / 53 research disclosures) |
-| With primary disclosure | 133 |
-| With explicit CVE IDs | 53 |
-| Contributing sources | 33 |
+| Snapshot review date | 2026-12-05 (`Asia/Shanghai`) |
+| Deduplicated entries | 161 (42 real-world incidents / 61 vulnerability advisories / 58 research disclosures) |
+| With primary disclosure | 152 |
+| With explicit CVE IDs | 65 |
+| Contributing sources | 34 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 110 scored / 16 insufficient evidence / 16 not applicable / 0 pending |
+| ASO assessment coverage | 125 scored / 17 insufficient evidence / 19 not applicable / 0 pending |
 
-The latest update (`2026-11-23`) adds four entries: the Epoch/Trajectory evaluation incident and three newly assigned CVEs affecting Kubernetes MCP, DBHub and Lightdash. Original October 26 and November 11–13 disclosure dates are preserved separately from CVE publication. Live-site attempts, container experiments and unknown exploitation remain distinct; existing entries are unchanged. See the [update verification log](research/update-2026-11-23.md).
+The December 5 update adds 19 entries covering real-world intrusion investigations from Microsoft and Unit 42, vulnerability advisories from AWS and open-multi-agent, a malware analysis, and four preprints. CVE publication dates are tracked separately from the earliest traceable disclosure dates. See the [update verification log](research/update-2026-12-05.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 

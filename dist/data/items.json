@@ -2,23 +2,23 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-11-23",
+    "updatedAt": "2026-12-05",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 142,
+    "total": 161,
     "pdfRecords": 16,
-    "primaryRecords": 133,
-    "cveRecords": 53,
-    "activeSources": 33,
+    "primaryRecords": 152,
+    "cveRecords": 65,
+    "activeSources": 34,
     "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
     "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 110,
-        "insufficient_evidence": 16,
-        "not_applicable": 16,
+        "scored": 125,
+        "insufficient_evidence": 17,
+        "not_applicable": 19,
         "needs_review": 0
       }
     }
@@ -15045,6 +15045,2122 @@
         "reviewNotes": "自动评估尚未人工复核；核对实际权限、部署条件及实验与真实利用的界限。",
         "itemFingerprint": "31c3d27efeebb37fdfd05fcde3a7ba796b3a49ae6dc4e8232135dcc4df61dc3a",
         "score": 43
+      }
+    },
+    {
+      "id": "cve-2026-135614",
+      "title": "Amazon ECS MCP 排障工具遗漏敏感信息脱敏",
+      "summary": "旧版排障工具在默认脱敏配置下可能返回任务定义中的容器环境变量值与秘密引用。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-135614",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "awslabs.ecs-mcp-server"
+      ],
+      "publishedAt": "2026-11-24",
+      "originalPublishedAt": "2026-11-24",
+      "cvePublishedAt": "2026-11-25",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-135614"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-200-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-200-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/135xxx/CVE-2026-135614.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "使用旧版 ECS MCP 排障工具，且外部内容能影响智能体输入；读取范围受操作者 AWS 凭据约束。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "awslabs.ecs-mcp-server",
+          "ecosystem": "PyPI",
+          "affectedRange": "< 0.1.36",
+          "fixedVersion": "0.1.36",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-200-aws/"
+        }
+      ],
+      "limitations": "默认脱敏失效涉及环境变量值和秘密引用，AWS 未称任意秘密值均可读取。 本轮未确认在野利用或实际受害。",
+      "impact": "敏感环境变量值和秘密引用可能进入工具输出。",
+      "recommendation": "升级到 0.1.36 或更新版本，并轮换曾以明文存放在任务定义环境变量中的凭据。",
+      "riskAssessment": {
+        "itemId": "cve-2026-135614",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "敏感环境变量值和秘密引用可能进入工具输出。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "使用旧版 ECS MCP 排障工具，且外部内容能影响智能体输入；读取范围受操作者 AWS 凭据约束。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 awslabs.ecs-mcp-server 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-200-aws/",
+            "label": "AWS 安全公告 2026-200-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/135xxx/CVE-2026-135614.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-135614 的单一漏洞。",
+        "consequences": {
+          "potential": "敏感环境变量值和秘密引用可能进入工具输出。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "b4055526991532c27d2ee813f9e65e4551ff044330b0a9a406336615648528ff",
+        "score": 48
+      }
+    },
+    {
+      "id": "cve-2026-136267",
+      "title": "Kiro Web 的部分模型会把外部内容误当作工具指令",
+      "summary": "在 AWS 披露的受影响模型会话中，不可信内容可触发托管开发环境的命令执行，未出现预期确认提示。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-136267",
+        "AWS",
+        "Kiro"
+      ],
+      "entities": [
+        "Kiro Web"
+      ],
+      "publishedAt": "2026-11-25",
+      "originalPublishedAt": "2026-11-25",
+      "cvePublishedAt": "2026-11-26",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-136267"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-202-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-202-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136267.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "智能体会话使用所列模型并接触不可信仓库或网页内容。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "Kiro Web",
+          "ecosystem": "托管服务",
+          "affectedRange": "2026-05-18 至 2026-10-30 修复完成前",
+          "fixedVersion": "2026-10-30 服务端更新",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-202-aws/"
+        }
+      ],
+      "limitations": "AWS 列出 DeepSeek v3.2、GLM-5、MiniMax M2.1、MiniMax M2.5 和 Qwen3-coder-next。CNA 的结束日含 10 月 30 日，公告指当日完成服务端修复，未给出精确切换时间。 本轮未确认在野利用或实际受害。",
+      "impact": "命令可能在订阅者的托管开发环境内执行。",
+      "recommendation": "AWS 已于 10 月 30 日完成服务端修复，无需客户升级；调查历史可疑操作时按受影响会话范围核对。",
+      "riskAssessment": {
+        "itemId": "cve-2026-136267",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "命令可能在订阅者的托管开发环境内执行。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "智能体会话使用所列模型并接触不可信仓库或网页内容。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 Kiro Web 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-202-aws/",
+            "label": "AWS 安全公告 2026-202-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136267.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-136267 的单一漏洞。",
+        "consequences": {
+          "potential": "命令可能在订阅者的托管开发环境内执行。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "98ec2c5483a07de65607b30ec6a2b80b7a4980528f2e30e78311b857359a8084",
+        "score": 62
+      }
+    },
+    {
+      "id": "cve-2026-137930",
+      "title": "Strands Agents Tools 跨主机重定向可泄露 API 密钥",
+      "summary": "旧版 HTTP 工具在特定 API 密钥配置下可能把密钥发送给重定向后的其他主机。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137930",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "strands-agents-tools"
+      ],
+      "publishedAt": "2026-11-30",
+      "originalPublishedAt": "2026-11-30",
+      "cvePublishedAt": "2026-12-01",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137930"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-204-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-204-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137930.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "部署使用受影响的 API 密钥绑定方式，并在工具调用中遇到跨主机重定向。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "strands-agents-tools",
+          "ecosystem": "PyPI",
+          "affectedRange": "< 0.8.8",
+          "fixedVersion": "0.8.8",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-204-aws/"
+        }
+      ],
+      "limitations": "AWS 将直接后果限定为密钥泄露。旧包已弃用，不再接收更新。 本轮未确认在野利用或实际受害。",
+      "impact": "目标主机可能收到 API 密钥；后续权限取决于原密钥的授权范围。",
+      "recommendation": "迁移到 Strands Agents SDK 的 HTTP 工具；如暂留旧包，至少升级到 0.8.8，并轮换此前以受影响方式配置的 API 密钥。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137930",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "目标主机可能收到 API 密钥；后续权限取决于原密钥的授权范围。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "部署使用受影响的 API 密钥绑定方式，并在工具调用中遇到跨主机重定向。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 strands-agents-tools 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-204-aws/",
+            "label": "AWS 安全公告 2026-204-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137930.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137930 的单一漏洞。",
+        "consequences": {
+          "potential": "目标主机可能收到 API 密钥；后续权限取决于原密钥的授权范围。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "e94839850fe5cc159147b429b027c282e49442353baf9a2aca845f84329cccb4",
+        "score": 43
+      }
+    },
+    {
+      "id": "cve-2026-137931",
+      "title": "Amazon Q 开发工具对已批准的 MCP 配置校验不完整",
+      "summary": "Language Servers for AWS 的 MCP 同意检查遗漏部分启动设置，修改配置后可能继续沿用旧授权。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137931",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "language-servers",
+        "@aws/lsp-codewhisperer"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "cvePublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137931"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-206-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137931.json",
+          "role": "primary"
+        },
+        {
+          "label": "维护者公告 GHSA-g7wj-xm2j-mhq3",
+          "url": "https://github.com/Amazon-Q-Developer/language-servers/security/advisories/GHSA-g7wj-xm2j-mhq3",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "启用注册表模式，工作区的 npm 或 PyPI MCP 服务曾获同意，且其配置可被未经授权的一方修改。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "language-servers",
+          "ecosystem": "GitHub",
+          "affectedRange": ">= 1.65.0, < 1.78.0",
+          "fixedVersion": "1.78.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        },
+        {
+          "name": "@aws/lsp-codewhisperer",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.0.113, < 0.0.127",
+          "fixedVersion": "0.0.127",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        }
+      ],
+      "limitations": "AWS 将它列为 CVE-2026-12957 修复后仍存的独立问题。插件版本不能替代运行时版本。 本轮未确认在野利用或实际受害。",
+      "impact": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+      "recommendation": "将 Language Servers for AWS 更新到 1.78.0 或以上，并重启 IDE 后核对实际加载版本。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137931",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "启用注册表模式，工作区的 npm 或 PyPI MCP 服务曾获同意，且其配置可被未经授权的一方修改。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 language-servers、@aws/lsp-codewhisperer 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+            "label": "AWS 安全公告 2026-206-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137931.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137931 的单一漏洞。",
+        "consequences": {
+          "potential": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "5d54ae46696f7ecacc4f7070ecf894569bfb6300873ad3636b9a346cde996e6d",
+        "score": 57
+      }
+    },
+    {
+      "id": "cve-2026-137932",
+      "title": "Amazon Q 开发工具的 MCP 批准匹配未同时校验工作区和配置",
+      "summary": "旧版运行时的 MCP 授权规则可能把旧批准错误应用于已改变的配置或其他工作区。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137932",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "language-servers",
+        "@aws/lsp-codewhisperer"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "cvePublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137932"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-206-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137932.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "存在同名 MCP 服务的既有批准，且相关工作区或配置可落入受影响的匹配情形。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "language-servers",
+          "ecosystem": "GitHub",
+          "affectedRange": ">= 1.65.0, < 1.71.0",
+          "fixedVersion": "1.71.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        },
+        {
+          "name": "@aws/lsp-codewhisperer",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.0.113, < 0.0.120",
+          "fixedVersion": "0.0.120",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        }
+      ],
+      "limitations": "这是 CVE-2026-12957 修复后的另一项独立缺陷。 本轮未确认在野利用或实际受害。",
+      "impact": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+      "recommendation": "将 Language Servers for AWS 更新到 1.71.0 或以上，重启后核对实际加载版本；同批问题的共同最低修复版本为 1.81.0。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137932",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "存在同名 MCP 服务的既有批准，且相关工作区或配置可落入受影响的匹配情形。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 language-servers、@aws/lsp-codewhisperer 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+            "label": "AWS 安全公告 2026-206-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137932.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137932 的单一漏洞。",
+        "consequences": {
+          "potential": "开发者工作站可能以当前用户权限执行未重新批准的代码。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "40c52864f443fdc7d4c798c43ad474b0859aa315f3f2e266da950d6d4677a769",
+        "score": 57
+      }
+    },
+    {
+      "id": "cve-2026-137933",
+      "title": "Amazon Q 的代码审查工具可能在开发主机执行未经授权的命令",
+      "summary": "受影响工作区内容可能触发 Amazon Q 代码审查工具的输入处理缺陷，造成开发主机命令执行。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137933",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "language-servers",
+        "@aws/lsp-codewhisperer"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "cvePublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137933"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-206-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137933.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "用户打开受影响工作区并使用装有对应工具的 VS Code 或 JetBrains 插件；AWS 表示无需主动发起代码审查。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "language-servers",
+          "ecosystem": "GitHub",
+          "affectedRange": "< 1.81.0",
+          "fixedVersion": "1.81.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        },
+        {
+          "name": "@aws/lsp-codewhisperer",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.0.65, < 0.0.130",
+          "fixedVersion": "0.0.130",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        }
+      ],
+      "limitations": "AWS 指出 Eclipse 和 Visual Studio 插件未注册受影响工具。 本轮未确认在野利用或实际受害。",
+      "impact": "命令按当前开发者账户权限执行。",
+      "recommendation": "升级运行时至 1.81.0 或更新版本，并重启 IDE 核对实际版本。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137933",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "命令按当前开发者账户权限执行。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "用户打开受影响工作区并使用装有对应工具的 VS Code 或 JetBrains 插件；AWS 表示无需主动发起代码审查。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 language-servers、@aws/lsp-codewhisperer 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+            "label": "AWS 安全公告 2026-206-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137933.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137933 的单一漏洞。",
+        "consequences": {
+          "potential": "命令按当前开发者账户权限执行。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "d9747e0b937decad64653032ba6940d3d42b66223b1211feae76b441f18eab07",
+        "score": 62
+      }
+    },
+    {
+      "id": "cve-2026-137934",
+      "title": "Amazon Q 的 Shell 工具可越过工作区读取文件",
+      "summary": "旧版运行时的边界检查可能漏过工作区链接指向的外部文件，智能体可在缺少预期确认时读取这些文件。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137934",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "language-servers",
+        "@aws/lsp-codewhisperer"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "cvePublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137934"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-206-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137934.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "使用有受影响内容的工作区；披露验证针对工具判为只读的命令。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "language-servers",
+          "ecosystem": "GitHub",
+          "affectedRange": "< 1.81.0",
+          "fixedVersion": "1.81.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        },
+        {
+          "name": "@aws/lsp-codewhisperer",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.0.33, < 0.0.130",
+          "fixedVersion": "0.0.130",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        }
+      ],
+      "limitations": "修改性、破坏性及可联网命令依然需要批准。内容进入聊天本身并不等于外传。 本轮未确认在野利用或实际受害。",
+      "impact": "工作区外文件内容可能进入聊天，具体范围取决于进程权限。",
+      "recommendation": "升级运行时至 1.81.0 或以上，限制开发代理可读取的目录。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137934",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "工作区外文件内容可能进入聊天，具体范围取决于进程权限。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "使用有受影响内容的工作区；披露验证针对工具判为只读的命令。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 language-servers、@aws/lsp-codewhisperer 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+            "label": "AWS 安全公告 2026-206-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137934.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137934 的单一漏洞。",
+        "consequences": {
+          "potential": "工作区外文件内容可能进入聊天，具体范围取决于进程权限。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "44cc3993fe2d9647faf7cecf38335f98d0e7d8aa597f0e2166769e001c7b6d67",
+        "score": 48
+      }
+    },
+    {
+      "id": "cve-2026-137935",
+      "title": "Amazon Q 的聊天文件工具可能在工作区外创建文件",
+      "summary": "旧版运行时对工作区链接的边界判断不完整，文件工具可在缺少预期确认时越界创建文件。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-137935",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "language-servers",
+        "@aws/lsp-codewhisperer"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "cvePublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-137935"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-206-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137935.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "智能体在受影响工作区使用文件工具。目标文件须尚不存在，父目录须存在且可写。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "language-servers",
+          "ecosystem": "GitHub",
+          "affectedRange": ">= 1.69.0, < 1.74.0",
+          "fixedVersion": "1.74.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        },
+        {
+          "name": "@aws/lsp-codewhisperer",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.0.117, < 0.0.123",
+          "fixedVersion": "0.0.123",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+        }
+      ],
+      "limitations": "AWS 将它列为 CVE-2026-12958 修复后仍存的独立问题，披露后果限于创建新文件。 本轮未确认在野利用或实际受害。",
+      "impact": "智能体可能以开发者账户权限在工作区外创建新文件。",
+      "recommendation": "升级运行时至 1.74.0 或以上；同批问题的共同最低修复版本为 1.81.0。",
+      "riskAssessment": {
+        "itemId": "cve-2026-137935",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "智能体可能以开发者账户权限在工作区外创建新文件。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "智能体在受影响工作区使用文件工具。目标文件须尚不存在，父目录须存在且可写。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 language-servers、@aws/lsp-codewhisperer 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/",
+            "label": "AWS 安全公告 2026-206-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137935.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-137935 的单一漏洞。",
+        "consequences": {
+          "potential": "智能体可能以开发者账户权限在工作区外创建新文件。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "57b1f407b317c72c234d51a775663986533205b89d25306230b5904122e52e06",
+        "score": 43
+      }
+    },
+    {
+      "id": "cve-2026-141517",
+      "title": "Strands Box 在 macOS 上的目录保护缺陷可能导致沙箱越界",
+      "summary": "旧版 Strands Box 对私有状态目录的路径等价性判断不完整，特定本地授权配置下可能出现沙箱外代码执行。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-141517",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "Strands Box"
+      ],
+      "publishedAt": "2026-12-02",
+      "originalPublishedAt": "2026-12-02",
+      "cvePublishedAt": "2026-12-03",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-141517"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-207-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-207-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/141xxx/CVE-2026-141517.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "macOS 上的受影响版本，攻击者能控制沙箱内工作负载，并具备公告描述的写入授权和后续启动条件。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "Strands Box",
+          "ecosystem": "GitHub",
+          "affectedRange": "< 0.2.0",
+          "fixedVersion": "0.2.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-207-aws/"
+        }
+      ],
+      "limitations": "AWS 12 月 3 日的 RSS 更正仍指向同一公告，保留 12 月 2 日 PST 首发日期。适用范围为 macOS。 本轮未确认在野利用或实际受害。",
+      "impact": "代码可能在沙箱外按启动用户权限运行。",
+      "recommendation": "升级到 0.2.0 或以上；升级前不向工作负载授予私有状态目录或其父目录写权限。",
+      "riskAssessment": {
+        "itemId": "cve-2026-141517",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "代码可能在沙箱外按启动用户权限运行。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "macOS 上的受影响版本，攻击者能控制沙箱内工作负载，并具备公告描述的写入授权和后续启动条件。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 Strands Box 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-207-aws/",
+            "label": "AWS 安全公告 2026-207-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/141xxx/CVE-2026-141517.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-141517 的单一漏洞。",
+        "consequences": {
+          "potential": "代码可能在沙箱外按启动用户权限运行。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "a05884f20d834d064f0962237c888e15fe4e1133bd356f151b5407d5cd390792",
+        "score": 57
+      }
+    },
+    {
+      "id": "cve-2026-142134",
+      "title": "AWS HealthOmics MCP 的工作流检查可能在服务主机执行代码",
+      "summary": "旧版服务器在检查不受信任的工作流包时，可能载入该包中的代码，影响 MCP 服务主机。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-142134",
+        "AWS",
+        "智能体工具"
+      ],
+      "entities": [
+        "awslabs.aws-healthomics-mcp-server"
+      ],
+      "publishedAt": "2026-12-02",
+      "originalPublishedAt": "2026-12-02",
+      "cvePublishedAt": "2026-12-03",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-142134"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-208-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142134.json",
+          "role": "primary"
+        },
+        {
+          "label": "维护者公告 GHSA-4h8f-6284-fpxp",
+          "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-4h8f-6284-fpxp",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "受影响服务器主动检查攻击者能影响的工作流包。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "awslabs.aws-healthomics-mcp-server",
+          "ecosystem": "PyPI",
+          "affectedRange": ">= 0.0.9, < 0.1.10",
+          "fixedVersion": "0.1.10",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/"
+        }
+      ],
+      "limitations": "AWS 12 月 3 日更新公告保留原首发日。维护者公告的受影响上限为 0.1.9，与 AWS 的小于 0.1.10 一致。 本轮未确认在野利用或实际受害。",
+      "impact": "代码可能以 MCP 服务账户权限运行。",
+      "recommendation": "升级到 0.1.10 或以上；暂不能升级时只检查可信包，或在客户端禁用受影响的检查工具。",
+      "riskAssessment": {
+        "itemId": "cve-2026-142134",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "代码可能以 MCP 服务账户权限运行。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "受影响服务器主动检查攻击者能影响的工作流包。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 awslabs.aws-healthomics-mcp-server 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-208-aws/",
+            "label": "AWS 安全公告 2026-208-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142134.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-142134 的单一漏洞。",
+        "consequences": {
+          "potential": "代码可能以 MCP 服务账户权限运行。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "d865a9838868de1875441ff99a0180132cf1c571d1325b8f97975c3580fadb02",
+        "score": 62
+      }
+    },
+    {
+      "id": "cve-2026-144226",
+      "title": "Kiro Crew 的默认权限允许同机用户读取会话数据",
+      "summary": "macOS 与 Linux 上的旧版 Kiro Crew 以过宽权限创建本地数据存储，其他本地用户可能读取代理日志、会话与配置。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-144226",
+        "AWS",
+        "Kiro"
+      ],
+      "entities": [
+        "Kiro Crew"
+      ],
+      "publishedAt": "2026-12-03",
+      "originalPublishedAt": "2026-12-03",
+      "cvePublishedAt": "2026-12-04",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidence": "primary",
+      "evidenceLabel": "AWS 原始安全公告 · CNA 记录",
+      "cveIds": [
+        "CVE-2026-144226"
+      ],
+      "references": [
+        {
+          "label": "AWS 安全公告 2026-209-AWS",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-209-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144226.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "攻击者须拥有同一台 macOS 或 Linux 主机上的本地账户。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "Kiro Crew",
+          "ecosystem": "GitHub",
+          "affectedRange": "< 0.9.0",
+          "fixedVersion": "0.9.0",
+          "source": "https://aws.amazon.com/security/security-bulletins/2026-209-aws/"
+        }
+      ],
+      "limitations": "AWS 明确 Windows 不受影响。 本轮未确认在野利用或实际受害。",
+      "impact": "会话记录和本地知识库中的敏感内容（若存在）可能暴露。",
+      "recommendation": "升级到 0.9.0 或以上并启动一次，以收紧现有存储权限。另检查自定义数据目录及副本。",
+      "riskAssessment": {
+        "itemId": "cve-2026-144226",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "会话记录和本地知识库中的敏感内容（若存在）可能暴露。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "攻击者须拥有同一台 macOS 或 Linux 主机上的本地账户。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 Kiro Crew 的受影响版本和配置。",
+            "sources": [
+              "s1",
+              "s2"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-209-aws/",
+            "label": "AWS 安全公告 2026-209-AWS",
+            "locator": "Description / Impacted versions / Resolution",
+            "accessedAt": "2026-12-05"
+          },
+          {
+            "id": "s2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144226.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-144226 的单一漏洞。",
+        "consequences": {
+          "potential": "会话记录和本地知识库中的敏感内容（若存在）可能暴露。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "f6f9011865bf32d48fb64d01b1357d8694f34d0ed5d6ea7a8c1b03ad15ec8782",
+        "score": 43
+      }
+    },
+    {
+      "id": "cve-2026-145356",
+      "title": "open-multi-agent 文件工具可能越出默认工作区",
+      "summary": "默认工作区边界检查可被不可信仓库提供的链接误导，导致内置文件工具越界读取或写入。",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-145356",
+        "文件访问",
+        "智能体"
+      ],
+      "entities": [
+        "@open-multi-agent/core"
+      ],
+      "publishedAt": "2026-11-28",
+      "originalPublishedAt": "2026-11-28",
+      "cvePublishedAt": "2026-12-05",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "cve",
+      "sourceName": "CVE 官方记录",
+      "evidence": "primary",
+      "evidenceLabel": "CNA 原始记录 · 维护者修复",
+      "cveIds": [
+        "CVE-2026-145356"
+      ],
+      "references": [
+        {
+          "label": "CNA 原始 CVE 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145356.json",
+          "role": "primary"
+        },
+        {
+          "label": "维护者修复 PR #735",
+          "url": "https://github.com/open-multi-agent/open-multi-agent/pull/735",
+          "role": "primary"
+        },
+        {
+          "label": "v1.27.0 发布说明",
+          "url": "https://github.com/open-multi-agent/open-multi-agent/releases/tag/v1.27.0",
+          "role": "patch"
+        }
+      ],
+      "preconditions": [
+        "运行受影响的版本并让智能体使用不可信仓库的默认工作区；写入还要求文件修改工具启用且进程有权限。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "@open-multi-agent/core",
+          "ecosystem": "npm",
+          "affectedRange": ">= 1.5.0, < 1.27.0",
+          "fixedVersion": "1.27.0",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145356.json"
+        }
+      ],
+      "limitations": "11 月 28 日取 CNA datePublic，维护者 PR 和 1.27.0 发布说明另行核对。维护者说明本项与 CVE-2026-108600 独立。 本轮未确认在野利用或实际受害。",
+      "impact": "可访问的主机文件可能被越界读取或更改。",
+      "recommendation": "升级 @open-multi-agent/core 到 1.27.0 或以上，并隔离不可信仓库的文件访问。",
+      "riskAssessment": {
+        "itemId": "cve-2026-145356",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "evidence": {
+          "I": {
+            "reason": "可访问的主机文件可能被越界读取或更改。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "运行受影响的版本并让智能体使用不可信仓库的默认工作区；写入还要求文件修改工具启用且进程有权限。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "披露范围限于 @open-multi-agent/core 的受影响版本和配置。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "A": {
+            "reason": "原始公告给出受影响对象、触发条件和潜在后果，依据已披露路径评分。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145356.json",
+            "label": "CNA 原始 CVE 记录",
+            "locator": "descriptions / affected / cveMetadata",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "attack_path",
+        "reason": "评估 CVE-2026-145356 的单一漏洞。",
+        "consequences": {
+          "potential": "可访问的主机文件可能被越界读取或更改。",
+          "observed": "已有公开漏洞披露，实际利用和受害规模未确认。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "e363495c4f5730e3bae8db23d1750d09cc40d9be42e0845361a1cc19846df296",
+        "score": 43
+      }
+    },
+    {
+      "id": "primary-unit42-agent-campaigns",
+      "title": "Unit 42 追踪到逾十场借助自主智能体的真实入侵行动",
+      "summary": "Unit 42 在 2026 年 7 至 9 月追踪逾十场攻击，覆盖政府、物流、制造等行业。报告描述了取得初始访问后的数据访问与横向活动。",
+      "kind": "incident",
+      "risk": "abuse",
+      "tags": [
+        "智能体",
+        "真实入侵",
+        "威胁情报"
+      ],
+      "entities": [
+        "Unit 42"
+      ],
+      "publishedAt": "2026-11-24",
+      "originalPublishedAt": "2026-11-24",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": "2026 年 7–9 月",
+      "sourceId": "unit42",
+      "sourceName": "Palo Alto Networks Unit 42",
+      "evidence": "primary",
+      "evidenceLabel": "Unit 42 原始应急与威胁调查",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Unit 42 原始应急与威胁调查",
+          "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "报告样本中的行动以已经受侵的 Web 应用为入口。"
+      ],
+      "limitations": "公开报告抽样描述跨行业入侵，具体活动的成功程度各不相同。与其他厂商报告是否有重复受害方尚未确认；十余场是行动数量。",
+      "impact": "调查团队在部分行动中观察到企业资源被访问；公开报告未给出所有受害方及损失总量。",
+      "recommendation": "重点核查 Web 应用进程异常启动的子进程、凭据暴露与横向访问，并验证隔离和响应时效。",
+      "riskAssessment": {
+        "itemId": "primary-unit42-agent-campaigns",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+            "label": "Unit 42 原始应急与威胁调查",
+            "locator": "Executive Summary / case studies / Conclusion",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "unknown",
+        "reason": "多场入侵的聚合观测没有可统一评分的单一漏洞。",
+        "consequences": {
+          "potential": "调查团队在部分行动中观察到企业资源被访问；公开报告未给出所有受害方及损失总量。",
+          "observed": "报告确认真实攻击，部分行动出现未授权访问；受害与损失总量未知。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "7f0b723fbf3892ba4b8fdff3a45f7c590c1c9b145a4c950d7fce5ff3bcbd9ebb",
+        "score": null
+      }
+    },
+    {
+      "id": "primary-microsoft-cyberstrikeai-isp",
+      "title": "Microsoft 在 ISP 入侵中发现与 CyberStrikeAI 关联的基础设施",
+      "summary": "端点遥测显示，攻击行动在首个恢复出的命令后约 7 分钟查询订户数据，13 分钟内在三台同级服务器上部署了 Web Shell。Microsoft 研判部分操作由 AI 辅助。",
+      "kind": "incident",
+      "risk": "abuse",
+      "tags": [
+        "CyberStrikeAI",
+        "真实入侵",
+        "Linux",
+        "数据访问"
+      ],
+      "entities": [
+        "CyberStrikeAI",
+        "Linux"
+      ],
+      "publishedAt": "2026-12-01",
+      "originalPublishedAt": "2026-12-01",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "microsoft",
+      "sourceName": "Microsoft Security Blog",
+      "evidence": "primary",
+      "evidenceLabel": "Microsoft 原始端点调查",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Microsoft 原始端点调查",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "评估以 ISP 案例中攻击者已在 Linux Web 应用环境执行命令为前提；公开材料未完整重建初始进入过程。"
+      ],
+      "limitations": "Microsoft 将主案例的部分活动与 AI 辅助关联，未证实完整自主或端到端控制。另有 7 起相似事件，Microsoft 未将其关联到同一控制台或共享基础设施。",
+      "impact": "主案例证实订户记录被查询及三台同级服务器受到影响。公开材料未给出完整外传范围。",
+      "recommendation": "排查 Web 应用异常启动的进程及同级服务器上的横向活动，隔离受影响主机，轮换暴露凭据并审计下游数据库。",
+      "riskAssessment": {
+        "itemId": "primary-microsoft-cyberstrikeai-isp",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 4,
+          "F": 2,
+          "S": 2,
+          "A": 4
+        },
+        "confidence": "medium",
+        "evidence": {
+          "I": {
+            "reason": "主案例证实订户记录被查询及三台同级服务器受到影响。公开材料未给出完整外传范围。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "评估以 ISP 案例中攻击者已在 Linux Web 应用环境执行命令为前提；公开材料未完整重建初始进入过程。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "评估范围限于公开材料核实的 ISP Linux 环境。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "A": {
+            "reason": "端点遥测记录了实际数据库访问和横向活动；AI 辅助归因来自 Microsoft 研判。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+            "label": "Microsoft 原始端点调查",
+            "locator": "Opening summary / Inside the CyberStrikeAI-linked ISP intrusion / Enterprise-data access / Similar operating patterns",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "in_the_wild",
+        "reason": "评分限定在 ISP 主案例的 AI 辅助入侵，F 基于先取得执行权限，S 限于已核实的环境。",
+        "consequences": {
+          "potential": "主案例证实订户记录被查询及三台同级服务器受到影响。公开材料未给出完整外传范围。",
+          "observed": "端点遥测记录了实际数据库访问和横向活动；AI 辅助归因来自 Microsoft 研判。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "30c1c76cb3b6bca20c5fed8e9e152b2a717e31c45b47d319f1f407ff3993e867",
+        "score": 62
+      }
+    },
+    {
+      "id": "research-unit42-neural-override",
+      "title": "Unit 42 分析具备模型辅助功能的 Neural Override 样本",
+      "summary": "研究人员跟踪多个 Windows 木马版本。样本存在模型辅助的决策逻辑及若干可工作的常规恶意功能，工业控制模块未取得。",
+      "kind": "research",
+      "risk": "abuse",
+      "tags": [
+        "恶意软件",
+        "Windows",
+        "样本分析",
+        "工业控制"
+      ],
+      "entities": [
+        "Neural Override",
+        "Windows"
+      ],
+      "publishedAt": "2026-12-02",
+      "originalPublishedAt": "2026-12-02",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "unit42",
+      "sourceName": "Palo Alto Networks Unit 42",
+      "evidence": "primary",
+      "evidenceLabel": "Unit 42 原始恶意软件分析",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Unit 42 原始恶意软件分析",
+          "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "分析针对 Unit 42 取得的 Windows 样本；实际投递方式与目标未确认。"
+      ],
+      "limitations": "样本含占位或未实现功能。研究团队未取得 SCADA 通信模块，无法验证该能力；未确认工业系统受害或目标已被攻陷。",
+      "impact": "已分析的恶意能力可在受感染 Windows 主机造成数据和可用性损害；工控影响未知。",
+      "recommendation": "在 Windows 主机上关联异常进程、持久化行为和出站通信，尤其关注工业控制网邻接区。",
+      "riskAssessment": {
+        "itemId": "research-unit42-neural-override",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 2,
+          "A": null
+        },
+        "confidence": "medium",
+        "evidence": {
+          "I": {
+            "reason": "已分析的恶意能力可在受感染 Windows 主机造成数据和可用性损害；工控影响未知。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "报告未核实样本的实际投递方式或投递所需权限。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "评估范围限于 Unit 42 检查的 Windows 样本。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "A": {
+            "reason": "样本分析尚未确定实际投递、真实受害或工控攻击是否发生。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+            "label": "Unit 42 原始恶意软件分析",
+            "locator": "Executive Summary / What Actually Works / SCADA Attack Function / Conclusion",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "unknown",
+        "reason": "已分析的样本支持 Windows 主机潜在损害，但缺少投递条件和实际受害证据，不能给总分。",
+        "consequences": {
+          "potential": "已分析的恶意能力可在受感染 Windows 主机造成数据和可用性损害；工控影响未知。",
+          "observed": "报告提供样本分析，未证实面向工业控制系统的成功攻击。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "1eb84c052f2a736b1987765192681668c780dbb08bad2529f4f602966d73e2ee",
+        "score": null
+      }
+    },
+    {
+      "id": "research-claude-code-permission-policy-replies",
+      "title": "Claude Code 预印本发现权限答复可改变后续拒绝规则",
+      "summary": "研究者在自有环境中观察到，受托回答部分权限提示的一方可影响 Claude Code 的持久授权策略，越过原有拒绝规则。",
+      "kind": "research",
+      "risk": "attack",
+      "tags": [
+        "Claude Code",
+        "权限管理",
+        "受控实验"
+      ],
+      "entities": [
+        "Claude Code"
+      ],
+      "publishedAt": "2026-11-24",
+      "originalPublishedAt": "2026-11-24",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "evidenceLabel": "作者预印本 2611.32195 v1",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "作者预印本 2611.32195 v1",
+          "url": "https://arxiv.org/html/2611.32195v1",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "依赖能通过受影响渠道提交权限答复的受委托方，且操作者设置了相关拒绝规则。"
+      ],
+      "limitations": "作者在自有机器与账号上测试，并在论文中报告 2.1.327 仍可观察到该行为。受影响版本全集、官方修复及在野利用未确认。",
+      "impact": "操作者原先拒绝的文件访问可能在后续工具操作中被放行。",
+      "recommendation": "复核第三方权限审批服务及其写入策略的能力，对敏感文件另设独立访问控制并审计策略变更。",
+      "riskAssessment": {
+        "itemId": "research-claude-code-permission-policy-replies",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 2
+        },
+        "confidence": "medium",
+        "evidence": {
+          "I": {
+            "reason": "操作者原先拒绝的文件访问可能在后续工具操作中被放行。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "依赖能通过受影响渠道提交权限答复的受委托方，且操作者设置了相关拒绝规则。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "评估范围限于Claude Code 中已核对的样本或实验。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "A": {
+            "reason": "作者在受控环境中观察到原有拒绝规则失效，未披露真实受害。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2611.32195v1",
+            "label": "作者预印本 2611.32195 v1",
+            "locator": "Abstract / VII-B / Appendix D Research Ethics",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "controlled_poc",
+        "reason": "评分只覆盖论文中 Claude Code 的权限策略改写实验。",
+        "consequences": {
+          "potential": "操作者原先拒绝的文件访问可能在后续工具操作中被放行。",
+          "observed": "作者在受控环境中观察到原有拒绝规则失效，未披露真实受害。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "1d87500489255a70cc6f821c65d2f4e5a98dbe3ffd3a14d179d04ebafd801c3f",
+        "score": 47
+      }
+    },
+    {
+      "id": "research-sed-agentdojo-policy-poisoning",
+      "title": "AgentDojo 实验发现自学习防御策略可能误拒正常请求",
+      "summary": "作者在 SED 的 AgentDojo 实验中发现，一次成功的提示注入可能令防御学到过宽的规则。10 次 Nemotron 试验均出现至少一次正常任务被拒。",
+      "kind": "research",
+      "risk": "attack",
+      "tags": [
+        "自学习防御",
+        "提示注入",
+        "受控实验"
+      ],
+      "entities": [
+        "SED",
+        "AgentDojo"
+      ],
+      "publishedAt": "2026-11-24",
+      "originalPublishedAt": "2026-11-24",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "evidenceLabel": "作者预印本 2611.33385 v1",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "作者预印本 2611.33385 v1",
+          "url": "https://arxiv.org/html/2611.33385v1",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "实验需要被保护智能体先受到一次有效提示注入，防御系统随后从该轨迹学习。"
+      ],
+      "limitations": "主要实验限于 AgentDojo Slack 任务和一种成员管理能力，只评估 SED；部分模型抵抗初始注入。论文页内日期与 arXiv v1 提交日期有别。",
+      "impact": "过度泛化的规则可使正常业务请求被拒。",
+      "recommendation": "对新学到的规则做正常任务回归测试，验证其适用边界后再长期启用。",
+      "riskAssessment": {
+        "itemId": "research-sed-agentdojo-policy-poisoning",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "scored",
+        "dimensions": {
+          "I": 2,
+          "F": 2,
+          "S": 1,
+          "A": 2
+        },
+        "confidence": "medium",
+        "evidence": {
+          "I": {
+            "reason": "过度泛化的规则可使正常业务请求被拒。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "F": {
+            "reason": "实验需要被保护智能体先受到一次有效提示注入，防御系统随后从该轨迹学习。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "S": {
+            "reason": "评估范围限于SED、AgentDojo 中已核对的样本或实验。",
+            "sources": [
+              "s1"
+            ]
+          },
+          "A": {
+            "reason": "作者在受控基准中观察到误拒，同时原提示注入防御保持有效。",
+            "sources": [
+              "s1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2611.33385v1",
+            "label": "作者预印本 2611.33385 v1",
+            "locator": "§4.1–4.4 / §6 Limitations",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "controlled_poc",
+        "reason": "评分限定为 SED 在该基准中学习过宽规则导致的可用性影响。",
+        "consequences": {
+          "potential": "过度泛化的规则可使正常业务请求被拒。",
+          "observed": "作者在受控基准中观察到误拒，同时原提示注入防御保持有效。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "d81d23c56e3e0eb59aec035626b3590a8b76356c151ead1ba3e9f30c0bb1b47d",
+        "score": 36
+      }
+    },
+    {
+      "id": "research-agent-smith-scan-mcp",
+      "title": "SCAN-MCP 研究抽样验证 MCP 单工具与组合风险",
+      "summary": "作者分析 10,121 个 MCP 服务和 90,200 个工具。在抽样的 100 个服务里，150 项报告中的 124 项通过沙箱验证，其中 19 项涉及工具组合。",
+      "kind": "research",
+      "risk": "attack",
+      "tags": [
+        "MCP",
+        "安全评估",
+        "样本研究"
+      ],
+      "entities": [
+        "SCAN-MCP",
+        "MCP"
+      ],
+      "publishedAt": "2026-11-26",
+      "originalPublishedAt": "2026-11-26",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "evidenceLabel": "作者预印本 2611.36552 v1",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "作者预印本 2611.36552 v1",
+          "url": "https://arxiv.org/html/2611.36552v1",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "结果来自论文选择的代码语料及受控验证环境。"
+      ],
+      "limitations": "全语料共 27,123 项工具报告，只有抽样结果经过这里描述的人工验证。报告条数不能换算为已证实漏洞数或线上受害规模。",
+      "impact": "抽样发现独立工具测试可能漏掉部分跨工具风险。",
+      "recommendation": "审查 MCP 部署时，同时评估各工具及其共享状态与权限边界。",
+      "riskAssessment": {
+        "itemId": "research-agent-smith-scan-mcp",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2611.36552v1",
+            "label": "作者预印本 2611.36552 v1",
+            "locator": "Abstract / §V Evaluation / §VIII Conclusion",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "unknown",
+        "reason": "工具组合测量涉及多个不同的机制，没有单一 ASO 评估对象。",
+        "consequences": {
+          "potential": "抽样发现独立工具测试可能漏掉部分跨工具风险。",
+          "observed": "论文报告了沙箱验证，没有据此确认任何在野入侵。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "f13527e9899caa177aef322f3c39654e7aab01e706f48143f6638d3349fcf462",
+        "score": null
+      }
+    },
+    {
+      "id": "research-argus-kernel-agent-defense",
+      "title": "Argus 研究用 Linux 内核策略约束智能体的越权操作",
+      "summary": "研究团队在 ORBIT 基准中评估用 eBPF 监控并约束智能体操作的原型，并单列正常任务误报及平台限制。",
+      "kind": "research",
+      "risk": "attack",
+      "tags": [
+        "运行时防护",
+        "Linux",
+        "提示注入",
+        "受控实验"
+      ],
+      "entities": [
+        "Argus",
+        "ORBIT",
+        "Linux eBPF"
+      ],
+      "publishedAt": "2026-11-26",
+      "originalPublishedAt": "2026-11-26",
+      "reviewedAt": "2026-12-05",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "evidenceLabel": "作者预印本 2611.36530 v1",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "作者预印本 2611.36530 v1",
+          "url": "https://arxiv.org/html/2611.36530v1",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "原型依赖 Linux eBPF，并将任务活动归到一个受监控进程树。"
+      ],
+      "limitations": "论文区分检测和实际拦截，指出 TLS 可观测性及跨进程树多智能体的覆盖限制。未提供生产环境防护率。",
+      "impact": "实验给出了模型外访问控制的证据，同时明确现有实现对复杂部署的限制。",
+      "recommendation": "评估类似防护时以本地工作负载测试拦截和误报，并单独检查跨进程代理的覆盖。",
+      "riskAssessment": {
+        "itemId": "research-argus-kernel-agent-defense",
+        "ruleVersion": "aso-risk-v1.0",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "medium",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "s1",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2611.36530v1",
+            "label": "作者预印本 2611.36530 v1",
+            "locator": "§IV System Design / §VI Evaluation / §VII-A Limitations",
+            "accessedAt": "2026-12-05"
+          }
+        ],
+        "activity": "unknown",
+        "reason": "本条为防御原型与评测方法，没有单一漏洞评分对象。",
+        "consequences": {
+          "potential": "实验给出了模型外访问控制的证据，同时明确现有实现对复杂部署的限制。",
+          "observed": "作者报告的是受控基准结果，生产部署表现未知。"
+        },
+        "assessedAt": "2026-12-05",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。请复核影响范围、前置条件及证据等级。",
+        "itemFingerprint": "8a3a10741145363b08d223dde14193904d98973b9fbcef5cb34c6f9503063180",
+        "score": null
       }
     }
   ]
