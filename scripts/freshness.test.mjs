@@ -6,12 +6,32 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('12-06 区分确认失陷、被拦截的探测和受控研究，保留补录条目日期',()=>{
+ const added=items.filter(item=>item.reviewedAt==='2026-12-06');
+ assert.equal(added.length,5);
+ const get=id=>added.find(item=>item.id===id);
+ const pipedream=get('primary-pipedream-connector-credentials-compromise');
+ assert.equal(pipedream.occurredAt,'2026-12-03');
+ assert.equal(pipedream.originalPublishedAt,'2026-12-04');
+ assert.equal(pipedream.sourceUpdatedAt,'2026-12-05');
+ assert.equal(pipedream.riskAssessment.activity,'confirmed_exploitation');
+ assert.equal(get('primary-perplexity-cairn-credential-probing').riskAssessment.activity,'observed_attempts');
+ assert.equal(get('research-openai-anthropic-cryptography-joint-statement').riskAssessment.score,null);
+ const copilot=get('cve-2026-78501');
+ assert.equal(copilot.originalPublishedAt,'2026-09-17');
+ assert.equal(copilot.cvePublishedAt,'2026-09-18');
+ assert.equal(copilot.riskAssessment.activity,'controlled_poc');
+ const markdownify=get('cve-2026-145358');
+ assert.equal(markdownify.originalPublishedAt,'2026-11-28');
+ assert.equal(markdownify.cvePublishedAt,'2026-12-05');
+ assert.equal(markdownify.affectedPackages[0].fixedVersion,'2.0.0');
+ assert.ok(added.every(item=>!item.riskAssessment.reviewed&&!item.riskAssessment.stale));
+});
+
 test('12-05 增量保留原始披露日期、版本范围和利用证据',()=>{
  const get=id=>items.find(item=>item.id===id);
  const added=items.filter(item=>item.reviewedAt==='2026-12-05');
- assert.equal(meta.updatedAt,'2026-12-05');
  assert.equal(added.length,19);
- assert.equal(makeBriefing(items,'2026-12-05','daily').total,0);
  assert.ok(added.every(item=>!item.riskAssessment.reviewed&&!item.riskAssessment.stale));
  for(const [number,fixed] of [[137931,'1.78.0'],[137932,'1.71.0'],[137933,'1.81.0'],[137934,'1.81.0'],[137935,'1.74.0']]){
   const item=get('cve-2026-'+number);
@@ -244,9 +264,11 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
  const latest=filterItems(items)[0];
- assert.equal(latest.id,'cve-2026-144226');
- assert.equal(latest.originalPublishedAt,'2026-12-03');
- assert.equal(latest.reviewedAt,'2026-12-05');
+ assert.equal(latest.id,'research-openai-anthropic-cryptography-joint-statement');
+ assert.equal(latest.originalPublishedAt,'2026-12-05');
+ assert.equal(latest.reviewedAt,'2026-12-06');
+ assert.equal(makeBriefing(items,'2026-12-05','daily').total,1);
+ assert.equal(makeBriefing(items,'2026-12-06','daily').total,0);
  const incident=items.find(i=>i.id==='primary-litellm-release-compromise-october');
  assert.equal(incident.originalPublishedAt,'2026-10-21');
  assert.equal(incident.sourceUpdatedAt,'2026-10-23');

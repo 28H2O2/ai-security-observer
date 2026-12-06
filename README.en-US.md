@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-05 (`Asia/Shanghai`) |
-| Deduplicated entries | 161 (42 real-world incidents / 61 vulnerability advisories / 58 research disclosures) |
-| With primary disclosure | 152 |
-| With explicit CVE IDs | 65 |
-| Contributing sources | 34 |
+| Snapshot review date | 2026-12-06 (`Asia/Shanghai`) |
+| Deduplicated entries | 166 (44 real-world incidents / 63 vulnerability advisories / 59 research disclosures) |
+| With primary disclosure | 157 |
+| With explicit CVE IDs | 67 |
+| Contributing sources | 35 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 125 scored / 17 insufficient evidence / 19 not applicable / 0 pending |
+| ASO assessment coverage | 127 scored / 20 insufficient evidence / 19 not applicable / 0 pending |
 
-The December 5 update adds 19 entries covering real-world intrusion investigations from Microsoft and Unit 42, vulnerability advisories from AWS and open-multi-agent, a malware analysis, and four preprints. CVE publication dates are tracked separately from the earliest traceable disclosure dates. See the [update verification log](research/update-2026-12-05.md).
+The December 6 update adds five entries covering the Pipedream credential compromise, blocked credential probing against Perplexity, two vulnerability advisories, and a joint cryptography statement from OpenAI and Anthropic. CVE publication dates are tracked separately from the earliest traceable disclosure dates. See the [update verification log](research/update-2026-12-06.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 

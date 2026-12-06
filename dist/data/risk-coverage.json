@@ -1,31 +1,31 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 161,
+  "total": 166,
   "byKind": {
-    "advisory": 61,
-    "incident": 42,
-    "research": 58
+    "advisory": 63,
+    "incident": 44,
+    "research": 59
   },
   "byRisk": {
-    "abuse": 23,
-    "attack": 122,
+    "abuse": 25,
+    "attack": 125,
     "autonomy": 12,
     "failure": 4
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 152
+    "primary": 157
   },
-  "withCve": 65,
+  "withCve": 67,
   "statuses": {
-    "scored": 125,
-    "insufficient_evidence": 17,
+    "scored": 127,
+    "insufficient_evidence": 20,
     "not_applicable": 19,
     "needs_review": 0
   },
-  "assessed": 161,
+  "assessed": 166,
   "applicability": {
-    "applicable": 142,
+    "applicable": 147,
     "notApplicable": 19,
     "undetermined": 0
   },
@@ -189,6 +189,37 @@
       "missingDimensions": [
         "F",
         "A"
+      ]
+    },
+    {
+      "itemId": "research-openai-anthropic-cryptography-joint-statement",
+      "title": "OpenAI 与 Anthropic 披露未发布模型测试发现密码学弱点",
+      "status": "insufficient_evidence",
+      "reason": "联合声明确认报告了发现，公开材料无法界定单一弱点的技术后果、利用条件和范围。",
+      "missingDimensions": [
+        "I",
+        "F",
+        "S",
+        "A"
+      ]
+    },
+    {
+      "itemId": "primary-pipedream-connector-credentials-compromise",
+      "title": "Pipedream 工作区失陷，Perplexity 停用受影响的连接器",
+      "status": "insufficient_evidence",
+      "reason": "以工作区邀请漏洞导致的凭据外泄为评估对象，入口的完整利用条件未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-perplexity-cairn-credential-probing",
+      "title": "Perplexity 拦截针对云服务凭据的 Cairn 智能体探测",
+      "status": "insufficient_evidence",
+      "reason": "评估对象是 Perplexity 遭遇的真实攻击尝试，成功利用路径和相应后果未知。",
+      "missingDimensions": [
+        "I",
+        "F"
       ]
     }
   ]

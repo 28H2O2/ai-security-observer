@@ -491,5 +491,18 @@
     "description": "跟踪作者公开的 AI 安全预印本，核对版本、实验限制与披露日期。",
     "status": "manual",
     "notes": "逐篇核验论文版本与实验材料；预印本不代表已完成同行评审。"
+  },
+  {
+    "id": "pipedream",
+    "name": "Pipedream Status",
+    "shortName": "Pipedream",
+    "url": "https://status.pipedream.com/",
+    "endpoint": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+    "method": "manual",
+    "category": "vendor",
+    "description": "Pipedream 服务状态与安全事件原始通报。",
+    "status": "reference",
+    "checkedAt": "2026-12-06",
+    "notes": "本次读取所列事故通报，未接入自动采集。"
   }
 ]

@@ -2,7 +2,13 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Fri, 04 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sat, 05 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>OpenAI 与 Anthropic 披露未发布模型测试发现密码学弱点</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-anthropic-cryptography-joint-statement</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-anthropic-cryptography-joint-statement</guid><pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>两家实验室称，各自在测试未发布模型时发现了现用密码学所依赖的部分数学弱点，并已通报美国政府。两家公司称发现不影响 NIST 后量子密码标准，尚未公开受影响算法及发现方法。
+来源：OpenAI；原始披露日期：2026-12-05。
+证据与边界：两处厂商页面是同一份联合声明。声明未给出模型名、具体算法、方法、确切发现日期或受影响系统清单。NSA 提到对手收集密文以待未来解密，联合声明没有提供现实系统已被这些发现攻破的证据。</description></item>
+<item><title>Pipedream 工作区失陷，Perplexity 停用受影响的连接器</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。
+来源：Pipedream Status；原始披露日期：2026-12-04。
+证据与边界：Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。</description></item>
 <item><title>Kiro Crew 的默认权限允许同机用户读取会话数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>macOS 与 Linux 上的旧版 Kiro Crew 以过宽权限创建本地数据存储，其他本地用户可能读取代理日志、会话与配置。
 来源：AWS Security；原始披露日期：2026-12-03。
 证据与边界：AWS 明确 Windows 不受影响。 本轮未确认在野利用或实际受害。</description></item>
@@ -12,6 +18,9 @@
 <item><title>AWS HealthOmics MCP 的工作流检查可能在服务主机执行代码</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版服务器在检查不受信任的工作流包时，可能载入该包中的代码，影响 MCP 服务主机。
 来源：AWS Security；原始披露日期：2026-12-02。
 证据与边界：AWS 12 月 3 日更新公告保留原首发日。维护者公告的受影响上限为 0.1.9，与 AWS 的小于 0.1.10 一致。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Perplexity 拦截针对云服务凭据的 Cairn 智能体探测</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-perplexity-cairn-credential-probing</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-perplexity-cairn-credential-probing</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Perplexity 称，10 月下旬至 11 月上旬有攻击者使用 Cairn 智能体框架探测其平台，目标是获取可调用 Amazon Bedrock 模型的凭据。该公司核对应用与云审计日志后称，探测未获取内部服务访问权、私有客户数据或平台密钥。
+来源：Perplexity；原始披露日期：2026-12-02。
+证据与边界：11 月 2 日是报告所列集中探测与告警日，低频侦察已于 10 月 24–28 日出现。另两家公司的线索来自攻击者工作目录，Perplexity 已通知其安全团队，本站没有这些公司的独立确认。与 12 月 Pipedream 事件分别记录。</description></item>
 <item><title>Unit 42 分析具备模型辅助功能的 Neural Override 样本</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究人员跟踪多个 Windows 木马版本。样本存在模型辅助的决策逻辑及若干可工作的常规恶意功能，工业控制模块未取得。
 来源：Palo Alto Networks Unit 42；原始披露日期：2026-12-02。
 证据与边界：样本含占位或未实现功能。研究团队未取得 SCADA 通信模块，无法验证该能力；未确认工业系统受害或目标已被攻陷。</description></item>
@@ -39,6 +48,9 @@
 <item><title>open-multi-agent 文件工具可能越出默认工作区</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145356</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145356</guid><pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>默认工作区边界检查可被不可信仓库提供的链接误导，导致内置文件工具越界读取或写入。
 来源：CVE 官方记录；原始披露日期：2026-11-28。
 证据与边界：11 月 28 日取 CNA datePublic，维护者 PR 和 1.27.0 发布说明另行核对。维护者说明本项与 CVE-2026-108600 独立。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>markdownify-mcp 网页转换缺少资源限制，可能中断服务</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145358</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145358</guid><pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>VulnCheck CNA 记录显示，2.0.0 之前的 markdownify-mcp 对网页抓取缺少充分的响应体和时间限制，处理外部内容时可能耗尽内存或阻塞请求。维护者的修复提交加入了响应体大小上限及超时。
+来源：CVE 官方记录；原始披露日期：2026-11-28。
+证据与边界：本条针对 CNA 所列的可用性问题。维护者版本说明另有 DNS 重绑定公告，两者的影响与编号不同。本站未独立复现，未核实在野利用。</description></item>
 <item><title>SCAN-MCP 研究抽样验证 MCP 单工具与组合风险</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-agent-smith-scan-mcp</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-agent-smith-scan-mcp</guid><pubDate>Wed, 25 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>作者分析 10,121 个 MCP 服务和 90,200 个工具。在抽样的 100 个服务里，150 项报告中的 124 项通过沙箱验证，其中 19 项涉及工具组合。
 来源：arXiv（论文作者）；原始披露日期：2026-11-26。
 证据与边界：全语料共 27,123 项工具报告，只有抽样结果经过这里描述的人工验证。报告条数不能换算为已证实漏洞数或线上受害规模。</description></item>
@@ -141,16 +153,4 @@
 <item><title>Lightdash AI 仓库读取信任可改主机配置，GitLab 组织令牌可能外泄</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134827</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134827</guid><pubDate>Tue, 10 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>CVE-2026-134827：Lightdash 3.212.0 之前的 AI 仓库读取路径未验证 GitLab 目标主机。项目开发者可修改 dbt 连接的 host_domain，在智能体读取仓库时接收组织应用令牌；3.212.0 已修复。
 来源：CVE 官方记录；原始披露日期：2026-11-11。
 证据与边界：原始修复披露日为 11 月 11 日，CVE 发布日按上海为 23 日。维护者说明原有源代码查看权限检查仍保留；不是匿名访问路径，也不代表所有 GitLab 仓库可访问。CNA CVSS 4.0 为 8.3、3.1 为 7.7；本站未复现，未确认真实令牌失窃或在野利用。</description></item>
-<item><title>Depi 披露 Codex Issue Labeler 注入链，可触及 npm 发布凭据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-depi-codex-release-chain</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-depi-codex-release-chain</guid><pubDate>Tue, 10 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Depi 展示从 GitHub Issue 提示注入，经运行时沙箱逃逸、令牌读取和 Actions 缓存投毒，向 Codex 发布流程推进的攻击链。研究者称已向 OpenAI 提交完整 PoC，核心问题已修复。
-来源：Depi；原始披露日期：2026-11-11。
-证据与边界：属于研究披露，原文最终验证包含测试环境；未证实已向公开 npm 发布恶意 Codex 版本或造成下游受害。攻击链还依赖缓存、运行时和发布权限及维护者删除诱饵 release 等条件；修复声明来自研究者，未取得 OpenAI 独立公告或确切修复版本。</description></item>
-<item><title>Kiro CLI 会话文件默认权限过宽，同机用户可能读取提示与工具输出</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-124848</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-124848</guid><pubDate>Mon, 09 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，macOS 和 Linux 上的 Kiro CLI（原 Amazon Q Developer CLI）将会话与提示历史创建为其他本地用户可读。1.16.0 至 2.27.0 以前版本受影响；升级后还须启动一次以收紧已有会话文件。
-来源：AWS Security；原始披露日期：2026-11-10。
-证据与边界：攻击者须为同一主机上的其他本地用户，不是远程未认证读取。只有历史内容实际包含凭据或代码时才涉及这些资料，公告未确认实际受害者。原始公告日保留美国 11 月 10 日，CVE 上海发布日期为 11 月 11 日。</description></item>
-<item><title>AWS API MCP 自定义策略的名称归一化错误，可绕过禁止或确认清单</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-125271</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-125271</guid><pubDate>Mon, 09 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，本地 AWS API MCP Server 对含连续大写字母的操作名归一化错误，可能使 denyList 与 elicitList 失效。0.2.13 至 1.5.0 受影响，1.5.1 修复；远程托管服务及两项独立安全设置不受影响。
-来源：AWS Security；原始披露日期：2026-11-10。
-证据与边界：需要本地服务、自定义安全策略列入相关操作，以及用户与助手交互；不等于绕过 AWS IAM 或获得原凭据之外的权限。READ_OPERATIONS_ONLY 和 REQUIRE_MUTATION_CONSENT 不受影响。无受控 PoC 或在野受害者的确认，按具体攻击路径评估。</description></item>
-<item><title>微软演示改写少量神经元植入智能体后门，触发后可执行命令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-lazarus-weight-backdoor</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-lazarus-weight-backdoor</guid><pubDate>Mon, 09 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>微软研究披露，修改模型权重中少于 10 个休眠神经元即可植入触发行为，无需重新训练。被修改模型在普通评测中表现正常，触发字符串出现后可输出攻击者命令，由智能体按已有权限执行。
-来源：Microsoft Security；原始披露日期：2026-11-10。
-证据与边界：这是研究演示，微软明确表示尚未观察到攻击者将该技术武器化。攻击者必须能修改随后被加载的模型权重，后果取决于智能体获授的工具权限。本次仅核对两篇微软原文，未逐项复核链接 PDF 的模型、样本和成功率，不宣称所有模型或托管服务受影响。</description></item>
 </channel></rss>

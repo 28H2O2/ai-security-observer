@@ -4029,5 +4029,250 @@
     "limitations": "论文区分检测和实际拦截，指出 TLS 可观测性及跨进程树多智能体的覆盖限制。未提供生产环境防护率。",
     "impact": "实验给出了模型外访问控制的证据，同时明确现有实现对复杂部署的限制。",
     "recommendation": "评估类似防护时以本地工作负载测试拦截和误报，并单独检查跨进程代理的覆盖。"
+  },
+  {
+    "id": "research-openai-anthropic-cryptography-joint-statement",
+    "title": "OpenAI 与 Anthropic 披露未发布模型测试发现密码学弱点",
+    "summary": "两家实验室称，各自在测试未发布模型时发现了现用密码学所依赖的部分数学弱点，并已通报美国政府。两家公司称发现不影响 NIST 后量子密码标准，尚未公开受影响算法及发现方法。",
+    "kind": "research",
+    "risk": "abuse",
+    "tags": [
+      "密码学",
+      "模型能力测试",
+      "后量子密码"
+    ],
+    "entities": [
+      "OpenAI",
+      "Anthropic",
+      "NSA",
+      "NIST"
+    ],
+    "publishedAt": "2026-12-05",
+    "originalPublishedAt": "2026-12-05",
+    "reviewedAt": "2026-12-06",
+    "occurredAt": null,
+    "sourceId": "openai",
+    "sourceName": "OpenAI",
+    "evidence": "primary",
+    "evidenceLabel": "两家实验室联合声明及 NSA 公告",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "OpenAI 发布的联合声明",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+        "role": "primary"
+      },
+      {
+        "label": "Anthropic 发布的联合声明",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+        "role": "primary"
+      },
+      {
+        "label": "NSA 12 月 2 日迁移公告",
+        "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+        "role": "supporting"
+      }
+    ],
+    "limitations": "两处厂商页面是同一份联合声明。声明未给出模型名、具体算法、方法、确切发现日期或受影响系统清单。NSA 提到对手收集密文以待未来解密，联合声明没有提供现实系统已被这些发现攻破的证据。",
+    "impact": "发现推动两家实验室把自身后量子迁移提前至 2027 年上半年，关键系统计划更早完成。公开材料暂无法界定具体产品的暴露面。",
+    "recommendation": "按 NSA 公告盘点密码依赖、核对供应商迁移准备情况并安排分阶段升级。"
+  },
+  {
+    "id": "primary-pipedream-connector-credentials-compromise",
+    "title": "Pipedream 工作区失陷，Perplexity 停用受影响的连接器",
+    "summary": "Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "凭据泄露",
+      "第三方连接器",
+      "供应链"
+    ],
+    "entities": [
+      "Pipedream",
+      "Perplexity Computer",
+      "Slack"
+    ],
+    "publishedAt": "2026-12-04",
+    "originalPublishedAt": "2026-12-04",
+    "reviewedAt": "2026-12-06",
+    "occurredAt": "2026-12-03",
+    "sourceId": "pipedream",
+    "sourceName": "Pipedream Status",
+    "evidence": "primary",
+    "evidenceLabel": "上游与下游事故通报",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "Pipedream 事故通报及调查更新",
+        "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+        "role": "primary"
+      },
+      {
+        "label": "Perplexity Computer 连接器事故通报",
+        "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+        "role": "primary"
+      },
+      {
+        "label": "Perplexity Slack 集成事故通报",
+        "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+        "role": "primary"
+      }
+    ],
+    "sourceUpdatedAt": "2026-12-05",
+    "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
+    "impact": "部分静态凭据已经外泄并被滥用。Pipedream 修补工作区邀请漏洞并暂停服务处置，Perplexity 的网页、应用和 Computer 核心功能仍可用。",
+    "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。"
+  },
+  {
+    "id": "primary-perplexity-cairn-credential-probing",
+    "title": "Perplexity 拦截针对云服务凭据的 Cairn 智能体探测",
+    "summary": "Perplexity 称，10 月下旬至 11 月上旬有攻击者使用 Cairn 智能体框架探测其平台，目标是获取可调用 Amazon Bedrock 模型的凭据。该公司核对应用与云审计日志后称，探测未获取内部服务访问权、私有客户数据或平台密钥。",
+    "kind": "incident",
+    "risk": "abuse",
+    "tags": [
+      "凭据探测",
+      "智能体辅助攻击",
+      "真实攻击尝试"
+    ],
+    "entities": [
+      "Perplexity",
+      "Cairn",
+      "Amazon Bedrock"
+    ],
+    "publishedAt": "2026-12-02",
+    "originalPublishedAt": "2026-12-02",
+    "reviewedAt": "2026-12-06",
+    "occurredAt": "2026-11-02",
+    "sourceId": "perplexity",
+    "sourceName": "Perplexity",
+    "evidence": "primary",
+    "evidenceLabel": "被攻击方调查及时间线",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "Perplexity 事件调查",
+        "url": "https://www.perplexity.ai/en-GB/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+        "role": "primary"
+      }
+    ],
+    "limitations": "11 月 2 日是报告所列集中探测与告警日，低频侦察已于 10 月 24–28 日出现。另两家公司的线索来自攻击者工作目录，Perplexity 已通知其安全团队，本站没有这些公司的独立确认。与 12 月 Pipedream 事件分别记录。",
+    "impact": "URL 校验与权限检查阻止了针对 Perplexity 的探测。其安全团队依据告警展开调查并进一步加固受探测入口。",
+    "recommendation": "将应用告警与云审计记录交叉核对，并限制联网工具访问内部及云元数据地址。"
+  },
+  {
+    "id": "cve-2026-78501",
+    "title": "Microsoft 365 Copilot Business Chat 代码解释器存在数据外泄风险",
+    "summary": "Cato AI Labs 在受控测试中发现，Microsoft 365 Copilot 在处理正常查询并读取不可信邮件后，代码解释器可能跨越网络隔离边界，向外部发送用户可访问的信息。Microsoft 的 CNA 记录将受影响对象列为 Business Chat。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "提示注入",
+      "代码解释器",
+      "数据外泄"
+    ],
+    "entities": [
+      "Microsoft 365 Copilot",
+      "Business Chat",
+      "Cato AI Labs"
+    ],
+    "publishedAt": "2026-09-17",
+    "originalPublishedAt": "2026-09-17",
+    "reviewedAt": "2026-12-06",
+    "occurredAt": null,
+    "sourceId": "microsoft",
+    "sourceName": "Microsoft Security",
+    "evidence": "primary",
+    "evidenceLabel": "Microsoft CNA 与 Cato AI Labs 原始研究",
+    "cveIds": [
+      "CVE-2026-78501"
+    ],
+    "references": [
+      {
+        "label": "Microsoft CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/78xxx/CVE-2026-78501.json",
+        "role": "primary"
+      },
+      {
+        "label": "Cato AI Labs ReLeak 研究",
+        "url": "https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/",
+        "role": "primary"
+      },
+      {
+        "label": "Microsoft Security Update Guide",
+        "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-78501",
+        "role": "supporting"
+      }
+    ],
+    "externalId": "CVE-2026-78501",
+    "sourceUpdatedAt": "2026-12-03",
+    "cvePublishedAt": "2026-09-18",
+    "preconditions": [
+      "正常业务查询需要检索到不可信邮件，并调用受影响的代码解释器。"
+    ],
+    "limitations": "12 月 3 日研究报告讨论三条演示路径，本条只评估有公开 Microsoft CNA 记录的代码解释器问题。Cato 称未发现受影响客户，本站未独立复现。Microsoft CNA 未提供客户可部署的版本号。",
+    "impact": "受控测试证实代码解释器可向外部发送机密测试数据。Microsoft 的 CVSS 3.1 评分为 8.6。",
+    "recommendation": "Cato 记录此问题已于 9 月 17 日由 Microsoft 修复。管理员可参照供应商公告核对服务状态以及异常外连记录。"
+  },
+  {
+    "id": "cve-2026-145358",
+    "title": "markdownify-mcp 网页转换缺少资源限制，可能中断服务",
+    "summary": "VulnCheck CNA 记录显示，2.0.0 之前的 markdownify-mcp 对网页抓取缺少充分的响应体和时间限制，处理外部内容时可能耗尽内存或阻塞请求。维护者的修复提交加入了响应体大小上限及超时。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "资源耗尽",
+      "网页转换"
+    ],
+    "entities": [
+      "markdownify-mcp",
+      "mcp-markdownify-server"
+    ],
+    "publishedAt": "2026-11-28",
+    "originalPublishedAt": "2026-11-28",
+    "reviewedAt": "2026-12-06",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "CNA 记录与维护者修复",
+    "cveIds": [
+      "CVE-2026-145358"
+    ],
+    "references": [
+      {
+        "label": "VulnCheck CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145358.json",
+        "role": "primary"
+      },
+      {
+        "label": "维护者的资源限制修复提交",
+        "url": "https://github.com/zcaceres/markdownify-mcp/commit/6749a13fafcee5e0ca112c451451f847659d923f",
+        "role": "primary"
+      },
+      {
+        "label": "维护者 v2.0.0 发布说明",
+        "url": "https://github.com/zcaceres/markdownify-mcp/releases/tag/v2.0.0",
+        "role": "primary"
+      }
+    ],
+    "externalId": "CVE-2026-145358",
+    "cvePublishedAt": "2026-12-05",
+    "preconditions": [
+      "受影响的网页转换工具需要处理可由不可信内容影响的外部请求。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-markdownify-server",
+        "ecosystem": "npm",
+        "affectedRange": "< 2.0.0",
+        "fixedVersion": "2.0.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145358.json"
+      }
+    ],
+    "limitations": "本条针对 CNA 所列的可用性问题。维护者版本说明另有 DNS 重绑定公告，两者的影响与编号不同。本站未独立复现，未核实在野利用。",
+    "impact": "网页转换请求可能长期挂起，服务器内存耗尽时服务可能退出。CNA 的 CVSS 4.0 评分为 7.1。",
+    "recommendation": "升级到 2.0.0 或以上，并核对 Node.js 22 和新版工具集的兼容性。"
   }
 ]
