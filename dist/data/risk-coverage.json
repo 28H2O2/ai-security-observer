@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 166,
+  "total": 173,
   "byKind": {
-    "advisory": 63,
-    "incident": 44,
-    "research": 59
+    "advisory": 65,
+    "incident": 47,
+    "research": 61
   },
   "byRisk": {
-    "abuse": 25,
-    "attack": 125,
+    "abuse": 27,
+    "attack": 129,
     "autonomy": 12,
-    "failure": 4
+    "failure": 5
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 157
+    "primary": 164
   },
-  "withCve": 67,
+  "withCve": 68,
   "statuses": {
-    "scored": 127,
-    "insufficient_evidence": 20,
-    "not_applicable": 19,
+    "scored": 130,
+    "insufficient_evidence": 23,
+    "not_applicable": 20,
     "needs_review": 0
   },
-  "assessed": 166,
+  "assessed": 173,
   "applicability": {
-    "applicable": 147,
-    "notApplicable": 19,
+    "applicable": 153,
+    "notApplicable": 20,
     "undetermined": 0
   },
   "pending": [
@@ -219,6 +219,33 @@
       "reason": "评估对象是 Perplexity 遭遇的真实攻击尝试，成功利用路径和相应后果未知。",
       "missingDimensions": [
         "I",
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-gambit-bus-company-intrusion",
+      "title": "Gambit 披露美国客运公司遭智能体入侵，生产结账页被篡改",
+      "status": "insufficient_evidence",
+      "reason": "针对报告中客运公司的生产环境失陷；初始访问条件未公开。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-uk-dwp-ai-enabled-intrusion",
+      "title": "英国 DWP 确认 AI 辅助攻击涉及后台凭据，部分在线服务曾离线",
+      "status": "insufficient_evidence",
+      "reason": "评估 DWP 后台凭据访问事件；缺少公开的初始访问条件。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-together-ai-prompt-sample-leak",
+      "title": "Together AI 编码智能体误提交凭据，部分客户提示词样本被下载",
+      "status": "insufficient_evidence",
+      "reason": "评估凭据暴露后私有推理样本被下载的事件。",
+      "missingDimensions": [
         "F"
       ]
     }

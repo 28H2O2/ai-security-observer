@@ -504,5 +504,70 @@
     "status": "reference",
     "checkedAt": "2026-12-06",
     "notes": "本次读取所列事故通报，未接入自动采集。"
+  },
+  {
+    "id": "gray-swan",
+    "name": "Gray Swan",
+    "shortName": "Gray Swan",
+    "url": "https://grayswan.ai/hazards",
+    "endpoint": "https://grayswan.ai/hazards/arena/ipi-black-2026",
+    "method": "manual",
+    "category": "research",
+    "description": "模型安全评测与红队活动原始结果。",
+    "status": "reference",
+    "checkedAt": "2026-12-08",
+    "notes": "本轮读取所列原始材料，未接入自动采集。"
+  },
+  {
+    "id": "gambit",
+    "name": "Gambit Security",
+    "shortName": "Gambit Security",
+    "url": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+    "endpoint": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+    "method": "manual",
+    "category": "research",
+    "description": "安全事件原始调查与证据边界。",
+    "status": "reference",
+    "checkedAt": "2026-12-08",
+    "notes": "本轮读取所列原始材料，未接入自动采集。"
+  },
+  {
+    "id": "cyera",
+    "name": "Cyera Research",
+    "shortName": "Cyera Research",
+    "url": "https://www.cyera.com/research",
+    "endpoint": "https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights",
+    "method": "manual",
+    "category": "research",
+    "description": "模型与数据安全原始研究。",
+    "status": "reference",
+    "checkedAt": "2026-12-08",
+    "notes": "本轮读取所列原始材料，未接入自动采集。"
+  },
+  {
+    "id": "uk-dwp",
+    "name": "英国 DWP",
+    "shortName": "英国 DWP",
+    "url": "https://www.gov.uk/government/organisations/department-for-work-pensions",
+    "endpoint": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+    "method": "manual",
+    "category": "vendor",
+    "description": "英国公共服务运营方的事故通报。",
+    "status": "reference",
+    "checkedAt": "2026-12-08",
+    "notes": "本轮读取所列原始材料，未接入自动采集。"
+  },
+  {
+    "id": "together-ai",
+    "name": "Together AI",
+    "shortName": "Together AI",
+    "url": "https://www.together.ai/blog",
+    "endpoint": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+    "method": "manual",
+    "category": "vendor",
+    "description": "推理服务供应商的安全通报。",
+    "status": "reference",
+    "checkedAt": "2026-12-08",
+    "notes": "本轮读取所列原始材料，未接入自动采集。"
   }
 ]

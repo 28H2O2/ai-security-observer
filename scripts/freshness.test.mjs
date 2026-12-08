@@ -13,7 +13,8 @@ test('12-06 区分确认失陷、被拦截的探测和受控研究，保留补�
  const pipedream=get('primary-pipedream-connector-credentials-compromise');
  assert.equal(pipedream.occurredAt,'2026-12-03');
  assert.equal(pipedream.originalPublishedAt,'2026-12-04');
- assert.equal(pipedream.sourceUpdatedAt,'2026-12-05');
+ assert.equal(pipedream.sourceUpdatedAt,'2026-12-08');
+ assert.match(pipedream.impact,/仍将 Connect 与 Workflows 的恢复列为预计时间/);
  assert.equal(pipedream.riskAssessment.activity,'confirmed_exploitation');
  assert.equal(get('primary-perplexity-cairn-credential-probing').riskAssessment.activity,'observed_attempts');
  assert.equal(get('research-openai-anthropic-cryptography-joint-statement').riskAssessment.score,null);
@@ -114,7 +115,10 @@ test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
  assert.equal(makeBriefing(items,'2026-11-20','daily').total,3);
- assert.equal(makeBriefing(items,'2026-11-21','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-11-21','daily').total,1);
+ const together=get('primary-together-ai-prompt-sample-leak');
+ assert.equal(together.originalPublishedAt,'2026-11-21');
+ assert.equal(together.occurredAt,null);
  const attack=get('primary-amazon-cairn-monai-intrusion');
  assert.equal(attack.kind,'incident');
  assert.equal(attack.occurredAt,'2026-09-08');
@@ -264,11 +268,16 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
  const latest=filterItems(items)[0];
- assert.equal(latest.id,'research-openai-anthropic-cryptography-joint-statement');
- assert.equal(latest.originalPublishedAt,'2026-12-05');
- assert.equal(latest.reviewedAt,'2026-12-06');
- assert.equal(makeBriefing(items,'2026-12-05','daily').total,1);
- assert.equal(makeBriefing(items,'2026-12-06','daily').total,0);
+ assert.equal(latest.id,'research-gray-swan-ipi-black');
+ assert.equal(latest.originalPublishedAt,'2026-12-07');
+ assert.equal(latest.reviewedAt,'2026-12-08');
+ assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
+ assert.equal(makeBriefing(items,'2026-12-06','daily').total,1);
+ assert.equal(makeBriefing(items,'2026-12-08','daily').total,0);
+ const mission=items.find(i=>i.id==='cve-2026-145604');
+ assert.equal(mission.originalPublishedAt,'2026-12-05');
+ assert.equal(mission.cvePublishedAt,'2026-12-06');
+ assert.equal(mission.riskAssessment.activity,'attack_path');
  const incident=items.find(i=>i.id==='primary-litellm-release-compromise-october');
  assert.equal(incident.originalPublishedAt,'2026-10-21');
  assert.equal(incident.sourceUpdatedAt,'2026-10-23');

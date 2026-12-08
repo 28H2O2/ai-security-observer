@@ -12,15 +12,15 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 资料审阅日期 | 2026-12-06（Asia/Shanghai） |
-| 去重资料 | 166 条（真实事件 44 / 漏洞公告 63 / 研究披露 59） |
-| 附原始披露 | 157 条 |
-| 带明确 CVE 编号 | 67 条 |
-| 实际供稿来源 | 35 个 |
+| 资料审阅日期 | 2026-12-08（Asia/Shanghai） |
+| 去重资料 | 173 条（真实事件 47 / 漏洞公告 65 / 研究披露 61） |
+| 附原始披露 | 164 条 |
+| 带明确 CVE 编号 | 68 条 |
+| 实际供稿来源 | 40 个 |
 | PDF 汇编原始收录 | 16 条 |
-| ASO 评分 | 127 已评分 / 20 证据不足 / 19 不适用 / 0 待处理 |
+| ASO 评分 | 130 已评分 / 23 证据不足 / 20 不适用 / 0 待处理 |
 
-12 月 6 日新增 5 条，包括 Pipedream 凭据失陷、Perplexity 拦截的凭据探测、两条漏洞公告及 OpenAI 与 Anthropic 的密码学联合声明。CVE 发布日与最早可追溯的披露日期分别记录。详见[本轮核验记录](research/update-2026-12-06.md)。
+12 月 8 日新增 7 条，涵盖英国 DWP、Together AI 与美国客运公司事件，LiteLLM 和 Mission Control 漏洞，以及 Cyera 和 Gray Swan 的受控研究。Pipedream 条目补充了分阶段恢复进展。CVE 发布日与最早可追溯的披露日期分别记录。详见[本轮核验记录](research/update-2026-12-08.md)。
 
 这是**人工整理的静态快照**：没有实时抓取、定时采集、在线模型摘要或自动事实核验，部署也不会自动产生新情报。日期只表示审阅快照，不表示采集器运行时间。AI 辅助生成的摘要与评分均**尚未人工复核**。
 
@@ -107,7 +107,7 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 - [DESIGN.md](DESIGN.md)：视觉、排印与交互约定
 - [docs/aso-risk-score.md](docs/aso-risk-score.md)：ASO 评分公式、四维锚点与维护步骤
 - [research/site-methodology.md](research/site-methodology.md)：来源、消息格式与核验方法
-- [research/update-2026-11-22.md](research/update-2026-11-22.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
+- [research/update-2026-12-08.md](research/update-2026-12-08.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md)：ASO 全量评估记录
 - 工程参考：[AIHOT](https://github.com/KKKKhazix/AIHOT)（MIT）、[AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia)、[S33R](https://github.com/clivoa/S33R)；本项目未复制其品牌、界面或后台代码
 
@@ -115,4 +115,4 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 
 复旦大学 · JADE 团队：[团队主页](https://whitzard-ai.github.io/index.html) · [团队成员](https://whitzard-ai.github.io/member.html)；联系人：张谧教授（[mi_zhang@fudan.edu.cn](mailto:mi_zhang@fudan.edu.cn)）。
 
-原始资料版权归原作者。本站只提供独立整理的中文摘要与原文链接，不分发第三方全文或 PDF。代码版本 0.4.1；资料核对日期 2026-11-22，不代表全部历史资料已重新核验。无注册、在线模型摘要或第三方分析脚本。
+原始资料版权归原作者。本站只提供独立整理的中文摘要与原文链接，不分发第三方全文或 PDF。代码版本 0.4.1。上表日期对应当轮增量审阅。无注册、在线模型摘要或第三方分析脚本。

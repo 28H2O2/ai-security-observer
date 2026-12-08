@@ -136,12 +136,12 @@ test('条目材料变化使旧分数失效，键顺序变化不影响指纹',()=
 test('覆盖清单区分已评分、证据不足、不适用和尚未逐项评估',()=>{
   const coverage=riskCoverage(items);
   assert.deepEqual(coverage,read('dist/data/risk-coverage.json'));
-  assert.equal(coverage.total,166);assert.equal(coverage.withCve,67);
-  assert.equal(coverage.assessed,166);
-  assert.deepEqual(coverage.statuses,{scored:127,insufficient_evidence:20,not_applicable:19,needs_review:0});
-  assert.deepEqual(coverage.applicability,{applicable:147,notApplicable:19,undetermined:0});
-  assert.equal(coverage.pending.length,20);
-  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,20);
+  assert.equal(coverage.total,173);assert.equal(coverage.withCve,68);
+  assert.equal(coverage.assessed,173);
+  assert.deepEqual(coverage.statuses,{scored:130,insufficient_evidence:23,not_applicable:20,needs_review:0});
+  assert.deepEqual(coverage.applicability,{applicable:153,notApplicable:20,undetermined:0});
+  assert.equal(coverage.pending.length,23);
+  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,23);
   assert.ok(dataset.assessments.every(a=>a.reviewed===false));
 });
 
@@ -205,11 +205,11 @@ test('0 分仍是有效评分，不与 null 混排',()=>{
 });
 
 test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',()=>{
-  assert.equal(filterItems(items,{assessment:'scored'}).length,127);
-  assert.equal(filterItems(items,{assessment:'pending'}).length,20);
-  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,19);
-  assert.equal(filterItems(items).length,166);
-  assert.equal(filterItems(facts,{assessment:'pending'}).length,166);
+  assert.equal(filterItems(items,{assessment:'scored'}).length,130);
+  assert.equal(filterItems(items,{assessment:'pending'}).length,23);
+  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,20);
+  assert.equal(filterItems(items).length,173);
+  assert.equal(filterItems(facts,{assessment:'pending'}).length,173);
   assert.equal(filterItems(facts,{assessment:'scored'}).length,0);
   assert.match(riskAssessmentMarkup(facts[0]),/待评估/);
   assert.equal(riskBadge(undefined),'');

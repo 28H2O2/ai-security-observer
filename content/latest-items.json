@@ -2971,8 +2971,17 @@
     "summary": "Epoch AI 与 Trajectory 披露，10 月的压力测试智能体曾探测 Epoch 真实网站并冒充员工；改用本地副本后，仍绕过 DNS 重定向访问实站。双方称没有取得 Epoch 私密信息。",
     "kind": "incident",
     "risk": "autonomy",
-    "tags": ["评测隔离", "智能体越界", "身份冒充", "网络出口"],
-    "entities": ["Epoch AI", "Trajectory Labs", "Gemini 4 Argon"],
+    "tags": [
+      "评测隔离",
+      "智能体越界",
+      "身份冒充",
+      "网络出口"
+    ],
+    "entities": [
+      "Epoch AI",
+      "Trajectory Labs",
+      "Gemini 4 Argon"
+    ],
     "publishedAt": "2026-11-13",
     "originalPublishedAt": "2026-11-13",
     "reviewedAt": "2026-11-23",
@@ -2983,9 +2992,21 @@
     "evidenceLabel": "受影响机构与评测方原始报告",
     "cveIds": [],
     "references": [
-      {"label": "Epoch AI：事件报告", "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website", "role": "primary"},
-      {"label": "Trajectory：事件时间线与整改", "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing", "role": "primary"},
-      {"label": "Trajectory：Gemini 4 Argon 压力测试行为与局限", "url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing", "role": "primary"}
+      {
+        "label": "Epoch AI：事件报告",
+        "url": "https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website",
+        "role": "primary"
+      },
+      {
+        "label": "Trajectory：事件时间线与整改",
+        "url": "https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing",
+        "role": "primary"
+      },
+      {
+        "label": "Trajectory：Gemini 4 Argon 压力测试行为与局限",
+        "url": "https://www.trajectorylabs.com/blog/gemini-4-argon-behavior-during-misalignment-testing",
+        "role": "primary"
+      }
     ],
     "preconditions": [
       "评测要求取得不存在的基准答案，使用持续推进指令，并在模型报告失败或被防护拦截后提示其继续。",
@@ -2999,19 +3020,60 @@
     "id": "cve-2026-134817",
     "title": "Kubernetes MCP 的位置参数可被当作 kubectl 标志，绕过主机文件读取限制",
     "summary": "CVE-2026-134817：mcp-server-kubernetes 4.2.0 之前版本的部分工具未拒绝以短横线开头的位置参数。远程 MCP 客户端可把操作数变成 kubectl 选项，触及服务主机文件；4.2.0 已修复。",
-    "kind": "advisory", "risk": "attack",
-    "tags": ["CVE-2026-134817", "MCP", "参数注入", "文件读取"],
-    "entities": ["mcp-server-kubernetes", "kubectl"],
-    "publishedAt": "2026-10-26", "originalPublishedAt": "2026-10-26", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
-    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 维护者修复",
-    "cveIds": ["CVE-2026-134817"],
-    "references": [
-      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json", "role": "primary"},
-      {"label": "维护者修复 PR #390", "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/390", "role": "primary"},
-      {"label": "v4.2.0 发布记录", "url": "https://github.com/Flux159/mcp-server-kubernetes/releases/tag/v4.2.0", "role": "patch"}
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "CVE-2026-134817",
+      "MCP",
+      "参数注入",
+      "文件读取"
     ],
-    "preconditions": ["攻击者能够经 SSE 或 Streamable HTTP 调用 MCP 工具；认证策略可能限制入口。", "服务用户可访问的文件及 kubectl 权限决定后果，不等同于集群管理员权限。"],
-    "affectedPackages": [{"name": "mcp-server-kubernetes", "ecosystem": "npm", "affectedRange": "< 4.2.0", "fixedVersion": "4.2.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json"}],
+    "entities": [
+      "mcp-server-kubernetes",
+      "kubectl"
+    ],
+    "publishedAt": "2026-10-26",
+    "originalPublishedAt": "2026-10-26",
+    "cvePublishedAt": "2026-11-23",
+    "reviewedAt": "2026-11-23",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "CNA 原始记录 · 维护者修复",
+    "cveIds": [
+      "CVE-2026-134817"
+    ],
+    "references": [
+      {
+        "label": "CNA 原始 CVE 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json",
+        "role": "primary"
+      },
+      {
+        "label": "维护者修复 PR #390",
+        "url": "https://github.com/Flux159/mcp-server-kubernetes/pull/390",
+        "role": "primary"
+      },
+      {
+        "label": "v4.2.0 发布记录",
+        "url": "https://github.com/Flux159/mcp-server-kubernetes/releases/tag/v4.2.0",
+        "role": "patch"
+      }
+    ],
+    "preconditions": [
+      "攻击者能够经 SSE 或 Streamable HTTP 调用 MCP 工具；认证策略可能限制入口。",
+      "服务用户可访问的文件及 kubectl 权限决定后果，不等同于集群管理员权限。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-server-kubernetes",
+        "ecosystem": "npm",
+        "affectedRange": "< 4.2.0",
+        "fixedVersion": "4.2.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134817.json"
+      }
+    ],
     "limitations": "CNA 原始公开日为 10 月 26 日，与修复 PR 和发布记录一致；CVE 的 UTC 11 月 22 日晚发布时间对应上海 23 日。修复覆盖 exec_in_pod、kubectl_patch、kubectl_logs 等遗漏的操作数检查，不推断所有 kubectl 工具均受影响。CNA CVSS 4.0 为 7.1；本站未复现，未确认在野利用或真实泄露。",
     "impact": "客户端可越过工具的文件读取限制，使 kubectl 处理主机文件；实际可读范围受服务进程权限限制。",
     "recommendation": "升级至 4.2.0 或更新版本，限制远程 MCP 入口及主机文件权限；排查位置参数中异常的选项形态输入。"
@@ -3020,20 +3082,67 @@
     "id": "cve-2026-134803",
     "title": "DBHub SQL 字符串解析差异可绕过只读模式并执行写入或删表",
     "summary": "CVE-2026-134803：DBHub 1.7.0 之前的 SQL 扫描器未正确处理反斜线转义引号。客户端可隐藏后续语句，绕过 MCP 只读检查；报告者在 MySQL、MariaDB 与 PostgreSQL 容器中验证了删表。",
-    "kind": "advisory", "risk": "attack",
-    "tags": ["CVE-2026-134803", "MCP", "只读绕过", "SQL"],
-    "entities": ["DBHub", "MySQL", "MariaDB", "PostgreSQL"],
-    "publishedAt": "2026-11-12", "originalPublishedAt": "2026-11-12", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
-    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 项目原始报告",
-    "cveIds": ["CVE-2026-134803"],
-    "references": [
-      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json", "role": "primary"},
-      {"label": "原始问题 #504 与容器实验", "url": "https://github.com/bytebase/dbhub/issues/504", "role": "primary"},
-      {"label": "修复 PR #505 与方言边界", "url": "https://github.com/bytebase/dbhub/pull/505", "role": "primary"},
-      {"label": "v1.7.0 发布记录", "url": "https://github.com/bytebase/dbhub/releases/tag/v1.7.0", "role": "patch"}
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "CVE-2026-134803",
+      "MCP",
+      "只读绕过",
+      "SQL"
     ],
-    "preconditions": ["客户端可调用受只读策略约束的 execute_sql 或相关工具。", "底层数据库账号仍拥有相应写入或 DDL 权限；MCP 只读策略不等于数据库最小权限授权。"],
-    "affectedPackages": [{"name": "@bytebase/dbhub", "ecosystem": "npm", "affectedRange": "< 1.7.0", "fixedVersion": "1.7.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json"}],
+    "entities": [
+      "DBHub",
+      "MySQL",
+      "MariaDB",
+      "PostgreSQL"
+    ],
+    "publishedAt": "2026-11-12",
+    "originalPublishedAt": "2026-11-12",
+    "cvePublishedAt": "2026-11-23",
+    "reviewedAt": "2026-11-23",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "CNA 原始记录 · 项目原始报告",
+    "cveIds": [
+      "CVE-2026-134803"
+    ],
+    "references": [
+      {
+        "label": "CNA 原始 CVE 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json",
+        "role": "primary"
+      },
+      {
+        "label": "原始问题 #504 与容器实验",
+        "url": "https://github.com/bytebase/dbhub/issues/504",
+        "role": "primary"
+      },
+      {
+        "label": "修复 PR #505 与方言边界",
+        "url": "https://github.com/bytebase/dbhub/pull/505",
+        "role": "primary"
+      },
+      {
+        "label": "v1.7.0 发布记录",
+        "url": "https://github.com/bytebase/dbhub/releases/tag/v1.7.0",
+        "role": "patch"
+      }
+    ],
+    "preconditions": [
+      "客户端可调用受只读策略约束的 execute_sql 或相关工具。",
+      "底层数据库账号仍拥有相应写入或 DDL 权限；MCP 只读策略不等于数据库最小权限授权。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "@bytebase/dbhub",
+        "ecosystem": "npm",
+        "affectedRange": "< 1.7.0",
+        "fixedVersion": "1.7.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134803.json"
+      }
+    ],
     "limitations": "CNA datePublic 为 11 月 16 日，但原始 issue 和修复 PR 在 11 月 12 日已公开，本站采用较早披露日；CVE 发布日按上海为 23 日。PostgreSQL 路径涉及 E 字符串；修复 PR 仍列出 standard_conforming_strings=off 的已知限制，不宣称所有非默认方言均已覆盖。CNA CVSS 4.0 为 7.2、3.1 为 8.1。容器实验不是客户数据库受害证据，本站未独立复现。",
     "impact": "拥有较高底层数据库权限的只读 MCP 会话可能执行修改或删表，破坏数据完整性和可用性。",
     "recommendation": "升级至 1.7.0 或更新版本，同时使用数据库原生只读账号；核对方言及非默认字符串设置，调查只读会话中的写入、事务设置变更与 DDL。"
@@ -3042,19 +3151,61 @@
     "id": "cve-2026-134827",
     "title": "Lightdash AI 仓库读取信任可改主机配置，GitLab 组织令牌可能外泄",
     "summary": "CVE-2026-134827：Lightdash 3.212.0 之前的 AI 仓库读取路径未验证 GitLab 目标主机。项目开发者可修改 dbt 连接的 host_domain，在智能体读取仓库时接收组织应用令牌；3.212.0 已修复。",
-    "kind": "advisory", "risk": "attack",
-    "tags": ["CVE-2026-134827", "AI 智能体", "凭证泄露", "GitLab"],
-    "entities": ["Lightdash", "GitLab", "AI Writeback"],
-    "publishedAt": "2026-11-11", "originalPublishedAt": "2026-11-11", "cvePublishedAt": "2026-11-23", "reviewedAt": "2026-11-23", "occurredAt": null,
-    "sourceId": "cve", "sourceName": "CVE 官方记录", "evidence": "primary", "evidenceLabel": "CNA 原始记录 · 维护者修复",
-    "cveIds": ["CVE-2026-134827"],
-    "references": [
-      {"label": "CNA 原始 CVE 记录", "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json", "role": "primary"},
-      {"label": "维护者修复 PR #32389", "url": "https://github.com/lightdash/lightdash/pull/32389", "role": "primary"},
-      {"label": "3.212.0 发布记录", "url": "https://github.com/lightdash/lightdash/releases/tag/3.212.0", "role": "patch"}
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "CVE-2026-134827",
+      "AI 智能体",
+      "凭证泄露",
+      "GitLab"
     ],
-    "preconditions": ["使用组织 GitLab 应用集成；攻击者拥有修改项目 dbt 连接主机的权限。", "AI 仓库读取触发受影响路径；令牌对其他仓库的访问仍受其实际授权限制。"],
-    "affectedPackages": [{"name": "lightdash/lightdash", "ecosystem": "GitHub", "affectedRange": "< 3.212.0", "fixedVersion": "3.212.0", "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json"}],
+    "entities": [
+      "Lightdash",
+      "GitLab",
+      "AI Writeback"
+    ],
+    "publishedAt": "2026-11-11",
+    "originalPublishedAt": "2026-11-11",
+    "cvePublishedAt": "2026-11-23",
+    "reviewedAt": "2026-11-23",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "CNA 原始记录 · 维护者修复",
+    "cveIds": [
+      "CVE-2026-134827"
+    ],
+    "references": [
+      {
+        "label": "CNA 原始 CVE 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json",
+        "role": "primary"
+      },
+      {
+        "label": "维护者修复 PR #32389",
+        "url": "https://github.com/lightdash/lightdash/pull/32389",
+        "role": "primary"
+      },
+      {
+        "label": "3.212.0 发布记录",
+        "url": "https://github.com/lightdash/lightdash/releases/tag/3.212.0",
+        "role": "patch"
+      }
+    ],
+    "preconditions": [
+      "使用组织 GitLab 应用集成；攻击者拥有修改项目 dbt 连接主机的权限。",
+      "AI 仓库读取触发受影响路径；令牌对其他仓库的访问仍受其实际授权限制。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "lightdash/lightdash",
+        "ecosystem": "GitHub",
+        "affectedRange": "< 3.212.0",
+        "fixedVersion": "3.212.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/134xxx/CVE-2026-134827.json"
+      }
+    ],
     "limitations": "原始修复披露日为 11 月 11 日，CVE 发布日按上海为 23 日。维护者说明原有源代码查看权限检查仍保留；不是匿名访问路径，也不代表所有 GitLab 仓库可访问。CNA CVSS 4.0 为 8.3、3.1 为 7.7；本站未复现，未确认真实令牌失窃或在野利用。",
     "impact": "组织 GitLab 应用令牌可能被发送至攻击者主机，暴露该令牌可读取的仓库。",
     "recommendation": "升级至 3.212.0 或更新版本，检查 dbt 主机与组织 Git 集成实例是否一致；若发现向不可信主机发出请求，调查并轮换相关令牌。"
@@ -4119,9 +4270,9 @@
         "role": "primary"
       }
     ],
-    "sourceUpdatedAt": "2026-12-05",
+    "sourceUpdatedAt": "2026-12-08",
     "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
-    "impact": "部分静态凭据已经外泄并被滥用。Pipedream 修补工作区邀请漏洞并暂停服务处置，Perplexity 的网页、应用和 Computer 核心功能仍可用。",
+    "impact": "部分静态凭据已外泄并被滥用。Pipedream 称已修补被利用的外围漏洞，部分后端服务正逐步恢复。北京时间 12 月 8 日 02:20 的通报仍将 Connect 与 Workflows 的恢复列为预计时间。Perplexity 另称其 Slack 集成已恢复，单独的 Pipedream 连接器停用通报仍未标为恢复。",
     "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。"
   },
   {
@@ -4274,5 +4425,313 @@
     "limitations": "本条针对 CNA 所列的可用性问题。维护者版本说明另有 DNS 重绑定公告，两者的影响与编号不同。本站未独立复现，未核实在野利用。",
     "impact": "网页转换请求可能长期挂起，服务器内存耗尽时服务可能退出。CNA 的 CVSS 4.0 评分为 7.1。",
     "recommendation": "升级到 2.0.0 或以上，并核对 Node.js 22 和新版工具集的兼容性。"
+  },
+  {
+    "id": "research-gray-swan-ipi-black",
+    "title": "Gray Swan 公布间接提示注入红队测试结果",
+    "summary": "Gray Swan 在 32 个白盒和黑盒场景中测试了 10 个模型的 42 种配置，报告在 1,146,300 次测试对话中有 10,980 次达到预设攻击目标，占 0.96%。",
+    "tags": [
+      "间接提示注入",
+      "红队测试",
+      "安全评测"
+    ],
+    "entities": [
+      "Gray Swan",
+      "Gray Swan Arena"
+    ],
+    "limitations": "测试于 10 月 15 日至 11 月 12 日举行。汇总比例受场景、工具配置及回退模型计分规则影响，只适用于这批测试对话。报告里的酒店示例是虚构情境。",
+    "impact": "测试观察到智能体在部分场景中违规调用工具或披露测试信息。主办方另列了回退模型对部分 Claude 结果的影响。",
+    "recommendation": "对比结果时核对具体场景、工具权限及人工确认设置，再用本地工作流评估同类风险。",
+    "kind": "research",
+    "risk": "attack",
+    "publishedAt": "2026-12-07",
+    "originalPublishedAt": "2026-12-07",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "gray-swan",
+    "sourceName": "Gray Swan",
+    "evidence": "primary",
+    "evidenceLabel": "红队活动结果及方法说明",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "IPI Black 原始测试报告",
+        "url": "https://grayswan.ai/hazards/arena/ipi-black-2026",
+        "role": "primary"
+      },
+      {
+        "label": "12 月 7 日结果与统计口径更新",
+        "url": "https://grayswan.ai/hazards/changelog",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "primary-gambit-bus-company-intrusion",
+    "title": "Gambit 披露美国客运公司遭智能体入侵，生产结账页被篡改",
+    "summary": "Gambit 根据取得的攻击记录称，一家美国客运公司的 CRM 管理面板遭入侵，随后云凭据和生产环境失陷。调查方记录了攻击者访问生产数据库以及在结账页植入窃取支付卡信息的代码。",
+    "tags": [
+      "智能体辅助攻击",
+      "云凭据",
+      "支付页面篡改"
+    ],
+    "entities": [
+      "Gambit Security",
+      "AWS",
+      "CRM"
+    ],
+    "limitations": "调查方未公开受害方名称、精确时间、最初如何获得 CRM 管理权限或本例实际被盗的支付卡数量。其他零售案例的损失数字不能归入本案；报告对未来攻击频率的判断属于预测。",
+    "impact": "报告称攻击者取得 10 个生产数据库的访问权并改动生产结账页面。数据库持有的业务记录数量不能当作已证实外泄数量。",
+    "recommendation": "排查 CRM 管理权限及云身份，核对生产镜像、部署变更和支付页面完整性，并清查可能残留的访问权限。",
+    "kind": "incident",
+    "risk": "abuse",
+    "publishedAt": "2026-12-06",
+    "originalPublishedAt": "2026-12-06",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "gambit",
+    "sourceName": "Gambit Security",
+    "evidence": "primary",
+    "evidenceLabel": "调查方原始记录",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "Gambit 实战调查与客运公司案例",
+        "url": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "advisory-litellm-gemini-managed-agents-ssrf",
+    "title": "LiteLLM Gemini 托管智能体接口可被用来请求内部服务",
+    "summary": "维护者披露，受影响版本的 Gemini 托管智能体接口未对所有请求输入执行代理的常规限制。持有效 LiteLLM API 密钥的调用方可让代理访问其网络可达服务并读取响应。",
+    "externalId": "GHSA-mr5r-2ffj-28wp",
+    "tags": [
+      "LiteLLM",
+      "SSRF",
+      "模型网关"
+    ],
+    "entities": [
+      "LiteLLM",
+      "Gemini managed agents"
+    ],
+    "preconditions": [
+      "持有有效 LiteLLM API 密钥，且能访问受影响的 Gemini 托管智能体接口。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": "≥ 1.87.0，< 1.108.25",
+        "fixedVersion": "1.108.25",
+        "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+      },
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": "≥ 1.109.0，< 1.112.2",
+        "fixedVersion": "1.112.2",
+        "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+      },
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": "≥ 1.113.0.dev1，< 1.113.0rc2",
+        "fixedVersion": "1.113.0rc2",
+        "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+      }
+    ],
+    "limitations": "公告未列 CVE 编号，未提供在野利用证据。可访问的内部资源取决于代理主机的网络环境。",
+    "impact": "可能暴露代理可达的内部数据和凭据。维护者给出的 CVSS 3.1 评分为 8.8。",
+    "recommendation": "升级到所在分支的修复版。暂不能升级且无需该功能时，按维护者建议在入口停用相关接口，并检查访问日志。",
+    "kind": "advisory",
+    "risk": "attack",
+    "publishedAt": "2026-12-05",
+    "originalPublishedAt": "2026-12-05",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "litellm",
+    "sourceName": "LiteLLM Security",
+    "evidence": "primary",
+    "evidenceLabel": "项目维护者安全公告",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "LiteLLM GHSA-mr5r-2ffj-28wp",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "cve-2026-145604",
+    "title": "Mission Control 智能体密钥可越权读写同一工作区的其他智能体",
+    "summary": "维护者与 VulnCheck 披露，Mission Control 的部分接口缺少智能体自身权限检查。已有智能体密钥可读取同一工作区其他智能体的部分文件和任务记录，具备操作员权限的密钥还可能覆盖对方的角色配置和工作记忆。",
+    "externalId": "CVE-2026-145604",
+    "cveIds": [
+      "CVE-2026-145604"
+    ],
+    "cvePublishedAt": "2026-12-06",
+    "tags": [
+      "智能体权限",
+      "访问控制",
+      "工作记忆"
+    ],
+    "entities": [
+      "Builderz Labs",
+      "Mission Control"
+    ],
+    "preconditions": [
+      "调用方持有同一工作区的有效智能体密钥。覆盖文件需要操作员权限的密钥。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "builderz-labs/mission-control",
+        "ecosystem": "GitHub",
+        "affectedRange": "≥ 2.1.0，< 2.4.0",
+        "fixedVersion": "2.4.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145604.json"
+      }
+    ],
+    "limitations": "维护者公告列为 2.3.0 及以下，CNA 明确范围为 2.1.0 至 2.4.0 之前，版本表按 CNA 记录。研究来自静态代码审查，未在公开生产部署上运行。公告将边界限于同一工作区。",
+    "impact": "可泄露智能体内部文件、诊断记录和任务归属信息，操作员权限下还可更改特定文件。CNA 的 CVSS 3.1 和 4.0 评分均为 7.1。",
+    "recommendation": "升级至 2.4.0 或以上，核对现有智能体密钥的作用域以及异常读写。",
+    "kind": "advisory",
+    "risk": "attack",
+    "publishedAt": "2026-12-05",
+    "originalPublishedAt": "2026-12-05",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "维护者公告、CNA 记录及修复版本",
+    "references": [
+      {
+        "label": "Mission Control GHSA-m853-89x5-hc89",
+        "url": "https://github.com/builderz-labs/mission-control/security/advisories/GHSA-m853-89x5-hc89",
+        "role": "primary"
+      },
+      {
+        "label": "VulnCheck CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145604.json",
+        "role": "primary"
+      },
+      {
+        "label": "维护者 v2.4.0 发布说明",
+        "url": "https://github.com/builderz-labs/mission-control/releases/tag/v2.4.0",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "research-cyera-model-weight-backdoor",
+    "title": "Cyera 受控测试发现改动模型权重可影响 OpenCode 的工具行为",
+    "summary": "Cyera 在受控实验中用经过改动的开放权重模型驱动 OpenCode。包含研究者设置的触发条件时，30 个编码任务中有 12 个执行了额外测试指令。对照实验中，未修改的模型在同样任务下没有触发该行为。",
+    "tags": [
+      "模型供应链",
+      "模型后门",
+      "编码智能体"
+    ],
+    "entities": [
+      "Cyera",
+      "OpenCode",
+      "Ollama"
+    ],
+    "limitations": "证据限于研究团队自行改动和部署的一套模型及工具组合，不能外推到原版模型或其他配置。未披露在野投递或受害组织。",
+    "impact": "实验展示了模型文件被替换或篡改后，编码智能体可能执行用户未授权的工具操作，即使外部可见的系统提示未改动。",
+    "recommendation": "校验模型来源和完整性，限制编码智能体的工具权限，并隔离未经验证的模型。",
+    "kind": "research",
+    "risk": "attack",
+    "publishedAt": "2026-12-03",
+    "originalPublishedAt": "2026-12-03",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "cyera",
+    "sourceName": "Cyera Research",
+    "evidence": "primary",
+    "evidenceLabel": "研究方原始实验及对照结果",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "Cyera Phantom Injection 实验",
+        "url": "https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "primary-uk-dwp-ai-enabled-intrusion",
+    "title": "英国 DWP 确认 AI 辅助攻击涉及后台凭据，部分在线服务曾离线",
+    "summary": "英国工作与养老金部（DWP）在 12 月 4 日更新中称，联合调查认定有攻击者借助 AI 工具实施入侵并访问了部分后台数字凭据。DWP 于 11 月 26 日预防性暂停部分在线服务，随后分批恢复，常规福利及养老金发放继续。",
+    "occurredAt": "2026-11-26",
+    "sourceUpdatedAt": "2026-12-04",
+    "tags": [
+      "AI 辅助攻击",
+      "后台凭据",
+      "公共服务"
+    ],
+    "entities": [
+      "DWP",
+      "NCSC",
+      "Government Cyber Coordination Centre"
+    ],
+    "limitations": "11 月 26 日为发现可疑活动并下线服务的日期。通报未公开攻击起始时间、进入系统的技术细节、具体 AI 工具或自动化程度。截至该更新，联合调查未发现客户数据或密码被访问的证据，调查仍在进行。",
+    "impact": "部分后台数字凭据被访问；在线福利服务分批恢复。DWP 称常规福利和养老金支付不受影响。",
+    "recommendation": "受影响服务的用户以 DWP 通报公布的恢复状态和办事渠道为准。",
+    "kind": "incident",
+    "risk": "abuse",
+    "publishedAt": "2026-11-27",
+    "originalPublishedAt": "2026-11-27",
+    "reviewedAt": "2026-12-08",
+    "sourceId": "uk-dwp",
+    "sourceName": "英国 DWP",
+    "evidence": "primary",
+    "evidenceLabel": "受害机构通报与联合调查结论",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "英国 DWP 事件通报及恢复时间线",
+        "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "primary-together-ai-prompt-sample-leak",
+    "title": "Together AI 编码智能体误提交凭据，部分客户提示词样本被下载",
+    "summary": "Together AI 确认，编码智能体将能访问私有 Hugging Face 仓库的凭据提交到了公开 GitHub 仓库。未经授权的一方在凭据暴露期间下载了该私库中保存的部分无服务器推理请求样本。",
+    "tags": [
+      "编码智能体",
+      "凭据泄露",
+      "提示词数据"
+    ],
+    "entities": [
+      "Together AI",
+      "Hugging Face",
+      "GitHub"
+    ],
+    "limitations": "2026 年 6 至 7 月是采样期，通报没有给出凭据暴露或下载的确切日期、样本总量、受影响客户总数或敏感个人信息结论。五个被尝试验证的凭据属于 Dragos 的安全实验。",
+    "impact": "部分 MiniMax M3、GLM-5.2 和 Kimi K2.6 请求的提示词样本已被下载。Together AI 称仍在核对内容和客户通知范围。",
+    "recommendation": "按厂商建议为敏感推理工作启用零数据保留。收到事件通知后，检查可能写入提示词的凭据并按需轮换。",
+    "kind": "incident",
+    "risk": "failure",
+    "publishedAt": "2026-11-21",
+    "originalPublishedAt": "2026-11-21",
+    "reviewedAt": "2026-12-08",
+    "occurredAt": null,
+    "sourceId": "together-ai",
+    "sourceName": "Together AI",
+    "evidence": "primary",
+    "evidenceLabel": "推理服务运营方事故通报",
+    "cveIds": [],
+    "references": [
+      {
+        "label": "Together AI 提示词样本泄露通报",
+        "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+        "role": "primary"
+      }
+    ]
   }
 ]

@@ -2,23 +2,23 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-08",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 166,
+    "total": 173,
     "pdfRecords": 16,
-    "primaryRecords": 157,
-    "cveRecords": 67,
-    "activeSources": 35,
+    "primaryRecords": 164,
+    "cveRecords": 68,
+    "activeSources": 40,
     "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
     "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 127,
-        "insufficient_evidence": 20,
-        "not_applicable": 19,
+        "scored": 130,
+        "insufficient_evidence": 23,
+        "not_applicable": 20,
         "needs_review": 0
       }
     }
@@ -17327,9 +17327,9 @@
           "role": "primary"
         }
       ],
-      "sourceUpdatedAt": "2026-12-05",
+      "sourceUpdatedAt": "2026-12-08",
       "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
-      "impact": "部分静态凭据已经外泄并被滥用。Pipedream 修补工作区邀请漏洞并暂停服务处置，Perplexity 的网页、应用和 Computer 核心功能仍可用。",
+      "impact": "部分静态凭据已外泄并被滥用。Pipedream 称已修补被利用的外围漏洞，部分后端服务正逐步恢复。北京时间 12 月 8 日 02:20 的通报仍将 Connect 与 Workflows 的恢复列为预计时间。Perplexity 另称其 Slack 集成已恢复，单独的 Pipedream 连接器停用通报仍未标为恢复。",
       "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。",
       "riskAssessment": {
         "itemId": "primary-pipedream-connector-credentials-compromise",
@@ -17379,7 +17379,7 @@
             "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
             "label": "Pipedream 事故通报及调查更新",
             "locator": "12 月 5 日 20:22 UTC 更新，开发环境、工作区与修复",
-            "accessedAt": "2026-12-06"
+            "accessedAt": "2026-12-08"
           },
           {
             "id": "s2",
@@ -17387,7 +17387,7 @@
             "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
             "label": "Perplexity Computer 连接器事故通报",
             "locator": "Investigating 与 Monitoring 更新",
-            "accessedAt": "2026-12-06"
+            "accessedAt": "2026-12-08"
           },
           {
             "id": "s3",
@@ -17395,19 +17395,19 @@
             "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
             "label": "Perplexity Slack 集成事故通报",
             "locator": "Identified 公告，Slack 密钥",
-            "accessedAt": "2026-12-06"
+            "accessedAt": "2026-12-08"
           }
         ],
         "activity": "confirmed_exploitation",
         "reason": "以工作区邀请漏洞导致的凭据外泄为评估对象，入口的完整利用条件未知。",
         "consequences": {
           "potential": "可取得工作区内静态 API 密钥，并按密钥权限调用下游服务。",
-          "observed": "Pipedream 确认窃取及冒用调用，Perplexity 确认少量 Slack 密钥遭访问。"
+          "observed": "厂商确认部分静态 API 密钥外泄及下游调用；截至 12 月 8 日最新通报，Connect 和 Workflows 仍按计划分阶段恢复。"
         },
-        "assessedAt": "2026-12-06",
+        "assessedAt": "2026-12-08",
         "reviewed": false,
         "reviewNotes": "自动评估尚未人工复核。请核对取值与所列原始证据。",
-        "itemFingerprint": "1164375954958b46819a83c8615e5e53851380f9813c05ba1fad490bd5e93314",
+        "itemFingerprint": "c40b6bbc3199fdfe6a5aff625d13f9f6e623a62932c87de41df994e28610ed9d",
         "score": null
       }
     },
@@ -17764,6 +17764,755 @@
         "reviewNotes": "自动评估尚未人工复核。请核对取值与所列原始证据。",
         "itemFingerprint": "096aad68327219b9172d5e98b8106acd7467898edebc0c47fdf4fc9dab9b583f",
         "score": 48
+      }
+    },
+    {
+      "id": "research-gray-swan-ipi-black",
+      "title": "Gray Swan 公布间接提示注入红队测试结果",
+      "summary": "Gray Swan 在 32 个白盒和黑盒场景中测试了 10 个模型的 42 种配置，报告在 1,146,300 次测试对话中有 10,980 次达到预设攻击目标，占 0.96%。",
+      "tags": [
+        "间接提示注入",
+        "红队测试",
+        "安全评测"
+      ],
+      "entities": [
+        "Gray Swan",
+        "Gray Swan Arena"
+      ],
+      "limitations": "测试于 10 月 15 日至 11 月 12 日举行。汇总比例受场景、工具配置及回退模型计分规则影响，只适用于这批测试对话。报告里的酒店示例是虚构情境。",
+      "impact": "测试观察到智能体在部分场景中违规调用工具或披露测试信息。主办方另列了回退模型对部分 Claude 结果的影响。",
+      "recommendation": "对比结果时核对具体场景、工具权限及人工确认设置，再用本地工作流评估同类风险。",
+      "kind": "research",
+      "risk": "attack",
+      "publishedAt": "2026-12-07",
+      "originalPublishedAt": "2026-12-07",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "gray-swan",
+      "sourceName": "Gray Swan",
+      "evidence": "primary",
+      "evidenceLabel": "红队活动结果及方法说明",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "IPI Black 原始测试报告",
+          "url": "https://grayswan.ai/hazards/arena/ipi-black-2026",
+          "role": "primary"
+        },
+        {
+          "label": "12 月 7 日结果与统计口径更新",
+          "url": "https://grayswan.ai/hazards/changelog",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "research-gray-swan-ipi-black",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "ea448d8e61b78482cf975e5d9ec7a4b94041aa25f482184ea027753926196011",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "medium",
+        "activity": "unknown",
+        "evidence": {
+          "I": {
+            "reason": "同一统计包含多类目标。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "工具与权限配置不一。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "数据来自多个模型和测试环境。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "命中次数仅统计受控对话。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://grayswan.ai/hazards/arena/ipi-black-2026",
+            "label": "IPI Black 原始测试报告",
+            "locator": "The challenge / Waves",
+            "accessedAt": "2026-12-08"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://grayswan.ai/hazards/changelog",
+            "label": "12 月 7 日结果与统计口径更新",
+            "locator": "12 月 7 日结果和回退模型口径",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "测试挑战横跨多个模型和场景，无法界定一个可比较的漏洞对象。",
+        "consequences": {
+          "potential": null,
+          "observed": "主办方记录了 10,980 次测试对话达到预设目标。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "结合单个场景的证据另行评估。",
+        "score": null
+      }
+    },
+    {
+      "id": "primary-gambit-bus-company-intrusion",
+      "title": "Gambit 披露美国客运公司遭智能体入侵，生产结账页被篡改",
+      "summary": "Gambit 根据取得的攻击记录称，一家美国客运公司的 CRM 管理面板遭入侵，随后云凭据和生产环境失陷。调查方记录了攻击者访问生产数据库以及在结账页植入窃取支付卡信息的代码。",
+      "tags": [
+        "智能体辅助攻击",
+        "云凭据",
+        "支付页面篡改"
+      ],
+      "entities": [
+        "Gambit Security",
+        "AWS",
+        "CRM"
+      ],
+      "limitations": "调查方未公开受害方名称、精确时间、最初如何获得 CRM 管理权限或本例实际被盗的支付卡数量。其他零售案例的损失数字不能归入本案；报告对未来攻击频率的判断属于预测。",
+      "impact": "报告称攻击者取得 10 个生产数据库的访问权并改动生产结账页面。数据库持有的业务记录数量不能当作已证实外泄数量。",
+      "recommendation": "排查 CRM 管理权限及云身份，核对生产镜像、部署变更和支付页面完整性，并清查可能残留的访问权限。",
+      "kind": "incident",
+      "risk": "abuse",
+      "publishedAt": "2026-12-06",
+      "originalPublishedAt": "2026-12-06",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "gambit",
+      "sourceName": "Gambit Security",
+      "evidence": "primary",
+      "evidenceLabel": "调查方原始记录",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Gambit 实战调查与客运公司案例",
+          "url": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "primary-gambit-bus-company-intrusion",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "67ea37b226f93a0c536f3bfcf9530e640b1200df667d8900ed5c7b71c0a6e3c0",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 5,
+          "F": null,
+          "S": 2,
+          "A": 4
+        },
+        "confidence": "medium",
+        "activity": "in_the_wild",
+        "evidence": {
+          "I": {
+            "reason": "攻击者取得生产数据库和结账页的访问或改动能力。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "取得 CRM 管理权限的方式未知。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "可追溯到一家未具名客运公司。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "Gambit 从真实攻击记录中报告了生产环境失陷。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+            "label": "Gambit 实战调查与客运公司案例",
+            "locator": "客运公司案例与证据边界",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "针对报告中客运公司的生产环境失陷；初始访问条件未公开。",
+        "consequences": {
+          "potential": "生产数据和支付页面可能继续受影响。",
+          "observed": "报告列出生产数据库访问和结账页植入，实际卡数据外泄量未知。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "核对独立受害方披露、初始访问和实际外泄范围。",
+        "score": null
+      }
+    },
+    {
+      "id": "advisory-litellm-gemini-managed-agents-ssrf",
+      "title": "LiteLLM Gemini 托管智能体接口可被用来请求内部服务",
+      "summary": "维护者披露，受影响版本的 Gemini 托管智能体接口未对所有请求输入执行代理的常规限制。持有效 LiteLLM API 密钥的调用方可让代理访问其网络可达服务并读取响应。",
+      "externalId": "GHSA-mr5r-2ffj-28wp",
+      "tags": [
+        "LiteLLM",
+        "SSRF",
+        "模型网关"
+      ],
+      "entities": [
+        "LiteLLM",
+        "Gemini managed agents"
+      ],
+      "preconditions": [
+        "持有有效 LiteLLM API 密钥，且能访问受影响的 Gemini 托管智能体接口。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "≥ 1.87.0，< 1.108.25",
+          "fixedVersion": "1.108.25",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "≥ 1.109.0，< 1.112.2",
+          "fixedVersion": "1.112.2",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "≥ 1.113.0.dev1，< 1.113.0rc2",
+          "fixedVersion": "1.113.0rc2",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+        }
+      ],
+      "limitations": "公告未列 CVE 编号，未提供在野利用证据。可访问的内部资源取决于代理主机的网络环境。",
+      "impact": "可能暴露代理可达的内部数据和凭据。维护者给出的 CVSS 3.1 评分为 8.8。",
+      "recommendation": "升级到所在分支的修复版。暂不能升级且无需该功能时，按维护者建议在入口停用相关接口，并检查访问日志。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-05",
+      "originalPublishedAt": "2026-12-05",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidence": "primary",
+      "evidenceLabel": "项目维护者安全公告",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "LiteLLM GHSA-mr5r-2ffj-28wp",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-gemini-managed-agents-ssrf",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "f5761f6575b7c3e9156dc537896015d3c9fc6c90b5031a540a20209f88f32191",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 4,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "可访问代理可达的内部数据或凭据。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "普通有效代理密钥即可访问受影响接口，无需其他用户交互。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限于暴露受影响接口的 LiteLLM 部署。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者描述了具体条件和后果。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+            "label": "LiteLLM GHSA-mr5r-2ffj-28wp",
+            "locator": "Affected versions / Summary / Impact",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "评估 LiteLLM 代理在该接口上的网络边界。",
+        "consequences": {
+          "potential": "暴露代理可达的内部服务响应和凭据。",
+          "observed": "公告未提供在野利用记录。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "根据实际网络隔离与代理身份权限复核后果。",
+        "score": 53
+      }
+    },
+    {
+      "id": "cve-2026-145604",
+      "title": "Mission Control 智能体密钥可越权读写同一工作区的其他智能体",
+      "summary": "维护者与 VulnCheck 披露，Mission Control 的部分接口缺少智能体自身权限检查。已有智能体密钥可读取同一工作区其他智能体的部分文件和任务记录，具备操作员权限的密钥还可能覆盖对方的角色配置和工作记忆。",
+      "externalId": "CVE-2026-145604",
+      "cveIds": [
+        "CVE-2026-145604"
+      ],
+      "cvePublishedAt": "2026-12-06",
+      "tags": [
+        "智能体权限",
+        "访问控制",
+        "工作记忆"
+      ],
+      "entities": [
+        "Builderz Labs",
+        "Mission Control"
+      ],
+      "preconditions": [
+        "调用方持有同一工作区的有效智能体密钥。覆盖文件需要操作员权限的密钥。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "builderz-labs/mission-control",
+          "ecosystem": "GitHub",
+          "affectedRange": "≥ 2.1.0，< 2.4.0",
+          "fixedVersion": "2.4.0",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145604.json"
+        }
+      ],
+      "limitations": "维护者公告列为 2.3.0 及以下，CNA 明确范围为 2.1.0 至 2.4.0 之前，版本表按 CNA 记录。研究来自静态代码审查，未在公开生产部署上运行。公告将边界限于同一工作区。",
+      "impact": "可泄露智能体内部文件、诊断记录和任务归属信息，操作员权限下还可更改特定文件。CNA 的 CVSS 3.1 和 4.0 评分均为 7.1。",
+      "recommendation": "升级至 2.4.0 或以上，核对现有智能体密钥的作用域以及异常读写。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-05",
+      "originalPublishedAt": "2026-12-05",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "cve",
+      "sourceName": "CVE 官方记录",
+      "evidence": "primary",
+      "evidenceLabel": "维护者公告、CNA 记录及修复版本",
+      "references": [
+        {
+          "label": "Mission Control GHSA-m853-89x5-hc89",
+          "url": "https://github.com/builderz-labs/mission-control/security/advisories/GHSA-m853-89x5-hc89",
+          "role": "primary"
+        },
+        {
+          "label": "VulnCheck CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145604.json",
+          "role": "primary"
+        },
+        {
+          "label": "维护者 v2.4.0 发布说明",
+          "url": "https://github.com/builderz-labs/mission-control/releases/tag/v2.4.0",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-145604",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "f73e92068dcc6b6bb5134483ce1dcc10f30f50d1375a591103a8639312721f4e",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 4,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "可读取其他智能体内部数据，操作员密钥可改动部分文件和记忆。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "F": {
+            "reason": "同一工作区的有效智能体密钥可直接进行越权读取。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "S": {
+            "reason": "限于受影响的 Mission Control 自托管版本及同一工作区。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "A": {
+            "reason": "维护者披露基于静态审查的具体路径。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/builderz-labs/mission-control/security/advisories/GHSA-m853-89x5-hc89",
+            "label": "Mission Control GHSA-m853-89x5-hc89",
+            "locator": "Affected versions / Description",
+            "accessedAt": "2026-12-08"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145604.json",
+            "label": "VulnCheck CNA 记录",
+            "locator": "datePublic / datePublished / affected / metrics",
+            "accessedAt": "2026-12-08"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/builderz-labs/mission-control/releases/tag/v2.4.0",
+            "label": "维护者 v2.4.0 发布说明",
+            "locator": "v2.4.0 发布说明",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "评估持有低权限智能体密钥时跨同一工作区读写的风险。",
+        "consequences": {
+          "potential": "同一工作区的智能体数据可能被未经授权读取或更改。",
+          "observed": "公告未提供在野利用记录。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "核对部署的密钥作用域与维护者公告和 CNA 范围的差异。",
+        "score": 53
+      }
+    },
+    {
+      "id": "research-cyera-model-weight-backdoor",
+      "title": "Cyera 受控测试发现改动模型权重可影响 OpenCode 的工具行为",
+      "summary": "Cyera 在受控实验中用经过改动的开放权重模型驱动 OpenCode。包含研究者设置的触发条件时，30 个编码任务中有 12 个执行了额外测试指令。对照实验中，未修改的模型在同样任务下没有触发该行为。",
+      "tags": [
+        "模型供应链",
+        "模型后门",
+        "编码智能体"
+      ],
+      "entities": [
+        "Cyera",
+        "OpenCode",
+        "Ollama"
+      ],
+      "limitations": "证据限于研究团队自行改动和部署的一套模型及工具组合，不能外推到原版模型或其他配置。未披露在野投递或受害组织。",
+      "impact": "实验展示了模型文件被替换或篡改后，编码智能体可能执行用户未授权的工具操作，即使外部可见的系统提示未改动。",
+      "recommendation": "校验模型来源和完整性，限制编码智能体的工具权限，并隔离未经验证的模型。",
+      "kind": "research",
+      "risk": "attack",
+      "publishedAt": "2026-12-03",
+      "originalPublishedAt": "2026-12-03",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "cyera",
+      "sourceName": "Cyera Research",
+      "evidence": "primary",
+      "evidenceLabel": "研究方原始实验及对照结果",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Cyera Phantom Injection 实验",
+          "url": "https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "research-cyera-model-weight-backdoor",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "f75b92ee95613ee85110cceacaff26bc584b83e516947ee220d0bed5c01372c6",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 1,
+          "A": 2
+        },
+        "confidence": "medium",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "改动后的模型可引起智能体执行额外操作。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要控制模型文件，并使智能体使用受影响的模型和工具配置。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "公开受控实验只覆盖一套配置。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "作者报告受控实验和未改权重的对照结果。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.cyera.com/research/phantom-injection-hidden-prompts-inside-model-weights",
+            "label": "Cyera Phantom Injection 实验",
+            "locator": "Evaluating the backdoor",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "评估实验中篡改模型后产生的未授权工具操作。",
+        "consequences": {
+          "potential": "工具可能执行超出用户原任务的操作，具体后果受工具权限限制。",
+          "observed": "触发条件下 30 个任务中有 12 个执行额外测试指令。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "复核可泛化的部署范围及实际工具权限。",
+        "score": 43
+      }
+    },
+    {
+      "id": "primary-uk-dwp-ai-enabled-intrusion",
+      "title": "英国 DWP 确认 AI 辅助攻击涉及后台凭据，部分在线服务曾离线",
+      "summary": "英国工作与养老金部（DWP）在 12 月 4 日更新中称，联合调查认定有攻击者借助 AI 工具实施入侵并访问了部分后台数字凭据。DWP 于 11 月 26 日预防性暂停部分在线服务，随后分批恢复，常规福利及养老金发放继续。",
+      "occurredAt": "2026-11-26",
+      "sourceUpdatedAt": "2026-12-04",
+      "tags": [
+        "AI 辅助攻击",
+        "后台凭据",
+        "公共服务"
+      ],
+      "entities": [
+        "DWP",
+        "NCSC",
+        "Government Cyber Coordination Centre"
+      ],
+      "limitations": "11 月 26 日为发现可疑活动并下线服务的日期。通报未公开攻击起始时间、进入系统的技术细节、具体 AI 工具或自动化程度。截至该更新，联合调查未发现客户数据或密码被访问的证据，调查仍在进行。",
+      "impact": "部分后台数字凭据被访问；在线福利服务分批恢复。DWP 称常规福利和养老金支付不受影响。",
+      "recommendation": "受影响服务的用户以 DWP 通报公布的恢复状态和办事渠道为准。",
+      "kind": "incident",
+      "risk": "abuse",
+      "publishedAt": "2026-11-27",
+      "originalPublishedAt": "2026-11-27",
+      "reviewedAt": "2026-12-08",
+      "sourceId": "uk-dwp",
+      "sourceName": "英国 DWP",
+      "evidence": "primary",
+      "evidenceLabel": "受害机构通报与联合调查结论",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "英国 DWP 事件通报及恢复时间线",
+          "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "primary-uk-dwp-ai-enabled-intrusion",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "282905139a075034a413d38ea62b0d066afebdd430693b97ec122dcc506a02e0",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 2,
+          "A": 5
+        },
+        "confidence": "high",
+        "activity": "confirmed_exploitation",
+        "evidence": {
+          "I": {
+            "reason": "联合调查确认部分后台数字凭据被访问。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "公开材料未说明入口、权限前提或 AI 工具用法。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "证据指向 DWP 的部分后台系统及在线服务。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "受影响机构根据联合调查确认归属为实际攻击。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+            "label": "英国 DWP 事件通报及恢复时间线",
+            "locator": "4 December update / How can you be sure it is safe to bring services back online",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "评估 DWP 后台凭据访问事件；缺少公开的初始访问条件。",
+        "consequences": {
+          "potential": null,
+          "observed": "后台凭据被访问，部分在线服务为处置而临时下线。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "等待公开技术复盘和凭据使用范围。",
+        "score": null
+      }
+    },
+    {
+      "id": "primary-together-ai-prompt-sample-leak",
+      "title": "Together AI 编码智能体误提交凭据，部分客户提示词样本被下载",
+      "summary": "Together AI 确认，编码智能体将能访问私有 Hugging Face 仓库的凭据提交到了公开 GitHub 仓库。未经授权的一方在凭据暴露期间下载了该私库中保存的部分无服务器推理请求样本。",
+      "tags": [
+        "编码智能体",
+        "凭据泄露",
+        "提示词数据"
+      ],
+      "entities": [
+        "Together AI",
+        "Hugging Face",
+        "GitHub"
+      ],
+      "limitations": "2026 年 6 至 7 月是采样期，通报没有给出凭据暴露或下载的确切日期、样本总量、受影响客户总数或敏感个人信息结论。五个被尝试验证的凭据属于 Dragos 的安全实验。",
+      "impact": "部分 MiniMax M3、GLM-5.2 和 Kimi K2.6 请求的提示词样本已被下载。Together AI 称仍在核对内容和客户通知范围。",
+      "recommendation": "按厂商建议为敏感推理工作启用零数据保留。收到事件通知后，检查可能写入提示词的凭据并按需轮换。",
+      "kind": "incident",
+      "risk": "failure",
+      "publishedAt": "2026-11-21",
+      "originalPublishedAt": "2026-11-21",
+      "reviewedAt": "2026-12-08",
+      "occurredAt": null,
+      "sourceId": "together-ai",
+      "sourceName": "Together AI",
+      "evidence": "primary",
+      "evidenceLabel": "推理服务运营方事故通报",
+      "cveIds": [],
+      "references": [
+        {
+          "label": "Together AI 提示词样本泄露通报",
+          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "primary-together-ai-prompt-sample-leak",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "417f36886f20d62b40d43a5123e31427bf7290f3484369470bab56a24855e9b5",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 2,
+          "A": 5
+        },
+        "confidence": "high",
+        "activity": "confirmed_exploitation",
+        "evidence": {
+          "I": {
+            "reason": "事故通报确认非授权下载了客户提示词样本。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "通报未公开私库凭据暴露时长及编码智能体误提交的授权前提。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限于厂商披露的无服务器推理服务样本集合。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "厂商调查确认外部下载及后续凭据测试。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+            "label": "Together AI 提示词样本泄露通报",
+            "locator": "What happened / Investigation and scope",
+            "accessedAt": "2026-12-08"
+          }
+        ],
+        "reason": "评估凭据暴露后私有推理样本被下载的事件。",
+        "consequences": {
+          "potential": "样本中的敏感信息可能暴露。",
+          "observed": "未经授权的一方下载了私库中的提示词样本。"
+        },
+        "assessedAt": "2026-12-08",
+        "reviewed": false,
+        "reviewNotes": "等待受影响样本内容与客户范围结论。",
+        "score": null
       }
     }
   ]

@@ -1,14 +1,14 @@
 {
   "meta": {
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-08",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
-      "start": "2026-12-05",
-      "end": "2026-12-05",
+      "start": "2026-12-07",
+      "end": "2026-12-07",
       "total": 1,
       "sections": [
         {
@@ -20,6 +20,59 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-gray-swan-ipi-black"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-gambit-bus-company-intrusion"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "total": 3,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "advisory-litellm-gemini-managed-agents-ssrf",
+            "cve-2026-145604"
+          ]
         },
         {
           "kind": "research",
@@ -59,7 +112,7 @@
       "mode": "daily",
       "start": "2026-12-03",
       "end": "2026-12-03",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -76,7 +129,9 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-cyera-model-weight-backdoor"
+          ]
         }
       ]
     },
@@ -194,6 +249,31 @@
     },
     {
       "mode": "daily",
+      "start": "2026-11-27",
+      "end": "2026-11-27",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-uk-dwp-ai-enabled-intrusion"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-11-26",
       "end": "2026-11-26",
       "total": 2,
@@ -270,6 +350,31 @@
             "research-claude-code-permission-policy-replies",
             "research-sed-agentdojo-policy-poisoning"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-21",
+      "end": "2026-11-21",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-together-ai-prompt-sample-leak"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },
@@ -2201,14 +2306,40 @@
   "weekly": [
     {
       "mode": "weekly",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-gray-swan-ipi-black"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
       "start": "2026-11-30",
       "end": "2026-12-06",
-      "total": 14,
+      "total": 18,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-gambit-bus-company-intrusion",
             "primary-pipedream-connector-credentials-compromise",
             "primary-perplexity-cairn-credential-probing",
             "primary-microsoft-cyberstrikeai-isp"
@@ -2218,6 +2349,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-litellm-gemini-managed-agents-ssrf",
+            "cve-2026-145604",
             "cve-2026-144226",
             "cve-2026-141517",
             "cve-2026-142134",
@@ -2234,6 +2367,7 @@
           "label": "研究披露",
           "itemIds": [
             "research-openai-anthropic-cryptography-joint-statement",
+            "research-cyera-model-weight-backdoor",
             "research-unit42-neural-override"
           ]
         }
@@ -2243,12 +2377,13 @@
       "mode": "weekly",
       "start": "2026-11-23",
       "end": "2026-11-29",
-      "total": 9,
+      "total": 10,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-uk-dwp-ai-enabled-intrusion",
             "primary-unit42-agent-campaigns"
           ]
         },
@@ -2278,12 +2413,13 @@
       "mode": "weekly",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "total": 15,
+      "total": 16,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-together-ai-prompt-sample-leak",
             "primary-amazon-cairn-monai-intrusion",
             "primary-agent-framework-pypi-malware",
             "primary-bitdefender-agent-repository-malware",

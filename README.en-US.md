@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-06 (`Asia/Shanghai`) |
-| Deduplicated entries | 166 (44 real-world incidents / 63 vulnerability advisories / 59 research disclosures) |
-| With primary disclosure | 157 |
-| With explicit CVE IDs | 67 |
-| Contributing sources | 35 |
+| Snapshot review date | 2026-12-08 (`Asia/Shanghai`) |
+| Deduplicated entries | 173 (47 real-world incidents / 65 vulnerability advisories / 61 research disclosures) |
+| With primary disclosure | 164 |
+| With explicit CVE IDs | 68 |
+| Contributing sources | 40 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 127 scored / 20 insufficient evidence / 19 not applicable / 0 pending |
+| ASO assessment coverage | 130 scored / 23 insufficient evidence / 20 not applicable / 0 pending |
 
-The December 6 update adds five entries covering the Pipedream credential compromise, blocked credential probing against Perplexity, two vulnerability advisories, and a joint cryptography statement from OpenAI and Anthropic. CVE publication dates are tracked separately from the earliest traceable disclosure dates. See the [update verification log](research/update-2026-12-06.md).
+The December 8 update adds seven entries covering incidents at the UK DWP, Together AI, and a US bus company, advisories from LiteLLM and Mission Control, and controlled studies from Cyera and Gray Swan. It also records Pipedream's phased recovery. CVE publication dates are tracked separately from the earliest traceable disclosure dates. See the [update verification log](research/update-2026-12-08.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-11-22.md](research/update-2026-11-22.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-08.md](research/update-2026-12-08.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 
@@ -115,4 +115,4 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 
 Fudan University JADE Team: [Group Homepage](https://whitzard-ai.github.io/index.html) | [Members](https://whitzard-ai.github.io/member.html); contact: Prof. Mi Zhang ([mi_zhang@fudan.edu.cn](mailto:mi_zhang@fudan.edu.cn)).
 
-Copyright of all primary materials belongs to their respective authors. This site provides independently written Chinese digests and links to original disclosures without redistributing third-party full texts or PDFs. Code version `0.4.1`; snapshot review date `2026-11-22` (historical entries are not re-verified in full on every update). No user accounts, online LLM summarization, or third-party analytics scripts.
+Copyright of all primary materials belongs to their respective authors. This site provides independently written Chinese digests and links to original disclosures without redistributing third-party full texts or PDFs. Code version `0.4.1`. The date in the table marks the latest incremental review. No user accounts, online LLM summarization, or third-party analytics scripts.
