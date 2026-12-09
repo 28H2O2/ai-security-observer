@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 173,
+  "total": 180,
   "byKind": {
-    "advisory": 65,
-    "incident": 47,
-    "research": 61
+    "advisory": 67,
+    "incident": 51,
+    "research": 62
   },
   "byRisk": {
-    "abuse": 27,
-    "attack": 129,
+    "abuse": 30,
+    "attack": 133,
     "autonomy": 12,
     "failure": 5
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 164
+    "primary": 171
   },
-  "withCve": 68,
+  "withCve": 70,
   "statuses": {
-    "scored": 130,
-    "insufficient_evidence": 23,
-    "not_applicable": 20,
+    "scored": 133,
+    "insufficient_evidence": 26,
+    "not_applicable": 21,
     "needs_review": 0
   },
-  "assessed": 173,
+  "assessed": 180,
   "applicability": {
-    "applicable": 153,
-    "notApplicable": 20,
+    "applicable": 159,
+    "notApplicable": 21,
     "undetermined": 0
   },
   "pending": [
@@ -247,6 +247,34 @@
       "reason": "评估凭据暴露后私有推理样本被下载的事件。",
       "missingDimensions": [
         "F"
+      ]
+    },
+    {
+      "itemId": "primary-crowdstrike-apereo-cas-intrusions",
+      "title": "CrowdStrike 披露三起 Apereo CAS 入侵，一家保险公司约 9,000 个 TOTP 种子被窃",
+      "status": "insufficient_evidence",
+      "reason": "评估三起公开可追溯的 CAS 入侵，初始访问完整条件未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-safedep-fake-mit-ai-api",
+      "title": "冒充 MIT 的 AI 接口向编码智能体投递 StealC",
+      "status": "insufficient_evidence",
+      "reason": "区分确认在野投递、研究样本行为与仍未知的受害终端范围。",
+      "missingDimensions": [
+        "S"
+      ]
+    },
+    {
+      "itemId": "primary-doordash-ai-assisted-data-breach",
+      "title": "DoorDash 确认攻击者借助 AI 访问用户联系信息",
+      "status": "insufficient_evidence",
+      "reason": "厂商确认存在实际入侵，完整入口和受害规模未披露。",
+      "missingDimensions": [
+        "F",
+        "S"
       ]
     }
   ]

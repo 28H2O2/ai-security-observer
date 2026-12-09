@@ -9715,8 +9715,8 @@
           "kind": "reference",
           "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
           "label": "Pipedream 事故通报及调查更新",
-          "locator": "12 月 5 日 20:22 UTC 更新，开发环境、工作区与修复",
-          "accessedAt": "2026-12-08"
+          "locator": "12 月 5 日 20:22 UTC 更新，开发环境、工作区与修复；12 月 8 日 17:38 与 20:46 UTC 更新，事件投递和恢复安排",
+          "accessedAt": "2026-12-09"
         },
         {
           "id": "s2",
@@ -9724,7 +9724,7 @@
           "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
           "label": "Perplexity Computer 连接器事故通报",
           "locator": "Investigating 与 Monitoring 更新",
-          "accessedAt": "2026-12-08"
+          "accessedAt": "2026-12-09"
         },
         {
           "id": "s3",
@@ -9732,19 +9732,19 @@
           "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
           "label": "Perplexity Slack 集成事故通报",
           "locator": "Identified 公告，Slack 密钥",
-          "accessedAt": "2026-12-08"
+          "accessedAt": "2026-12-09"
         }
       ],
       "activity": "confirmed_exploitation",
       "reason": "以工作区邀请漏洞导致的凭据外泄为评估对象，入口的完整利用条件未知。",
       "consequences": {
         "potential": "可取得工作区内静态 API 密钥，并按密钥权限调用下游服务。",
-        "observed": "厂商确认部分静态 API 密钥外泄及下游调用；截至 12 月 8 日最新通报，Connect 和 Workflows 仍按计划分阶段恢复。"
+        "observed": "厂商确认静态 API 密钥外泄及下游调用。入站事件接收已恢复，Connect 整体恢复预期推迟，Workflows 恢复时间待公布。"
       },
-      "assessedAt": "2026-12-08",
+      "assessedAt": "2026-12-09",
       "reviewed": false,
       "reviewNotes": "自动评估尚未人工复核。请核对取值与所列原始证据。",
-      "itemFingerprint": "c40b6bbc3199fdfe6a5aff625d13f9f6e623a62932c87de41df994e28610ed9d"
+      "itemFingerprint": "ee1bf81655573d705371e69e7130d8de8f92694c7d87f449eafbf06f40f61474"
     },
     {
       "itemId": "primary-perplexity-cairn-credential-probing",
@@ -10380,6 +10380,453 @@
       "assessedAt": "2026-12-08",
       "reviewed": false,
       "reviewNotes": "等待受影响样本内容与客户范围结论。"
+    },
+    {
+      "itemId": "primary-microsoft-clickfix-opencode-crypto",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "03f69afb31a40492da1869b19e7a5a6d468d60b04b1b1c1f8e62ab03382c8148",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 2,
+        "S": 2,
+        "A": 3
+      },
+      "confidence": "medium",
+      "activity": "observed_attempts",
+      "evidence": {
+        "I": {
+          "reason": "样本具备收集浏览器会话数据及在终端执行未授权任务的能力。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "需要用户受诱导手动运行本地命令，攻击面限于报告所分析的终端配置。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "报告限定 Windows 终端和所列浏览器。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "微软观测到在野投递，并验证了样本功能。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+          "label": "Microsoft Threat Intelligence 原始调查",
+          "locator": "Attack chain overview / Mitigation and protection guidance",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "评估被观察到的恶意投递及其终端数据风险。",
+      "consequences": {
+        "potential": "浏览器会话数据或终端信息可能被未授权访问。",
+        "observed": "微软识别了恶意页面及样本，未公布终端失陷或外传统计。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-crowdstrike-apereo-cas-intrusions",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "198702bb37aeafb34fa24eb85bd21105a8982201e99d8f24df544ac0726df447",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 5,
+        "F": null,
+        "S": 2,
+        "A": 4
+      },
+      "confidence": "high",
+      "activity": "in_the_wild",
+      "evidence": {
+        "I": {
+          "reason": "调查确认身份提供方的 MFA 种子及签名材料失窃。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "报告列出最可能的初始访问原因，三起事件的入口未逐一确认。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "公开调查覆盖三个失陷环境，未统计其他部署。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "原始响应调查记录三起在野入侵。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+          "label": "CrowdStrike 对三起 Apereo CAS 入侵的调查",
+          "locator": "Overview / Case 2: Multinational Insurance Company / Conclusion",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "评估三起公开可追溯的 CAS 入侵，初始访问完整条件未知。",
+      "consequences": {
+        "potential": "联邦认证系统依赖的签名和 MFA 信任可能被滥用。",
+        "observed": "一家保险公司约 9,000 个 TOTP 种子及认证材料被转移。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-safedep-fake-mit-ai-api",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "72c4b49a905cbb1c2e5852dcf3384c56d363ddcd2a98a82a6ebdfbb2479f047e",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 3,
+        "F": 2,
+        "S": null,
+        "A": 3
+      },
+      "confidence": "medium",
+      "activity": "observed_attempts",
+      "evidence": {
+        "I": {
+          "reason": "被分析的窃密软件可危及浏览器会话和应用凭据。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "用户需采用仿冒服务且智能体具备本地执行权限。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "报告没有确认受影响的客户端版本、终端规模或普遍配置。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "调查方捕获到活跃服务的恶意响应与样本。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+          "label": "SafeDep 原始调查",
+          "locator": "Key findings / Impact",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://safedep.io/ti/campaigns/fake-ai-tools-stealc",
+          "label": "SafeDep 活动记录",
+          "locator": "Campaign summary",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "区分确认在野投递、研究样本行为与仍未知的受害终端范围。",
+      "consequences": {
+        "potential": "允许本地执行的终端可能受到窃密软件影响。",
+        "observed": "研究者观测到在线仿冒服务投递恶意内容并验证了下发样本。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "research-checkpoint-eggshell",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "22a80d90817058ed1c3d38beb8d747069ee9d2088836bd4902ebd0a412fb3a0e",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://arxiv.org/abs/2612.09713v1",
+          "label": "Eggshell 作者预印本 v1",
+          "locator": "Abstract / Submission history",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://arxiv.org/pdf/2612.09713v1",
+          "label": "Eggshell 预印本正文",
+          "locator": "Title page / Section 4.2 / Exact success counts",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "评测涵盖多个工作流与攻击目标，无法界定单一待评分的缺陷。",
+      "consequences": {
+        "potential": null,
+        "observed": "最强模型在指定设置下各有 26/207 个会话达到评测目标。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-doordash-ai-assisted-data-breach",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "c394902f96d80a95550d97891c707909663197c7ed7ae80681e9c7e9ef52ee10",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 3,
+        "F": null,
+        "S": null,
+        "A": 5
+      },
+      "confidence": "high",
+      "activity": "confirmed_exploitation",
+      "evidence": {
+        "I": {
+          "reason": "厂商确认未授权访问涉及个人联系信息和部分配送记录。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "厂商未公开初始进入条件。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "厂商未确认受影响用户总数，第三方的邮件地址计数口径不同。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "厂商调查确认未授权访问已发生。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://help.doordash.com/consumers/s/article/november-2026-security-incident",
+          "label": "DoorDash 客户事故公告",
+          "locator": "What data was accessed? / How did the incident happen?",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+          "label": "Have I Been Pwned 数据登记",
+          "locator": "Breach Overview / Affected Addresses / Added to HIBP",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "厂商确认存在实际入侵，完整入口和受害规模未披露。",
+      "consequences": {
+        "potential": "泄露的接触信息可能被用于定向钓鱼。",
+        "observed": "厂商确认攻击者访问用户信息，涉及的数据类别因人而异。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-145672",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "ee1e481f3b4e887b47901282834fd8ee4ef3b7fcfc6e0fe2d24076b727b0e356",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 5,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "影响包括企业版代理管理密钥暴露。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "维护者确认相关代理接口可在无认证和无用户交互条件下远程访问。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "存在明确修复范围，受企业版授权和可达接口限制。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者描述具体影响和条件，材料未披露在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8",
+          "label": "LiteLLM 维护者 GHSA-w4c7-34wj-hqm8",
+          "locator": "Affected versions / Patched versions / Summary",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json",
+          "label": "VulnCheck CNA 记录",
+          "locator": "cveMetadata / containers.cna.affected / metrics",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "评估受影响企业版代理的未认证文件读取。",
+      "consequences": {
+        "potential": "代理进程可访问的部分文件及管理密钥可能失密。",
+        "observed": "已披露文件读取及管理密钥暴露风险；公告未记载生产环境中的实际利用。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-142748",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "9e484e6a2362173d7df13356a1123dbbe330c1a79b983163d83042956ccf4d54",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 5,
+        "S": 3,
+        "A": 2
+      },
+      "confidence": "high",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "微软确认存在远程任意代码执行后果。",
+          "sources": [
+            "ref2",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "研究方验证了具有所需 ASP.NET 组件的标准部署无需已有认证。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "微软列明多个 Windows 与 .NET Framework 组合，限制为受影响组件。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "研究方公布受控验证结果，读到的材料未确认在野利用。",
+          "sources": [
+            "ref1",
+            "ref4"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "label": "Searchlight Cyber 原始披露",
+          "locator": "Disclosure / research validation",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json",
+          "label": "微软 CNA 记录",
+          "locator": "cveMetadata / affected / metrics",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+          "label": "微软更新与缓解指南",
+          "locator": "Overview / What you need to do",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref4",
+          "kind": "reference",
+          "url": "https://openai.com/index/vulnerability-response-with-ai/",
+          "label": "OpenAI 协调披露记录",
+          "locator": "Understanding how far a vulnerability reaches",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "reason": "评估受影响 IIS 与 ASP.NET Framework 部署上的未认证远程代码执行。",
+      "consequences": {
+        "potential": "受影响服务可能执行未授权代码。",
+        "observed": "研究者在新部署环境中验证了漏洞；核验材料未确认在野利用。"
+      },
+      "assessedAt": "2026-12-09",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
     }
   ]
 }

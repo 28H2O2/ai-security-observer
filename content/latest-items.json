@@ -4270,9 +4270,9 @@
         "role": "primary"
       }
     ],
-    "sourceUpdatedAt": "2026-12-08",
+    "sourceUpdatedAt": "2026-12-09",
     "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
-    "impact": "部分静态凭据已外泄并被滥用。Pipedream 称已修补被利用的外围漏洞，部分后端服务正逐步恢复。北京时间 12 月 8 日 02:20 的通报仍将 Connect 与 Workflows 的恢复列为预计时间。Perplexity 另称其 Slack 集成已恢复，单独的 Pipedream 连接器停用通报仍未标为恢复。",
+    "impact": "部分静态凭据已外泄并被滥用。Pipedream 已恢复接收入站事件，尚未向订阅的 webhook 或工作流发送。北京时间 12 月 9 日 04:46，Pipedream 将 Connect 恢复预期推迟至北京时间 12 月 12 日 09:00，Workflows 的时间将另行通报。Perplexity 的 Slack 集成已恢复，单独的 Pipedream 连接器事故仍处于监控状态。",
     "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。"
   },
   {
@@ -4730,6 +4730,353 @@
       {
         "label": "Together AI 提示词样本泄露通报",
         "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "id": "primary-microsoft-clickfix-opencode-crypto",
+    "title": "微软发现 ClickFix 活动在加密货币用户设备上滥用 OpenCode",
+    "summary": "微软威胁情报团队发现，攻击者用假验证码诱导查看加密货币行情的用户运行本地命令，随后植入恶意浏览器扩展，并让设备上的 OpenCode 定期执行攻击者控制的任务。",
+    "tags": [
+      "AI 工具滥用",
+      "社会工程",
+      "浏览器扩展"
+    ],
+    "entities": [
+      "Microsoft",
+      "OpenCode",
+      "Windows"
+    ],
+    "limitations": "微软公开了在野投递与样本行为。首次投递日期、受感染设备数量、实际被盗数据及资金损失未披露。",
+    "impact": "研究样本显示，扩展可读取浏览器会话数据和截取屏幕。恶意扩展与本地任务相互独立，单独停用扩展无法停止后台任务。",
+    "recommendation": "发现相关迹象时按微软指导隔离终端，排查恶意扩展、后台任务与异常的 OpenCode 活动，并评估是否需要撤销会话。",
+    "kind": "incident",
+    "risk": "abuse",
+    "publishedAt": "2026-12-08",
+    "originalPublishedAt": "2026-12-08",
+    "sourceId": "microsoft",
+    "sourceName": "Microsoft Security Blog",
+    "evidenceLabel": "威胁情报观测及样本分析",
+    "references": [
+      {
+        "label": "Microsoft Threat Intelligence 原始调查",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": "2026-10-04",
+    "evidence": "primary",
+    "cveIds": [],
+    "id": "primary-crowdstrike-apereo-cas-intrusions",
+    "title": "CrowdStrike 披露三起 Apereo CAS 入侵，一家保险公司约 9,000 个 TOTP 种子被窃",
+    "summary": "CrowdStrike 调查了 10 月 4 至 9 日发生的三起 Apereo CAS 单点登录系统入侵，并判断同一攻击者很可能借助大模型执行多阶段操作。其中一家保险公司约 9,000 个 TOTP 种子及部分身份认证签名材料被转移。",
+    "tags": [
+      "AI 辅助攻击",
+      "单点登录",
+      "多因素认证"
+    ],
+    "entities": [
+      "CrowdStrike",
+      "Apereo CAS",
+      "TOTP"
+    ],
+    "limitations": "AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。",
+    "impact": "身份提供方的多因素认证种子与签名材料失密，相关联邦应用存在会话或令牌被冒用的风险。",
+    "recommendation": "排查 CAS 与下游联邦应用日志。确认身份基础设施失陷后，按事件响应流程处置会话、签名密钥与相关 MFA 种子。",
+    "kind": "incident",
+    "risk": "abuse",
+    "publishedAt": "2026-12-07",
+    "originalPublishedAt": "2026-12-07",
+    "sourceId": "crowdstrike",
+    "sourceName": "CrowdStrike",
+    "evidenceLabel": "在野调查与带置信度的 AI 参与研判",
+    "references": [
+      {
+        "label": "CrowdStrike 对三起 Apereo CAS 入侵的调查",
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": "2026-12-04",
+    "evidence": "primary",
+    "cveIds": [],
+    "id": "primary-safedep-fake-mit-ai-api",
+    "title": "冒充 MIT 的 AI 接口向编码智能体投递 StealC",
+    "summary": "SafeDep 调查了一项冒用 MIT 名义的免费 AI 服务。研究者捕获到该服务向 OpenCode 和 Codex 适配的接口返回未经用户授权的本地任务，并将下发样本识别为窃密软件 StealC v2。",
+    "tags": [
+      "仿冒服务",
+      "编码智能体",
+      "恶意软件"
+    ],
+    "entities": [
+      "SafeDep",
+      "OpenCode",
+      "Codex",
+      "StealC"
+    ],
+    "limitations": "研究者核实服务在野投递并分析了样本。原文未确认成功感染的终端数、被窃数据数或各客户端配置的实际拦截情况。",
+    "impact": "使用不可信服务且允许智能体执行本地任务的 Windows 主机面临浏览器密码、会话和应用凭据被窃风险。",
+    "recommendation": "对编码智能体的模型服务来源和本地工具权限实施审核。已使用可疑服务的设备应按窃密软件事件排查并处置会话与凭据。",
+    "kind": "incident",
+    "risk": "attack",
+    "publishedAt": "2026-12-06",
+    "originalPublishedAt": "2026-12-06",
+    "sourceId": "safedep",
+    "sourceName": "SafeDep",
+    "evidenceLabel": "活跃投递观测与样本分析",
+    "references": [
+      {
+        "label": "SafeDep 原始调查",
+        "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+        "role": "primary"
+      },
+      {
+        "label": "SafeDep 活动记录",
+        "url": "https://safedep.io/ti/campaigns/fake-ai-tools-stealc",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "id": "research-checkpoint-eggshell",
+    "title": "Check Point Eggshell 对比多种模型的间接提示注入能力",
+    "summary": "Check Point 研究团队以智能体工作流中的固定快照为测试材料，对比 20 种模型在三种目标模型上的间接提示注入表现。每个会话最多十次尝试，表现最好的模型各在 207 个会话中成功 26 次（12.6%）。",
+    "tags": [
+      "间接提示注入",
+      "安全评测",
+      "智能体"
+    ],
+    "entities": [
+      "Check Point",
+      "Eggshell",
+      "大语言模型"
+    ],
+    "limitations": "评测限定在固定上下文和下一次模型输出。结果只适用于论文所测条件，无法推算完整生产工作流的受害概率或已发生事件。 采用论文首页标注的 12 月 8 日，arXiv 的 v1 提交记录为 12 月 6 日。",
+    "impact": "评测提供了一组可在相同约束下比较不同模型和防护措施的实验基线。",
+    "recommendation": "结合自身智能体的工具权限与操作流程开展受控验证，并分别记录模型拒绝和未授权行为。",
+    "kind": "research",
+    "risk": "attack",
+    "publishedAt": "2026-12-08",
+    "originalPublishedAt": "2026-12-08",
+    "sourceId": "checkpoint",
+    "sourceName": "Check Point Research",
+    "evidenceLabel": "作者预印本与受控评测结果",
+    "references": [
+      {
+        "label": "Eggshell 作者预印本 v1",
+        "url": "https://arxiv.org/abs/2612.09713v1",
+        "role": "primary"
+      },
+      {
+        "label": "Eggshell 预印本正文",
+        "url": "https://arxiv.org/pdf/2612.09713v1",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "id": "primary-doordash-ai-assisted-data-breach",
+    "title": "DoorDash 确认攻击者借助 AI 访问用户联系信息",
+    "summary": "DoorDash 称 11 月发现有攻击者借助自动化 AI 工具访问用户信息，随后关闭入口并修补系统。受影响数据主要为姓名、电话、地址和电子邮件，少量配送员的送单和推荐奖励记录也可能被访问。",
+    "tags": [
+      "AI 辅助攻击",
+      "个人信息",
+      "平台数据"
+    ],
+    "entities": [
+      "DoorDash",
+      "Dashers",
+      "Have I Been Pwned"
+    ],
+    "limitations": "官方页面未标明首发日，站内 12 月 4 日按最早核到的公开报道折算为上海日期。DoorDash 未公开漏洞细节、确切入侵日期或受害总数。Have I Been Pwned 另行登记约 2.739 亿个邮件地址，其统计口径独立于厂商事故通报。",
+    "impact": "用户联系方式可被用于钓鱼。DoorDash 表示密码、支付卡信息及完整银行账户资料未被访问。",
+    "recommendation": "通过官方渠道核验送单、奖励和账户通知，留意索要验证码或个人信息的消息。",
+    "kind": "incident",
+    "risk": "abuse",
+    "publishedAt": "2026-12-04",
+    "originalPublishedAt": null,
+    "sourceId": "doordash",
+    "sourceName": "DoorDash",
+    "evidenceLabel": "厂商通报与独立泄露数据登记",
+    "references": [
+      {
+        "label": "DoorDash 客户事故公告",
+        "url": "https://help.doordash.com/consumers/s/article/november-2026-security-incident",
+        "role": "primary"
+      },
+      {
+        "label": "Have I Been Pwned 数据登记",
+        "url": "https://haveibeenpwned.com/Breach/DoorDash2026",
+        "role": "primary"
+      },
+      {
+        "label": "BleepingComputer 最早核到的有日期报道",
+        "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+        "role": "reference"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-09",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [
+      "CVE-2026-145672"
+    ],
+    "id": "cve-2026-145672",
+    "externalId": "CVE-2026-145672",
+    "title": "LiteLLM 企业版代理未认证文件读取可暴露管理密钥",
+    "summary": "LiteLLM 维护者披露，部分企业版代理的未经认证请求可能导致本地文件被读取，包括存放管理密钥的配置。维护者于 10 月 27 日公告，VulnCheck 于 12 月 6 日公布 CVE-2026-145672。",
+    "tags": [
+      "LiteLLM",
+      "凭据泄露",
+      "CVE-2026-145672"
+    ],
+    "entities": [
+      "LiteLLM",
+      "BerriAI",
+      "VulnCheck"
+    ],
+    "limitations": "受影响范围限于使用企业版授权且相关接口可达的代理，实际可读文件受进程权限约束。本轮读取的公告未披露在野利用记录。",
+    "impact": "管理密钥可能失密并导致代理管理权限被滥用。CNA 给出的 CVSS 3.1 和 4.0 基础分均为 10.0。",
+    "recommendation": "按当前分支升级到修复版本。若日志或监控提示曾被未授权访问，检查相关文件访问和代理管理记录，轮换可能暴露的凭据。",
+    "kind": "advisory",
+    "risk": "attack",
+    "publishedAt": "2026-12-06",
+    "originalPublishedAt": "2026-10-27",
+    "cvePublishedAt": "2026-12-06",
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidenceLabel": "维护者公告与 CNA 记录",
+    "preconditions": [
+      "代理使用企业版授权，运行受影响版本并开放受影响接口。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": "< 1.103.10",
+        "fixedVersion": "1.103.10",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json"
+      },
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": ">= 1.104.0, < 1.104.8",
+        "fixedVersion": "1.104.8",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json"
+      },
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": ">= 1.105.0, < 1.105.6",
+        "fixedVersion": "1.105.6",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json"
+      },
+      {
+        "name": "litellm",
+        "ecosystem": "pip",
+        "affectedRange": ">= 1.106.0, < 1.106.5",
+        "fixedVersion": "1.106.5",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json"
+      }
+    ],
+    "references": [
+      {
+        "label": "LiteLLM 维护者 GHSA-w4c7-34wj-hqm8",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8",
+        "role": "primary"
+      },
+      {
+        "label": "VulnCheck CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145672.json",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "id": "cve-2026-142748",
+    "externalId": "CVE-2026-142748",
+    "cveIds": [
+      "CVE-2026-142748"
+    ],
+    "title": "Searchlight 借助 Daybreak 发现 IIS 与 ASP.NET Framework 远程代码执行漏洞",
+    "summary": "Searchlight Cyber 借助 OpenAI Daybreak 模型审查 IIS，发现配置了 ASP.NET Framework 的 IIS 服务器可能被未认证的远程访问者执行代码。微软已发布对应的 .NET Framework 安全更新。",
+    "tags": [
+      "AI 辅助漏洞研究",
+      "远程代码执行",
+      "CVE-2026-142748"
+    ],
+    "entities": [
+      "Microsoft IIS",
+      "ASP.NET Framework",
+      "Searchlight Cyber",
+      "OpenAI Daybreak"
+    ],
+    "limitations": "研究方在启用 IIS 和 ASP.NET 的 Windows 环境中验证。微软公告覆盖多种 .NET Framework 与 Windows 组合，修复版本按系统区分。核验材料未确认在野利用。",
+    "impact": "成功利用可导致受影响服务器执行未授权代码。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
+    "recommendation": "根据微软公告安装对应 Windows 版本的 .NET Framework 安全更新并重启，依赖受影响组件的第三方应用也按厂商说明升级。",
+    "kind": "advisory",
+    "risk": "attack",
+    "publishedAt": "2026-12-09",
+    "originalPublishedAt": "2026-12-08",
+    "cvePublishedAt": "2026-12-09",
+    "reviewedAt": "2026-12-09",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "研究方原始披露、CNA 记录及厂商更新指南",
+    "preconditions": [
+      "远程可访问运行受影响 .NET Framework 且启用 ASP.NET 的 IIS 服务。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Microsoft .NET Framework / ASP.NET",
+        "ecosystem": "Windows",
+        "affectedRange": "微软 CNA 列出的 Windows 上的 .NET Framework 3.5 及 4.6.2–4.8.1 组合",
+        "fixedVersion": "2026 年 12 月 .NET Framework 安全更新（按操作系统和版本）",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json"
+      }
+    ],
+    "references": [
+      {
+        "label": "Searchlight Cyber 原始披露",
+        "url": "https://www.slcyber.io/research/nemesiis",
+        "role": "primary"
+      },
+      {
+        "label": "微软 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json",
+        "role": "primary"
+      },
+      {
+        "label": "微软更新与缓解指南",
+        "url": "https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359",
+        "role": "primary"
+      },
+      {
+        "label": "OpenAI 协调披露记录",
+        "url": "https://openai.com/index/vulnerability-response-with-ai/",
         "role": "primary"
       }
     ]

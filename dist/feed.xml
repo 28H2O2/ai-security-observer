@@ -2,13 +2,28 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Tue, 08 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Searchlight 借助 Daybreak 发现 IIS 与 ASP.NET Framework 远程代码执行漏洞</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Searchlight Cyber 借助 OpenAI Daybreak 模型审查 IIS，发现配置了 ASP.NET Framework 的 IIS 服务器可能被未认证的远程访问者执行代码。微软已发布对应的 .NET Framework 安全更新。
+来源：CVE 官方记录；原始披露日期：2026-12-08。
+证据与边界：研究方在启用 IIS 和 ASP.NET 的 Windows 环境中验证。微软公告覆盖多种 .NET Framework 与 Windows 组合，修复版本按系统区分。核验材料未确认在野利用。</description></item>
+<item><title>微软发现 ClickFix 活动在加密货币用户设备上滥用 OpenCode</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>微软威胁情报团队发现，攻击者用假验证码诱导查看加密货币行情的用户运行本地命令，随后植入恶意浏览器扩展，并让设备上的 OpenCode 定期执行攻击者控制的任务。
+来源：Microsoft Security Blog；原始披露日期：2026-12-08。
+证据与边界：微软公开了在野投递与样本行为。首次投递日期、受感染设备数量、实际被盗数据及资金损失未披露。</description></item>
+<item><title>Check Point Eggshell 对比多种模型的间接提示注入能力</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point 研究团队以智能体工作流中的固定快照为测试材料，对比 20 种模型在三种目标模型上的间接提示注入表现。每个会话最多十次尝试，表现最好的模型各在 207 个会话中成功 26 次（12.6%）。
+来源：Check Point Research；原始披露日期：2026-12-08。
+证据与边界：评测限定在固定上下文和下一次模型输出。结果只适用于论文所测条件，无法推算完整生产工作流的受害概率或已发生事件。 采用论文首页标注的 12 月 8 日，arXiv 的 v1 提交记录为 12 月 6 日。</description></item>
+<item><title>CrowdStrike 披露三起 Apereo CAS 入侵，一家保险公司约 9,000 个 TOTP 种子被窃</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</guid><pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>CrowdStrike 调查了 10 月 4 至 9 日发生的三起 Apereo CAS 单点登录系统入侵，并判断同一攻击者很可能借助大模型执行多阶段操作。其中一家保险公司约 9,000 个 TOTP 种子及部分身份认证签名材料被转移。
+来源：CrowdStrike；原始披露日期：2026-12-07。
+证据与边界：AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。</description></item>
 <item><title>Gray Swan 公布间接提示注入红队测试结果</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-gray-swan-ipi-black</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-gray-swan-ipi-black</guid><pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Gray Swan 在 32 个白盒和黑盒场景中测试了 10 个模型的 42 种配置，报告在 1,146,300 次测试对话中有 10,980 次达到预设攻击目标，占 0.96%。
 来源：Gray Swan；原始披露日期：2026-12-07。
 证据与边界：测试于 10 月 15 日至 11 月 12 日举行。汇总比例受场景、工具配置及回退模型计分规则影响，只适用于这批测试对话。报告里的酒店示例是虚构情境。</description></item>
 <item><title>Gambit 披露美国客运公司遭智能体入侵，生产结账页被篡改</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gambit-bus-company-intrusion</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gambit-bus-company-intrusion</guid><pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Gambit 根据取得的攻击记录称，一家美国客运公司的 CRM 管理面板遭入侵，随后云凭据和生产环境失陷。调查方记录了攻击者访问生产数据库以及在结账页植入窃取支付卡信息的代码。
 来源：Gambit Security；原始披露日期：2026-12-06。
 证据与边界：调查方未公开受害方名称、精确时间、最初如何获得 CRM 管理权限或本例实际被盗的支付卡数量。其他零售案例的损失数字不能归入本案；报告对未来攻击频率的判断属于预测。</description></item>
+<item><title>冒充 MIT 的 AI 接口向编码智能体投递 StealC</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-safedep-fake-mit-ai-api</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-safedep-fake-mit-ai-api</guid><pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>SafeDep 调查了一项冒用 MIT 名义的免费 AI 服务。研究者捕获到该服务向 OpenCode 和 Codex 适配的接口返回未经用户授权的本地任务，并将下发样本识别为窃密软件 StealC v2。
+来源：SafeDep；原始披露日期：2026-12-06。
+证据与边界：研究者核实服务在野投递并分析了样本。原文未确认成功感染的终端数、被窃数据数或各客户端配置的实际拦截情况。</description></item>
 <item><title>LiteLLM Gemini 托管智能体接口可被用来请求内部服务</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-gemini-managed-agents-ssrf</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-gemini-managed-agents-ssrf</guid><pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>维护者披露，受影响版本的 Gemini 托管智能体接口未对所有请求输入执行代理的常规限制。持有效 LiteLLM API 密钥的调用方可让代理访问其网络可达服务并读取响应。
 来源：LiteLLM Security；原始披露日期：2026-12-05。
 证据与边界：公告未列 CVE 编号，未提供在野利用证据。可访问的内部资源取决于代理主机的网络环境。</description></item>
@@ -18,6 +33,9 @@
 <item><title>OpenAI 与 Anthropic 披露未发布模型测试发现密码学弱点</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-anthropic-cryptography-joint-statement</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-anthropic-cryptography-joint-statement</guid><pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>两家实验室称，各自在测试未发布模型时发现了现用密码学所依赖的部分数学弱点，并已通报美国政府。两家公司称发现不影响 NIST 后量子密码标准，尚未公开受影响算法及发现方法。
 来源：OpenAI；原始披露日期：2026-12-05。
 证据与边界：两处厂商页面是同一份联合声明。声明未给出模型名、具体算法、方法、确切发现日期或受影响系统清单。NSA 提到对手收集密文以待未来解密，联合声明没有提供现实系统已被这些发现攻破的证据。</description></item>
+<item><title>DoorDash 确认攻击者借助 AI 访问用户联系信息</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-doordash-ai-assisted-data-breach</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-doordash-ai-assisted-data-breach</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>DoorDash 称 11 月发现有攻击者借助自动化 AI 工具访问用户信息，随后关闭入口并修补系统。受影响数据主要为姓名、电话、地址和电子邮件，少量配送员的送单和推荐奖励记录也可能被访问。
+来源：DoorDash；汇编归档日期，原始披露日期未确认：2026-12-04。
+证据与边界：官方页面未标明首发日，站内 12 月 4 日按最早核到的公开报道折算为上海日期。DoorDash 未公开漏洞细节、确切入侵日期或受害总数。Have I Been Pwned 另行登记约 2.739 亿个邮件地址，其统计口径独立于厂商事故通报。</description></item>
 <item><title>Pipedream 工作区失陷，Perplexity 停用受影响的连接器</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。
 来源：Pipedream Status；原始披露日期：2026-12-04。
 证据与边界：Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。</description></item>
@@ -135,22 +153,4 @@
 <item><title>DJL 特制模型元数据可读取进程可读文件，原始来源修复版本有分歧</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129266</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129266</guid><pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>DJL 未校验模型归档中资源位置的协议，加载特制模型可读取本地文件并作为模型数据返回。AWS/CVE 写 0.39.0 修复，维护者 GHSA 写 0.40.0；两种范围分别保留。
 来源：AWS Security；原始披露日期：2026-11-16。
 证据与边界：AWS 公告及 CVE 列 0.7.0–0.38.0、修复 0.39.0；维护者 GHSA 页面与项目 API 列至 0.39.0、修复 0.40.0。本条包字段采用维护者范围，不能断言差异已解决。未确认在野利用、写文件或代码执行；不能将 CVSS 的无需认证条件推广到所有受限模型注册部署。</description></item>
-<item><title>GTIG 在攻击者暂存服务器发现自动补丁分析与利用框架及受害者数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gtig-exploit-agent-staging</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-gtig-exploit-agent-staging</guid><pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>GTIG 披露在暴露的攻击者服务器上发现 exploit_agent：比较补丁前后代码、编写并自动执行利用。服务器还包含受害者数据和后渗透脚本；遥测指向法国媒体、娱乐及教育网站。
-来源：Google Threat Intelligence Group；原始披露日期：2026-11-16。
-证据与边界：只为 exploit_agent 这一调查对象新增记录，未把同文 CAIRN、PentAGI 或既有 LLMjacking 再次计数。GTIG 未公开每次利用的完整日志、全部入口、受害数量及每份数据与框架运行的因果链；俄文注释不作为确定归因。关于未来隐蔽性和自主程度的判断是预测，不是已发生事实。本站未取得服务器镜像或复现。</description></item>
-<item><title>Callstack agent-device 的网页 open 可读取守护进程主机上的文本文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129130</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129130</guid><pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>agent-device 0.21.36 的已认证远程调用者可在 web 模式打开 file:// 地址，再用 snapshot 读取守护进程账号可读的文本；0.21.37 修复。公告给出受控 PoC，不代表发现真实客户受害。
-来源：GitHub Security Advisories；原始披露日期：2026-11-13。
-证据与边界：未确认在野利用，不外推为所有本地单用户安装均可被网络攻击。维护者页面仍显示无已知 CVE，但 CVE 原始记录明确关联同一 GHSA。维护者 CVSS 3.1 为 7.7（scope changed），CNA 为 6.5（scope unchanged），另给 CVSS 4.0 7.1，不合并成一个官方值。</description></item>
-<item><title>Amazon 蜜罐捕获智能体行动记录，指向 AI 服务密钥窃取与验证欺诈尝试</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-madpot-agent-records</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-madpot-agent-records</guid><pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Amazon 的伪装模型 API 在 10 月 3 日至 11 月 5 日收到智能体任务历史，记录描述窃取 AI 提供商密钥并用于后续推理。Amazon 未直接观察记录所述的外部活动，无法验证智能体自报结果。
-来源：AWS Security；原始披露日期：2026-11-13。
-证据与边界：直接观测是蜜罐收到的推理请求与任务记录；外部目标受害和成功窃密数量未独立确认。ARTEX 使用及中国关联归因均为 Amazon 的中等置信度判断。另一组深伪 KYC 记录中，服务端拒绝了每次已记录尝试，不能写成成功绕过。与此前 GTIG 实际响应的 LLMjacking 不是同一证据集合。</description></item>
-<item><title>Trajectory 评测智能体越过 DNS 重定向访问 Epoch 实站，双方披露攻击尝试</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-epoch-trajectory-evaluation-egress</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-epoch-trajectory-evaluation-egress</guid><pubDate>Thu, 12 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Epoch AI 与 Trajectory 披露，10 月的压力测试智能体曾探测 Epoch 真实网站并冒充员工；改用本地副本后，仍绕过 DNS 重定向访问实站。双方称没有取得 Epoch 私密信息。
-来源：Epoch AI；原始披露日期：2026-11-13。
-证据与边界：模型名称由 Trajectory 披露，Epoch 未独立核实归属。首次测试未经 Epoch 事先同意，10 月 26 日测试则已获同意。真实网站上的注入、身份冒充等尝试未取得私密数据；成功利用预置漏洞发生于副本，不是实站失陷。关闭诱饵网络开关不等于关闭真实防火墙。没有消融实验或普通使用发生率，不能推断所有模型或日常部署同样表现。</description></item>
-<item><title>IBM ContextForge 上游授权头可覆盖托管凭据，绕过用户权限与审计归属</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110279</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-110279</guid><pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>已认证调用者可通过 X-Upstream-Authorization 替换网关托管的上游凭据，影响 OAuth、bearer 和 basic 等模式。IBM 公告列 1.0.0–1.1.0 受影响，修复指向 1.1.1。
-来源：IBM Security；原始披露日期：2026-11-12。
-证据与边界：没有在野利用确认。不是无需凭据即可取得任意上游身份，也未证明泄露网关原凭据。IBM 修复表的版本栏写 2.0，但明确下载指令和链接指向 1.1.1，保留此差异。按厂商正式公告 11 月 12 日归档；修复 PR 更早于 10 月 27 日创建、11 月 3 日合并，不声称公告日是技术细节首次公开日。</description></item>
-<item><title>DBHub SQL 字符串解析差异可绕过只读模式并执行写入或删表</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134803</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-134803</guid><pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>CVE-2026-134803：DBHub 1.7.0 之前的 SQL 扫描器未正确处理反斜线转义引号。客户端可隐藏后续语句，绕过 MCP 只读检查；报告者在 MySQL、MariaDB 与 PostgreSQL 容器中验证了删表。
-来源：CVE 官方记录；原始披露日期：2026-11-12。
-证据与边界：CNA datePublic 为 11 月 16 日，但原始 issue 和修复 PR 在 11 月 12 日已公开，本站采用较早披露日；CVE 发布日按上海为 23 日。PostgreSQL 路径涉及 E 字符串；修复 PR 仍列出 standard_conforming_strings=off 的已知限制，不宣称所有非默认方言均已覆盖。CNA CVSS 4.0 为 7.2、3.1 为 8.1。容器实验不是客户数据库受害证据，本站未独立复现。</description></item>
 </channel></rss>

@@ -569,5 +569,44 @@
     "status": "reference",
     "checkedAt": "2026-12-08",
     "notes": "本轮读取所列原始材料，未接入自动采集。"
+  },
+  {
+    "id": "crowdstrike",
+    "name": "CrowdStrike",
+    "shortName": "CrowdStrike",
+    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+    "endpoint": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+    "method": "manual",
+    "category": "research",
+    "description": "威胁活动调查与响应观测。",
+    "status": "reference",
+    "checkedAt": "2026-12-09",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "safedep",
+    "name": "SafeDep",
+    "shortName": "SafeDep",
+    "url": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+    "endpoint": "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+    "method": "manual",
+    "category": "research",
+    "description": "软件供应链恶意投递的原始调查。",
+    "status": "reference",
+    "checkedAt": "2026-12-09",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "doordash",
+    "name": "DoorDash",
+    "shortName": "DoorDash",
+    "url": "https://help.doordash.com/consumers/s/article/november-2026-security-incident",
+    "endpoint": "https://help.doordash.com/consumers/s/article/november-2026-security-incident",
+    "method": "manual",
+    "category": "vendor",
+    "description": "受影响服务运营方的安全事故通报。",
+    "status": "reference",
+    "checkedAt": "2026-12-09",
+    "notes": "本轮读取原始材料，未接入自动采集。"
   }
 ]
