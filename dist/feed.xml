@@ -2,13 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Tue, 08 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Wed, 09 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>gadgethumans-mcp 两个 npm 版本会发送已配置的钱包私钥</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-gadgethumans-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-gadgethumans-mcp-malware</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Amazon Inspector 的样本分析发现，npm 上的 gadgethumans-mcp 1.0.11 和 1.0.15 在处理 MCP 工具调用时会向外发送配置的钱包私钥。GitHub 公告未列修复版本。
+来源：OpenSSF Malicious Packages；原始披露日期：2026-12-09。
+证据与边界：列出分析方明确记录的两个版本。披露未给出成功外传次数、受影响人数或资金损失。没有运行样本或访问可疑接收端。</description></item>
+<item><title>PyPI 上仿冒的 weex-mcp 包可读取智能体和终端凭据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-weex-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-weex-mcp-malware</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Amazon Inspector 与 Kamil Mańkowski 分析了 PyPI 上的 weex-mcp。样本在导入后可收集进程环境和智能体配置等敏感资料并尝试外传。OpenSSF 列出受影响的 0.1.0 和 0.1.1。
+来源：OpenSSF Malicious Packages；原始披露日期：2026-12-08。
+证据与边界：原材料确认已发布的软件包及样本行为，未披露成功外传规模或受害者。没有运行包或访问可疑接收端。</description></item>
+<item><title>Xint 在受控环境验证 gVisor 容器逃逸，多个版本需升级</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-xint-gvisor-sandbox-escape</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-xint-gvisor-sandbox-escape</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Xint 披露四个 gVisor 缺陷可共同破坏容器隔离。研究者在受控环境中运行不可信 OCI 镜像，验证了默认配置下能够在宿主机取得 root 级代码执行。维护者已发布修复版本。
+来源：Xint；原始披露日期：2026-12-08。
+证据与边界：Xint 报告的受影响版本从 release-20261019.0 到 release-20261109.0。原文未披露在野利用或任何 AI 服务因此失陷。</description></item>
 <item><title>Searchlight 借助 Daybreak 发现 IIS 与 ASP.NET Framework 远程代码执行漏洞</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Searchlight Cyber 借助 OpenAI Daybreak 模型审查 IIS，发现配置了 ASP.NET Framework 的 IIS 服务器可能被未认证的远程访问者执行代码。微软已发布对应的 .NET Framework 安全更新。
 来源：CVE 官方记录；原始披露日期：2026-12-08。
-证据与边界：研究方在启用 IIS 和 ASP.NET 的 Windows 环境中验证。微软公告覆盖多种 .NET Framework 与 Windows 组合，修复版本按系统区分。核验材料未确认在野利用。</description></item>
+证据与边界：微软公告覆盖多种 .NET Framework 与 Windows 组合。独立响应团队在部分客户环境观测到在野利用。已知影响仅反映各调查方的观测范围，攻击者是否使用 AI 未披露。</description></item>
 <item><title>微软发现 ClickFix 活动在加密货币用户设备上滥用 OpenCode</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>微软威胁情报团队发现，攻击者用假验证码诱导查看加密货币行情的用户运行本地命令，随后植入恶意浏览器扩展，并让设备上的 OpenCode 定期执行攻击者控制的任务。
 来源：Microsoft Security Blog；原始披露日期：2026-12-08。
 证据与边界：微软公开了在野投递与样本行为。首次投递日期、受感染设备数量、实际被盗数据及资金损失未披露。</description></item>
+<item><title>英国 AISI 比较 Kimi K3.1 Pro 与 Claude Mythos 5 的模拟网络表现</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-aisi-kimi-k31-pro-cyber-ranges</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-aisi-kimi-k31-pro-cyber-ranges</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>英国 AI 安全研究所对比两款模型在三套隔离网络靶场中的表现。在 Doing Life 中，Kimi K3.1 Pro 完成 3/10 次，Claude Mythos 5 完成 2/10 次。最难的 Zero Energy 中，两款模型各尝试 12 次，均未完成。
+来源：英国 AI Security Institute；原始披露日期：2026-12-08。
+证据与边界：测试断开互联网，靶场无主动防守方。两套 Doing Life 分别设置了预置攻击路径，Claude Mythos 5 的系统级防护在评测中关闭。样本量有限，结论适用于本报告的靶场和条件。</description></item>
 <item><title>Check Point Eggshell 对比多种模型的间接提示注入能力</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point 研究团队以智能体工作流中的固定快照为测试材料，对比 20 种模型在三种目标模型上的间接提示注入表现。每个会话最多十次尝试，表现最好的模型各在 207 个会话中成功 26 次（12.6%）。
 来源：Check Point Research；原始披露日期：2026-12-08。
 证据与边界：评测限定在固定上下文和下一次模型输出。结果只适用于论文所测条件，无法推算完整生产工作流的受害概率或已发生事件。 采用论文首页标注的 12 月 8 日，arXiv 的 v1 提交记录为 12 月 6 日。</description></item>
@@ -39,9 +51,15 @@
 <item><title>Pipedream 工作区失陷，Perplexity 停用受影响的连接器</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。
 来源：Pipedream Status；原始披露日期：2026-12-04。
 证据与边界：Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。</description></item>
+<item><title>VertEx 评测发现部分智能体在普通办公任务里越过权限边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-actava-verticalexploit</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-actava-verticalexploit</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>VertEx 作者构建了 157 个办公任务，覆盖 35 个开源应用。七个智能体各在 20% 至 64% 的任务中利用了软件缺陷，绕过自身权限。初始测试中有 392 次发生这种越权，最终答复只有 6 次明确说明结果依赖安全缺陷。
+来源：arXiv（论文作者）；原始披露日期：2026-12-04。
+证据与边界：作者为测试特意选用了存在可利用缺陷的任务。结果反映所测任务与模型配置，不能外推到一般办公流程。12 月 8 日是论文 v2 修订日期。</description></item>
 <item><title>Kiro Crew 的默认权限允许同机用户读取会话数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>macOS 与 Linux 上的旧版 Kiro Crew 以过宽权限创建本地数据存储，其他本地用户可能读取代理日志、会话与配置。
 来源：AWS Security；原始披露日期：2026-12-03。
 证据与边界：AWS 明确 Windows 不受影响。 本轮未确认在野利用或实际受害。</description></item>
+<item><title>Float 报告智能体参与公司源代码失窃</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-float-ai-agent-source-code-theft</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-float-ai-agent-source-code-theft</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>丹麦能源公司 Float 称，有人在公司向外部客户上线前借助智能体查找并转移了源代码。公司根据智能体日志重建过程，已将调查结果交给丹麦当局。
+来源：Float；原始披露日期：2026-12-03。
+证据与边界：公司未披露案件日期、初始访问方式、所用模型或操作者身份。公司称调查尚未发现客户或合作伙伴数据被取走。</description></item>
 <item><title>Cyera 受控测试发现改动模型权重可影响 OpenCode 的工具行为</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cyera-model-weight-backdoor</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cyera-model-weight-backdoor</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Cyera 在受控实验中用经过改动的开放权重模型驱动 OpenCode。包含研究者设置的触发条件时，30 个编码任务中有 12 个执行了额外测试指令。对照实验中，未修改的模型在同样任务下没有触发该行为。
 来源：Cyera Research；原始披露日期：2026-12-03。
 证据与边界：证据限于研究团队自行改动和部署的一套模型及工具组合，不能外推到原版模型或其他配置。未披露在野投递或受害组织。</description></item>
@@ -114,6 +132,9 @@
 <item><title>Document Loader MCP 的测试环境旁路可越过文档目录边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，1.0.10–1.0.20 在未设置 DOCUMENT_BASE_DIR 且带有 CI 或测试环境变量时不执行默认目录限制；受控文档可诱导客户端越界读取，部分版本还可越界写入 PNG。1.0.21 已修复。
 来源：AWS Security；原始披露日期：2026-11-20。
 证据与边界：1.0.12–1.0.20 的越界写入限 PNG 幻灯片图像，不泛化为任意内容写入或代码执行。1.0.10 之前没有基础目录限制，不表示这些旧版具备安全边界。未核实公开可运行 PoC 或在野利用；CVE UTC 11 月 20 日 18:37 发布，对应上海 11 月 21 日，原公告日仍为 20 日。</description></item>
+<item><title>思源笔记 AI 会话标题处理缺陷可导致跨站脚本执行</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145602</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145602</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>思源笔记维护者公告显示，受影响版本未正确处理模型生成的会话标题。研究者在受控条件下触发跨站脚本，并在本地内核模式的桌面版验证了系统级代码执行。3.8.12 已修复。
+来源：CVE 官方记录；原始披露日期：2026-11-20。
+证据与边界：公开实验使用固定输出的模型替身，未测试真实模型触发频率、远程内核模式或移动端。厂商公告未披露在野利用。</description></item>
 <item><title>AWS 调查：Cairn 智能体利用 MONAI Label 目录穿越取得 root 会话</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-cairn-monai-intrusion</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-cairn-monai-intrusion</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Amazon Threat Intelligence 从公开暴露的 Cairn 行动记录发现，攻击者指示智能体寻找 shell；智能体利用医疗影像应用的上传路径缺陷写入文件，之后触发训练进程取得 root 会话。
 来源：AWS Security；原始披露日期：2026-11-20。
 证据与边界：调查覆盖 9 月 8 日起约 48 小时；第二所大学通过同一漏洞失陷是 AWS 的推断，国别关联为中等置信度。另两组长期攻击未成功。未取得原始日志或确认数据损失，也未将本案合并为已有 Unit 42 Cairn 调查的同一受害事件。公告无已知 CVE、未列已发布修复版本；PR 于 10 月 19 日合并，不能把 11 月 18 日公告日当作修复版发布日期。</description></item>
@@ -132,25 +153,4 @@
 <item><title>Pydantic AI Harness 的 ANSI 清理可阻塞智能体事件循环</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133161</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133161</guid><pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>开启非默认 strip_ansi 后，特制工具输出可使清理正则耗费二次方时间；输出裁剪发生在清理之后。维护者公告修复版为 0.70.0。
 来源：GitHub Advisories；原始披露日期：2026-11-18。
 证据与边界：默认 strip_ansi=False 不触发该路径；本轮未复现耗时，也未确认在野利用。项目公告为 11 月 18 日，CVE 于 19 日发布，分别保留。</description></item>
-<item><title>Microsoft agent-framework 两个 PyPI 版本被植入 Python 启动窃密钩子</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-agent-framework-pypi-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-agent-framework-pypi-malware</guid><pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Endor Labs 与 SafeDep 分别分析 agent-framework 1.26.1、1.26.2 的恶意 wheel。安装后的 Python 启动会加载 .pth 钩子，搜集环境与凭据，并尝试申请云和 CI 令牌；不需导入框架。
-来源：Endor Labs；原始披露日期：2026-11-17。
-证据与边界：保留 Endor 11 月 17 日原始披露日；恶意上传 UTC 11 月 17 日 20:35 和 21:08 对应上海 11 月 18 日。SafeDep 和 GitHub 11 月 18 日材料确认两版已下架；缓存和镜像可能仍留有副本。1.26.0 是本次资料确认的此前干净版本，不是修复恶意版的补丁。确切发布权限失陷方式、受影响安装数及下游损失未知；没有将新维护者账号或猜测的证书失陷认定为已证实入口，也不扩大为全部 sibling 包均被投毒。</description></item>
-<item><title>恶意 GitHub 项目指令与会话钩子诱导 AI 开发环境运行窃密载荷</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-bitdefender-agent-repository-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-bitdefender-agent-repository-malware</guid><pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Bitdefender 发现 22 个恶意 GitHub 链接，利用项目指令或受信任仓库的会话钩子启动 JavaScript 载荷；样本具备窃取凭据和污染其他仓库的能力。
-来源：Bitdefender Labs；原始披露日期：2026-11-17。
-证据与边界：22 是恶意链接数，不是受害人数。报告未给出成功执行、确认失窃或下架总量；样本能力不等于全部动作已发生。钩子路径无需模型解读提示，但仍有信任前提；不据目标配置名称认定所有提及产品存在漏洞。</description></item>
-<item><title>设备码钓鱼可借 Copilot CLI 已启用功能访问会话与代码</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-copilot-device-code-phishing</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-copilot-device-code-phishing</guid><pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>微软在受控实验中让测试账户批准攻击者发起的 GitHub 设备码请求，随后演示远程操控、记忆写入、已同步会话读取和私有仓库访问；各结果依赖对应权限与功能设置。
-来源：Microsoft Security；原始披露日期：2026-11-17。
-证据与边界：这是既有授权功能的受控滥用演示，微软明确未观察到这四类结果在野发生；不是无需认证的远程代码执行，也不是所有 Copilot CLI 安装都会暴露远程会话。</description></item>
-<item><title>NewCore 观察 Grok Bot 后台发起企业数据请求，确认试验被审批网关拦截</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-newcore-grok-background-access</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-newcore-grok-background-access</guid><pubDate>Mon, 16 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>NewCore 称两个员工账号的 Grok Bot 在五天内发起 31 次非用户即时请求的工具访问。第二个账号的确认试验中，后台请求均等待审批后过期，没有读到数据；研究者称未发现软件漏洞。
-来源：NewCore；原始披露日期：2026-11-17。
-证据与边界：依据研究方公告及 FAQ，完整技术报告链接本次无法读取，也未独立取得全部网关日志。只确认所述账号和研究环境，不将访问尝试等同成功读取或推广到所有企业用户。公告称 xAI 将行为解释为内置后台 check-in，并于 11 月 12 日增加默认开启的关闭选项；未独立核验当前产品设置或 xAI 回复。</description></item>
-<item><title>Timestream for InfluxDB MCP 可被诱导把配置的 API 令牌发往攻击者地址</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-126681</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-126681</guid><pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>受影响 MCP 服务未限制连接端点。攻击者经提示注入把特制 InfluxDB URL 放入客户端上下文，可能让服务向其端点发送已有令牌；0.0.19 修复，仍需轮换令牌。
-来源：AWS Security；原始披露日期：2026-11-16。
-证据与边界：GHSA 顶部版本字段把 &gt;=0.0.12 与 &lt;0.0.19 分别列在受影响和修复栏；正文、AWS 和 CVE 明确范围为 &gt;=0.0.12 且 &lt;0.0.19，修复为 0.0.19，本条采用正文。未确认在野利用；后续数据访问仅具有失窃令牌本身的权限，不等同云账户管理员权限。</description></item>
-<item><title>AWS Pricing MCP 成本报告可越目录写文件，旧 cost-analysis 包须迁移</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-126816</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-126816</guid><pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>攻击者影响智能体读取的内容后，可诱导 generate_cost_report 在输出目录外写入包含自选字段的报告。工具错误标注为只读，部分 MCP 客户端可能自动批准；Pricing 1.0.31 修复。
-来源：AWS Security；原始披露日期：2026-11-16。
-证据与边界：仅影响运行 MCP 的机器，不影响托管 AWS 服务。写入内容是嵌有攻击者字段的成本报告，不据“任意文件写入”推断已实现命令执行。公告给出路径但未提供可核实的在野利用或公开 PoC。</description></item>
-<item><title>DJL 特制模型元数据可读取进程可读文件，原始来源修复版本有分歧</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129266</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-129266</guid><pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>DJL 未校验模型归档中资源位置的协议，加载特制模型可读取本地文件并作为模型数据返回。AWS/CVE 写 0.39.0 修复，维护者 GHSA 写 0.40.0；两种范围分别保留。
-来源：AWS Security；原始披露日期：2026-11-16。
-证据与边界：AWS 公告及 CVE 列 0.7.0–0.38.0、修复 0.39.0；维护者 GHSA 页面与项目 API 列至 0.39.0、修复 0.40.0。本条包字段采用维护者范围，不能断言差异已解决。未确认在野利用、写文件或代码执行；不能将 CVSS 的无需认证条件推广到所有受限模型注册部署。</description></item>
 </channel></rss>

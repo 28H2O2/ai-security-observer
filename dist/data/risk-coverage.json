@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 180,
+  "total": 188,
   "byKind": {
-    "advisory": 67,
-    "incident": 51,
-    "research": 62
+    "advisory": 71,
+    "incident": 53,
+    "research": 64
   },
   "byRisk": {
-    "abuse": 30,
-    "attack": 133,
+    "abuse": 32,
+    "attack": 138,
     "autonomy": 12,
-    "failure": 5
+    "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 171
+    "primary": 179
   },
-  "withCve": 70,
+  "withCve": 71,
   "statuses": {
-    "scored": 133,
-    "insufficient_evidence": 26,
-    "not_applicable": 21,
+    "scored": 136,
+    "insufficient_evidence": 29,
+    "not_applicable": 23,
     "needs_review": 0
   },
-  "assessed": 180,
+  "assessed": 188,
   "applicability": {
-    "applicable": 159,
-    "notApplicable": 21,
+    "applicable": 165,
+    "notApplicable": 23,
     "undetermined": 0
   },
   "pending": [
@@ -275,6 +275,33 @@
       "missingDimensions": [
         "F",
         "S"
+      ]
+    },
+    {
+      "itemId": "cve-2026-145602",
+      "title": "思源笔记 AI 会话标题处理缺陷可导致跨站脚本执行",
+      "status": "insufficient_evidence",
+      "reason": "评估桌面本地内核模式下的会话标题缺陷。真实模型是否会产生足以触发的标题仍待核查。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-float-ai-agent-source-code-theft",
+      "title": "Float 报告智能体参与公司源代码失窃",
+      "status": "insufficient_evidence",
+      "reason": "评估源代码外泄，进入公司系统的条件仍未披露。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-chatplus-agentplus-server-intrusion",
+      "title": "ChatPlus 确认 AI AgentPlus 等服务的部分服务器遭入侵",
+      "status": "insufficient_evidence",
+      "reason": "评估运营方确认的服务入侵，厂商未披露完整入口和触发条件。",
+      "missingDimensions": [
+        "F"
       ]
     }
   ]

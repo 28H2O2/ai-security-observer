@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-09 (`Asia/Shanghai`) |
-| Deduplicated entries | 180 (51 real-world incidents / 67 vulnerability advisories / 62 research disclosures) |
-| With primary disclosure | 171 |
-| With explicit CVE IDs | 70 |
-| Contributing sources | 43 |
+| Snapshot review date | 2026-12-10 (`Asia/Shanghai`) |
+| Deduplicated entries | 188 (53 real-world incidents / 71 vulnerability advisories / 64 research disclosures) |
+| With primary disclosure | 179 |
+| With explicit CVE IDs | 71 |
+| Contributing sources | 48 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 133 scored / 26 insufficient evidence / 21 not applicable / 0 pending |
+| ASO assessment coverage | 136 scored / 29 insufficient evidence / 23 not applicable / 0 pending |
 
-The December 9 update adds seven entries covering OpenCode abuse in a ClickFix campaign, Apereo CAS intrusions, a fake MIT AI service, the DoorDash breach, vulnerabilities in IIS and LiteLLM, and the controlled Eggshell evaluation. It also updates Pipedream's recovery estimate. See the [update verification log](research/update-2026-12-09.md).
+The December 10 update adds eight entries covering the ChatPlus and Float intrusions, two malicious MCP packages, gVisor and SiYuan vulnerabilities, and controlled evaluations by VertEx and the UK AI Security Institute. It also adds in-the-wild evidence to the IIS advisory. See the [update verification log](research/update-2026-12-10.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-12-09.md](research/update-2026-12-09.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-10.md](research/update-2026-12-10.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 

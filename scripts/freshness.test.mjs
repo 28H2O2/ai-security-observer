@@ -114,7 +114,7 @@ test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const get=id=>items.find(i=>i.id===id);
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
- assert.equal(makeBriefing(items,'2026-11-20','daily').total,3);
+ assert.equal(makeBriefing(items,'2026-11-20','daily').total,4);
  assert.equal(makeBriefing(items,'2026-11-21','daily').total,1);
  const together=get('primary-together-ai-prompt-sample-leak');
  assert.equal(together.originalPublishedAt,'2026-11-21');
@@ -144,7 +144,7 @@ test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
 
 test('11-20 保留可选功能、非默认清理、未知入口及对应 CVE 的 KEV 边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(makeBriefing(items,'2026-11-17','daily').total,4);
+ assert.equal(makeBriefing(items,'2026-11-17','daily').total,5);
  const ms=get('research-microsoft-copilot-device-code-phishing');
  assert.equal(ms.kind,'research');
  assert.equal(ms.originalPublishedAt,'2026-11-17');
@@ -268,14 +268,20 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
  const latest=filterItems(items)[0];
- assert.equal(latest.id,'cve-2026-142748');
- assert.equal(latest.originalPublishedAt,'2026-12-08');
- assert.equal(latest.cvePublishedAt,'2026-12-09');
- assert.equal(latest.reviewedAt,'2026-12-09');
+ assert.equal(latest.id,'advisory-ossf-gadgethumans-mcp-malware');
+ assert.equal(latest.originalPublishedAt,'2026-12-09');
+ assert.equal(latest.reviewedAt,'2026-12-10');
+ const iis=items.find(i=>i.id==='cve-2026-142748');
+ assert.equal(iis.originalPublishedAt,'2026-12-08');
+ assert.equal(iis.cvePublishedAt,'2026-12-09');
+ assert.equal(iis.sourceUpdatedAt,'2026-12-10');
+ assert.equal(iis.riskAssessment.activity,'in_the_wild');
+ assert.equal(iis.riskAssessment.score,88);
  assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-06','daily').total,2);
- assert.equal(makeBriefing(items,'2026-12-08','daily').total,3);
- assert.equal(makeBriefing(items,'2026-12-09','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-12-08','daily').total,6);
+ assert.equal(makeBriefing(items,'2026-12-09','daily').total,1);
+ assert.equal(makeBriefing(items,'2026-12-10','daily').total,0);
  const mission=items.find(i=>i.id==='cve-2026-145604');
  assert.equal(mission.originalPublishedAt,'2026-12-05');
  assert.equal(mission.cvePublishedAt,'2026-12-06');

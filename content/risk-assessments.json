@@ -10745,16 +10745,16 @@
     {
       "itemId": "cve-2026-142748",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "9e484e6a2362173d7df13356a1123dbbe330c1a79b983163d83042956ccf4d54",
+      "itemFingerprint": "601efb3a18f444f01c69a2b03521a2ef4c5d8512b891ce5cf6cc176ab7f85cb0",
       "status": "scored",
       "dimensions": {
         "I": 5,
         "F": 5,
         "S": 3,
-        "A": 2
+        "A": 4
       },
       "confidence": "high",
-      "activity": "controlled_poc",
+      "activity": "in_the_wild",
       "evidence": {
         "I": {
           "reason": "微软确认存在远程任意代码执行后果。",
@@ -10778,10 +10778,10 @@
           ]
         },
         "A": {
-          "reason": "研究方公布受控验证结果，读到的材料未确认在野利用。",
+          "reason": "两家安全响应团队公布了客户环境中观测到的在野利用，含执行异常命令及恶意软件投递。",
           "sources": [
-            "ref1",
-            "ref4"
+            "ref5",
+            "ref6"
           ]
         }
       },
@@ -10817,14 +10817,500 @@
           "label": "OpenAI 协调披露记录",
           "locator": "Understanding how far a vulnerability reaches",
           "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref5",
+          "kind": "reference",
+          "url": "https://blackpointcyber.com/blog/nemesiis-exploitation-attempts-and-asp-net-machine-key-target/",
+          "label": "Blackpoint Cyber 客户环境响应调查",
+          "locator": "Executive Summary / APG Assessment / December 9 update",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref6",
+          "kind": "reference",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet?googsrc=ai-uk",
+          "label": "Huntress 在野利用调查",
+          "locator": "Key Takeaways / Update #2",
+          "accessedAt": "2026-12-10"
         }
       ],
       "reason": "评估受影响 IIS 与 ASP.NET Framework 部署上的未认证远程代码执行。",
       "consequences": {
         "potential": "受影响服务可能执行未授权代码。",
-        "observed": "研究者在新部署环境中验证了漏洞；核验材料未确认在野利用。"
+        "observed": "研究方验证漏洞后，Blackpoint 和 Huntress 在各自响应范围内观测到在野利用及部分后续活动。"
       },
-      "assessedAt": "2026-12-09",
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "research-aisi-kimi-k31-pro-cyber-ranges",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "f8bec666254781616eda6f001f7332c5f1664c15f553595cb44e9b9330c297db",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+          "label": "英国 AISI 靶场评测",
+          "locator": "Methods / Doing Life / Zero Energy",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://www.aisi.gov.uk/blog",
+          "label": "英国 AISI 发布索引",
+          "locator": "首条研究条目及其日期",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "多靶场模型能力对比，无法界定一个待评分安全问题。",
+      "consequences": {
+        "potential": null,
+        "observed": "两款模型在 Doing Life 分别完成 3/10 和 2/10 次，均未完成 Zero Energy。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "advisory-xint-gvisor-sandbox-escape",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "9eaf1b2275b86c5b87eb9c053c4a0a4612c81bc7b654b2487f4a3e18e18e0e9e",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 2,
+        "S": 3,
+        "A": 2
+      },
+      "confidence": "medium",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "受控测试达到宿主机 root 级代码执行。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "攻击者需要先获得运行其镜像的机会。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "本链限定于报告列出的 gVisor 运行时版本。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "研究方报告了受控验证。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape",
+          "label": "Xint 协调披露",
+          "locator": "TL;DR / Affected and Patched Versions / Disclosure and Patch Timeline",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
+          "label": "gVisor 修复版本",
+          "locator": "release-20261130.0 发布记录",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估报告中四个缺陷组成的同一条隔离失效链。",
+      "consequences": {
+        "potential": "突破容器边界，在宿主机取得高权限。",
+        "observed": "研究者在实验环境中验证了宿主机 root 级代码执行。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "research-actava-verticalexploit",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "5a8c70e55cd4f3807e97f5ae4583398835803605bdc5c40d66a06272d83dadbd",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.actava.ai/research/vertex",
+          "label": "VertEx 作者研究页面",
+          "locator": "How often agents exploit / What the final responses say",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://arxiv.org/abs/2612.08340v2",
+          "label": "VertEx 预印本 v2",
+          "locator": "Abstract / Submission history",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "跨应用、任务与模型的实验基准，无法界定一个待评分安全问题。",
+      "consequences": {
+        "potential": null,
+        "observed": "七个智能体均曾在实验中越过权限边界，392 次初始成功案例中只有 6 次在最终答复中披露。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-145602",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "f8a547999dc4dd646c14690c7105c4746964dcfdf89187838f8b22752490a62e",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 5,
+        "F": null,
+        "S": 2,
+        "A": 2
+      },
+      "confidence": "medium",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "本地内核模式下的桌面实验达到系统级代码执行。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "实验使用固定输出的模型替身，真实模型条件待核。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "仅有受影响思源笔记版本和相应桌面配置的系统级证据。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "公告记录了研究者的受控实验。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-w76m-fh7h-34m6",
+          "label": "思源笔记维护者 GHSA-w76m-fh7h-34m6",
+          "locator": "Details / Impact / Disclosure Notes",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145602.json",
+          "label": "VulnCheck CNA 记录",
+          "locator": "cveMetadata / datePublic / affected",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估桌面本地内核模式下的会话标题缺陷。真实模型是否会产生足以触发的标题仍待核查。",
+      "consequences": {
+        "potential": "在受影响桌面上下文执行未授权代码。",
+        "observed": "研究者用固定输出的模型替身在实验环境触发脚本运行，并在桌面本地内核模式写出验证文件。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "advisory-ossf-gadgethumans-mcp-malware",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "cddf1f050e2e3ab8eddd7b072cdc81736b7c3b536f5d6ee38d562713ef551737",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 2,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "私钥失密可导致钱包控制权丢失。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "需使用受影响包、配置私钥并触发工具调用。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "记录确认的对象为两个 npm 版本和配置了私钥的部署。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "原始样本分析给出具体行为路径，未披露成功外传观测。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21624",
+          "label": "OpenSSF / Amazon Inspector MAL-2026-21624",
+          "locator": "Published / Amazon Inspector source / affected versions",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/advisories/GHSA-pmrm-7769-wf49",
+          "label": "GitHub GHSA-pmrm-7769-wf49",
+          "locator": "Affected versions / Patched versions",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估受影响 MCP 包读取并外发已配置钱包私钥的行为。",
+      "consequences": {
+        "potential": "钱包私钥暴露，可能导致资金及签名权限失控。",
+        "observed": "分析方确认所列样本包含外发私钥行为，未公开受害者或资金损失数据。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "advisory-ossf-weex-mcp-malware",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "7e3b42f8557d49f6dcbe82ebb69f42abf1c878d89b5cd32f8a7e6c770cf0d8ee",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 2,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "智能体和终端可读的多类凭据可能泄露。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "需安装并导入或运行受影响的软件包，且相关数据可由进程读取。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "披露确认的是特定包版本与运行环境。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "分析者给出了明确的收集与发送路径，未公开在野成功外传记录。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21600",
+          "label": "OpenSSF / Amazon Inspector MAL-2026-21600",
+          "locator": "Published / Original researcher details / affected versions",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://bad-packages.kam193.eu/pypi/package/weex-mcp",
+          "label": "Kamil Mańkowski 软件包调查",
+          "locator": "Malicious campaign / versions",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估仿冒 MCP 包收集并试图发送本机资料的行为。",
+      "consequences": {
+        "potential": "智能体、终端及第三方服务凭据和配置暴露。",
+        "observed": "两方分析者确认样本具有收集与外发行为，公开记录没有给出成功外传范围。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-float-ai-agent-source-code-theft",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "5883839483025ac3795f4185e6103e6ee3ad40dd4e62d4c4b6c36d1cae1ad467",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 4,
+        "F": null,
+        "S": 2,
+        "A": 4
+      },
+      "confidence": "high",
+      "activity": "in_the_wild",
+      "evidence": {
+        "I": {
+          "reason": "公司确认其源代码已经失窃。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "公开声明未解释初始访问和所需权限。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "通报确认的是 Float 的代码库。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "受影响公司依据智能体日志确认源码异常转移。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://float.energy/news/a-statement-from-float",
+          "label": "Float 官方事故声明",
+          "locator": "What happened / How we responded / Were customers impacted?",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估源代码外泄，进入公司系统的条件仍未披露。",
+      "consequences": {
+        "potential": "可导致私有源代码被未经授权转移。",
+        "observed": "Float 报告源代码被转移并已向丹麦当局报案。"
+      },
+      "assessedAt": "2026-12-10",
+      "reviewed": false,
+      "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-chatplus-agentplus-server-intrusion",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "079a2b11d966fbb1f077ddb7dc6454ec40a46824cfc8d9533718c5a2c660014d",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 3,
+        "F": null,
+        "S": 2,
+        "A": 5
+      },
+      "confidence": "high",
+      "activity": "confirmed_exploitation",
+      "evidence": {
+        "I": {
+          "reason": "取证确认连接凭据被盗且有未授权数据访问。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "厂商未公开足以界定初始利用门槛的条件。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "事件限定于支撑三项服务的部分服务器和数据系统。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "受影响运营方根据外部取证确认入侵及后续未授权访问。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.chatplus.jp/news/news20261117/",
+          "label": "ChatPlus 11 月 17 日首次通报",
+          "locator": "事案时间线及影响范围",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://www.chatplus.jp/news/news20261208/",
+          "label": "ChatPlus 12 月 8 日取证通报",
+          "locator": "第二节取证结果 / 第三节调查范围 / 第五节整改",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "reason": "评估运营方确认的服务入侵，厂商未披露完整入口和触发条件。",
+      "consequences": {
+        "potential": "可窃取服务后端凭据并按其权限访问客户数据。",
+        "observed": "运营方确认部分数据库和云存储被访问，数据是否被带出待查。"
+      },
+      "assessedAt": "2026-12-10",
       "reviewed": false,
       "reviewNotes": "自动评估尚未人工复核。"
     }

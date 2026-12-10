@@ -12,15 +12,15 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 资料审阅日期 | 2026-12-09（Asia/Shanghai） |
-| 去重资料 | 180 条（真实事件 51 / 漏洞公告 67 / 研究披露 62） |
-| 附原始披露 | 171 条 |
-| 带明确 CVE 编号 | 70 条 |
-| 实际供稿来源 | 43 个 |
+| 资料审阅日期 | 2026-12-10（Asia/Shanghai） |
+| 去重资料 | 188 条（真实事件 53 / 漏洞公告 71 / 研究披露 64） |
+| 附原始披露 | 179 条 |
+| 带明确 CVE 编号 | 71 条 |
+| 实际供稿来源 | 48 个 |
 | PDF 汇编原始收录 | 16 条 |
-| ASO 评分 | 133 已评分 / 26 证据不足 / 21 不适用 / 0 待处理 |
+| ASO 评分 | 136 已评分 / 29 证据不足 / 23 不适用 / 0 待处理 |
 
-12 月 9 日新增 7 条，涵盖 ClickFix 滥用 OpenCode、Apereo CAS 入侵、仿冒 MIT 的 AI 服务、DoorDash 数据泄露、IIS 与 LiteLLM 漏洞，以及 Eggshell 受控评测。Pipedream 条目更新了恢复预期。详见[本轮核验记录](research/update-2026-12-09.md)。
+12 月 10 日新增 8 条，涵盖 ChatPlus 和 Float 入侵、两项恶意 MCP 软件包、gVisor 与思源笔记漏洞，以及 VertEx 和英国 AISI 的受控评测。IIS 公告补充了在野利用证据。详见[本轮核验记录](research/update-2026-12-10.md)。
 
 这是**人工整理的静态快照**：没有实时抓取、定时采集、在线模型摘要或自动事实核验，部署也不会自动产生新情报。日期只表示审阅快照，不表示采集器运行时间。AI 辅助生成的摘要与评分均**尚未人工复核**。
 
@@ -107,7 +107,7 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 - [DESIGN.md](DESIGN.md)：视觉、排印与交互约定
 - [docs/aso-risk-score.md](docs/aso-risk-score.md)：ASO 评分公式、四维锚点与维护步骤
 - [research/site-methodology.md](research/site-methodology.md)：来源、消息格式与核验方法
-- [research/update-2026-12-09.md](research/update-2026-12-09.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
+- [research/update-2026-12-10.md](research/update-2026-12-10.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md)：ASO 全量评估记录
 - 工程参考：[AIHOT](https://github.com/KKKKhazix/AIHOT)（MIT）、[AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia)、[S33R](https://github.com/clivoa/S33R)；本项目未复制其品牌、界面或后台代码
 

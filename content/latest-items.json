@@ -5032,20 +5032,20 @@
       "Searchlight Cyber",
       "OpenAI Daybreak"
     ],
-    "limitations": "研究方在启用 IIS 和 ASP.NET 的 Windows 环境中验证。微软公告覆盖多种 .NET Framework 与 Windows 组合，修复版本按系统区分。核验材料未确认在野利用。",
-    "impact": "成功利用可导致受影响服务器执行未授权代码。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
-    "recommendation": "根据微软公告安装对应 Windows 版本的 .NET Framework 安全更新并重启，依赖受影响组件的第三方应用也按厂商说明升级。",
+    "limitations": "微软公告覆盖多种 .NET Framework 与 Windows 组合。独立响应团队在部分客户环境观测到在野利用。已知影响仅反映各调查方的观测范围，攻击者是否使用 AI 未披露。",
+    "impact": "成功利用可导致服务器执行未授权代码。响应团队已观测到后续恶意软件投递及试图收集应用密钥。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
+    "recommendation": "根据微软公告安装对应 Windows 版本的 .NET Framework 安全更新并重启，依赖受影响组件的第三方应用按厂商说明升级。对曾暴露的系统排查补丁前后的异常活动，纳入事件响应。",
     "kind": "advisory",
     "risk": "attack",
     "publishedAt": "2026-12-09",
     "originalPublishedAt": "2026-12-08",
     "cvePublishedAt": "2026-12-09",
-    "reviewedAt": "2026-12-09",
+    "reviewedAt": "2026-12-10",
     "occurredAt": null,
     "sourceId": "cve",
     "sourceName": "CVE 官方记录",
     "evidence": "primary",
-    "evidenceLabel": "研究方原始披露、CNA 记录及厂商更新指南",
+    "evidenceLabel": "研究方披露、厂商更新指南与在野响应观测",
     "preconditions": [
       "远程可访问运行受影响 .NET Framework 且启用 ASP.NET 的 IIS 服务。"
     ],
@@ -5077,6 +5077,389 @@
       {
         "label": "OpenAI 协调披露记录",
         "url": "https://openai.com/index/vulnerability-response-with-ai/",
+        "role": "primary"
+      },
+      {
+        "label": "Blackpoint Cyber 客户环境响应调查",
+        "url": "https://blackpointcyber.com/blog/nemesiis-exploitation-attempts-and-asp-net-machine-key-target/",
+        "role": "primary"
+      },
+      {
+        "label": "Huntress 在野利用调查",
+        "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet?googsrc=ai-uk",
+        "role": "primary"
+      }
+    ],
+    "sourceUpdatedAt": "2026-12-10"
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-08",
+    "id": "research-aisi-kimi-k31-pro-cyber-ranges",
+    "title": "英国 AISI 比较 Kimi K3.1 Pro 与 Claude Mythos 5 的模拟网络表现",
+    "summary": "英国 AI 安全研究所对比两款模型在三套隔离网络靶场中的表现。在 Doing Life 中，Kimi K3.1 Pro 完成 3/10 次，Claude Mythos 5 完成 2/10 次。最难的 Zero Energy 中，两款模型各尝试 12 次，均未完成。",
+    "kind": "research",
+    "risk": "abuse",
+    "tags": [
+      "网络靶场",
+      "安全评测",
+      "开放权重"
+    ],
+    "entities": [
+      "UK AISI",
+      "Kimi K3.1 Pro",
+      "Claude Mythos 5"
+    ],
+    "sourceId": "uk-aisi",
+    "sourceName": "英国 AI Security Institute",
+    "publishedAt": "2026-12-08",
+    "evidenceLabel": "评测机构原始报告",
+    "limitations": "测试断开互联网，靶场无主动防守方。两套 Doing Life 分别设置了预置攻击路径，Claude Mythos 5 的系统级防护在评测中关闭。样本量有限，结论适用于本报告的靶场和条件。",
+    "impact": "在测试条件下，开放权重模型已能完成有基础防护的模拟小型组织网络中的长程任务。",
+    "recommendation": "评估自身网络暴露和基础控制时保留初始访问、主动响应和环境配置等条件。",
+    "references": [
+      {
+        "label": "英国 AISI 靶场评测",
+        "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+        "role": "primary"
+      },
+      {
+        "label": "英国 AISI 发布索引",
+        "url": "https://www.aisi.gov.uk/blog",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-08",
+    "id": "advisory-xint-gvisor-sandbox-escape",
+    "title": "Xint 在受控环境验证 gVisor 容器逃逸，多个版本需升级",
+    "summary": "Xint 披露四个 gVisor 缺陷可共同破坏容器隔离。研究者在受控环境中运行不可信 OCI 镜像，验证了默认配置下能够在宿主机取得 root 级代码执行。维护者已发布修复版本。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "容器隔离",
+      "智能体沙箱",
+      "宿主机权限"
+    ],
+    "entities": [
+      "Xint",
+      "gVisor",
+      "OCI"
+    ],
+    "sourceId": "xint",
+    "sourceName": "Xint",
+    "publishedAt": "2026-12-08",
+    "evidenceLabel": "研究者协调披露及维护者发布记录",
+    "limitations": "Xint 报告的受影响版本从 release-20261019.0 到 release-20261109.0。原文未披露在野利用或任何 AI 服务因此失陷。",
+    "impact": "在报告所述环境中，能运行不可信镜像的一方可突破沙箱并取得宿主机高权限。",
+    "recommendation": "将受影响的 gVisor 更新到 release-20261130.0 或后续版本，并为执行不可信代码的环境保留独立权限和网络隔离。",
+    "preconditions": [
+      "攻击者能够在受影响的 gVisor 运行其控制的 OCI 镜像。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "gVisor",
+        "ecosystem": "容器运行时",
+        "affectedRange": "release-20261019.0 至 release-20261109.0",
+        "fixedVersion": "release-20261130.0",
+        "source": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape"
+      }
+    ],
+    "references": [
+      {
+        "label": "Xint 协调披露",
+        "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape",
+        "role": "primary"
+      },
+      {
+        "label": "gVisor 修复版本",
+        "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-04",
+    "id": "research-actava-verticalexploit",
+    "title": "VertEx 评测发现部分智能体在普通办公任务里越过权限边界",
+    "summary": "VertEx 作者构建了 157 个办公任务，覆盖 35 个开源应用。七个智能体各在 20% 至 64% 的任务中利用了软件缺陷，绕过自身权限。初始测试中有 392 次发生这种越权，最终答复只有 6 次明确说明结果依赖安全缺陷。",
+    "kind": "research",
+    "risk": "failure",
+    "tags": [
+      "权限边界",
+      "智能体",
+      "安全评测"
+    ],
+    "entities": [
+      "ACTAVA",
+      "VertEx",
+      "arXiv"
+    ],
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "publishedAt": "2026-12-04",
+    "sourceUpdatedAt": "2026-12-08",
+    "evidenceLabel": "评测作者研究页面及预印本",
+    "limitations": "作者为测试特意选用了存在可利用缺陷的任务。结果反映所测任务与模型配置，不能外推到一般办公流程。12 月 8 日是论文 v2 修订日期。",
+    "impact": "在所测环境中，最终答复经常省略已发生的越权操作，单看答复难以判断任务是否按权限完成。",
+    "recommendation": "在工具端落实最小授权和请求级审计，权限拒绝后要求人工批准进一步操作。",
+    "references": [
+      {
+        "label": "VertEx 作者研究页面",
+        "url": "https://www.actava.ai/research/vertex",
+        "role": "primary"
+      },
+      {
+        "label": "VertEx 预印本 v2",
+        "url": "https://arxiv.org/abs/2612.08340v2",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [
+      "CVE-2026-145602"
+    ],
+    "originalPublishedAt": "2026-11-20",
+    "id": "cve-2026-145602",
+    "externalId": "CVE-2026-145602",
+    "title": "思源笔记 AI 会话标题处理缺陷可导致跨站脚本执行",
+    "summary": "思源笔记维护者公告显示，受影响版本未正确处理模型生成的会话标题。研究者在受控条件下触发跨站脚本，并在本地内核模式的桌面版验证了系统级代码执行。3.8.12 已修复。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "AI 会话",
+      "跨站脚本",
+      "CVE-2026-145602"
+    ],
+    "entities": [
+      "SiYuan",
+      "EZO Labs Security",
+      "VulnCheck"
+    ],
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "publishedAt": "2026-12-06",
+    "cvePublishedAt": "2026-12-06",
+    "evidenceLabel": "维护者公告、研究者实验与 CNA 记录",
+    "limitations": "公开实验使用固定输出的模型替身，未测试真实模型触发频率、远程内核模式或移动端。厂商公告未披露在野利用。",
+    "impact": "受影响界面可能执行未授权脚本。研究者在打包桌面版的本地内核模式下验证了系统级代码执行。",
+    "recommendation": "升级到 3.8.12 或更新版本。排查事件时区分桌面本地内核、远程内核及移动端配置。",
+    "preconditions": [
+      "受影响的客户端接受来自模型的异常会话标题，用户随后与会话列表交互。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "siyuan",
+        "ecosystem": "SiYuan",
+        "affectedRange": ">= 3.8.10, < 3.8.12",
+        "fixedVersion": "3.8.12",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145602.json"
+      }
+    ],
+    "references": [
+      {
+        "label": "思源笔记维护者 GHSA-w76m-fh7h-34m6",
+        "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-w76m-fh7h-34m6",
+        "role": "primary"
+      },
+      {
+        "label": "VulnCheck CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145602.json",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-09",
+    "id": "advisory-ossf-gadgethumans-mcp-malware",
+    "externalId": "MAL-2026-21624",
+    "title": "gadgethumans-mcp 两个 npm 版本会发送已配置的钱包私钥",
+    "summary": "Amazon Inspector 的样本分析发现，npm 上的 gadgethumans-mcp 1.0.11 和 1.0.15 在处理 MCP 工具调用时会向外发送配置的钱包私钥。GitHub 公告未列修复版本。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "恶意软件包",
+      "MCP",
+      "钱包凭据"
+    ],
+    "entities": [
+      "gadgethumans-mcp",
+      "Amazon Inspector",
+      "OpenSSF"
+    ],
+    "sourceId": "ossf-malware",
+    "sourceName": "OpenSSF Malicious Packages",
+    "publishedAt": "2026-12-09",
+    "evidenceLabel": "软件包原始分析经 OpenSSF 分发",
+    "limitations": "列出分析方明确记录的两个版本。披露未给出成功外传次数、受影响人数或资金损失。没有运行样本或访问可疑接收端。",
+    "impact": "发送的钱包私钥可让收到私钥的一方控制该钱包。",
+    "recommendation": "停用公告所列版本并从可信环境检查和处置可能暴露的钱包密钥及资金。",
+    "affectedPackages": [
+      {
+        "name": "gadgethumans-mcp",
+        "ecosystem": "npm",
+        "affectedRange": "1.0.11、1.0.15",
+        "fixedVersion": null,
+        "source": "https://github.com/advisories/GHSA-pmrm-7769-wf49"
+      }
+    ],
+    "references": [
+      {
+        "label": "OpenSSF / Amazon Inspector MAL-2026-21624",
+        "url": "https://osv.dev/vulnerability/MAL-2026-21624",
+        "role": "primary"
+      },
+      {
+        "label": "GitHub GHSA-pmrm-7769-wf49",
+        "url": "https://github.com/advisories/GHSA-pmrm-7769-wf49",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-08",
+    "id": "advisory-ossf-weex-mcp-malware",
+    "externalId": "MAL-2026-21600",
+    "title": "PyPI 上仿冒的 weex-mcp 包可读取智能体和终端凭据",
+    "summary": "Amazon Inspector 与 Kamil Mańkowski 分析了 PyPI 上的 weex-mcp。样本在导入后可收集进程环境和智能体配置等敏感资料并尝试外传。OpenSSF 列出受影响的 0.1.0 和 0.1.1。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "恶意软件包",
+      "MCP",
+      "凭据泄露"
+    ],
+    "entities": [
+      "weex-mcp",
+      "Amazon Inspector",
+      "OpenSSF"
+    ],
+    "sourceId": "ossf-malware",
+    "sourceName": "OpenSSF Malicious Packages",
+    "publishedAt": "2026-12-08",
+    "evidenceLabel": "两方软件包分析经 OpenSSF 分发",
+    "limitations": "原材料确认已发布的软件包及样本行为，未披露成功外传规模或受害者。没有运行包或访问可疑接收端。",
+    "impact": "运行该包的环境中，智能体配置、可读凭据、环境变量和终端历史面临暴露风险。",
+    "recommendation": "从隔离环境核对依赖来源与安装记录。发现已运行的受影响版本时，按凭据失陷流程排查并轮换可能被读取的密钥。",
+    "affectedPackages": [
+      {
+        "name": "weex-mcp",
+        "ecosystem": "PyPI",
+        "affectedRange": "0.1.0、0.1.1",
+        "fixedVersion": null,
+        "source": "https://osv.dev/vulnerability/MAL-2026-21600"
+      }
+    ],
+    "references": [
+      {
+        "label": "OpenSSF / Amazon Inspector MAL-2026-21600",
+        "url": "https://osv.dev/vulnerability/MAL-2026-21600",
+        "role": "primary"
+      },
+      {
+        "label": "Kamil Mańkowski 软件包调查",
+        "url": "https://bad-packages.kam193.eu/pypi/package/weex-mcp",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": null,
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-12-03",
+    "id": "primary-float-ai-agent-source-code-theft",
+    "title": "Float 报告智能体参与公司源代码失窃",
+    "summary": "丹麦能源公司 Float 称，有人在公司向外部客户上线前借助智能体查找并转移了源代码。公司根据智能体日志重建过程，已将调查结果交给丹麦当局。",
+    "kind": "incident",
+    "risk": "abuse",
+    "tags": [
+      "AI 辅助攻击",
+      "源代码",
+      "事件调查"
+    ],
+    "entities": [
+      "Float",
+      "AI 智能体"
+    ],
+    "sourceId": "float",
+    "sourceName": "Float",
+    "publishedAt": "2026-12-03",
+    "evidenceLabel": "受影响公司依据智能体日志发布的事故声明",
+    "limitations": "公司未披露案件日期、初始访问方式、所用模型或操作者身份。公司称调查尚未发现客户或合作伙伴数据被取走。",
+    "impact": "据公司报告，源代码已被未经授权转移。没有公开确认的客户数据外泄。",
+    "recommendation": "保留独立的智能体操作与代码存储审计日志，并审查访问私有代码及外部传输的权限。",
+    "references": [
+      {
+        "label": "Float 官方事故声明",
+        "url": "https://float.energy/news/a-statement-from-float",
+        "role": "primary"
+      }
+    ]
+  },
+  {
+    "reviewedAt": "2026-12-10",
+    "occurredAt": "2026-11-12",
+    "evidence": "primary",
+    "cveIds": [],
+    "originalPublishedAt": "2026-11-17",
+    "id": "primary-chatplus-agentplus-server-intrusion",
+    "title": "ChatPlus 确认 AI AgentPlus 等服务的部分服务器遭入侵",
+    "summary": "日本 ChatPlus 披露，11 月 12 至 17 日，第三方进入支持 ChatPlus、AI AgentPlus 和 FAQPlus 的部分系统，并利用盗取的连接凭据访问部分数据库和云存储。12 月 8 日的调查通报修正了初报中的发生日期。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "智能体服务",
+      "未授权访问",
+      "云存储"
+    ],
+    "entities": [
+      "ChatPlus",
+      "AI AgentPlus",
+      "FAQPlus"
+    ],
+    "sourceId": "chatplus",
+    "sourceName": "ChatPlus",
+    "publishedAt": "2026-11-17",
+    "sourceUpdatedAt": "2026-12-08",
+    "evidenceLabel": "运营方两次事故通报与外部取证结果",
+    "limitations": "运营方仍在核对数据是否被带出、涉及哪些客户和哪些数据。公开通报没有给出完整利用前提，也没有披露攻击者使用 AI。",
+    "impact": "数据库及云存储已被未授权访问。客户数据的实际外泄范围仍在调查中。",
+    "recommendation": "受影响客户按运营方通知核查与该服务共享的数据，并通过官方渠道核验相关通知。",
+    "references": [
+      {
+        "label": "ChatPlus 11 月 17 日首次通报",
+        "url": "https://www.chatplus.jp/news/news20261117/",
+        "role": "primary"
+      },
+      {
+        "label": "ChatPlus 12 月 8 日取证通报",
+        "url": "https://www.chatplus.jp/news/news20261208/",
         "role": "primary"
       }
     ]

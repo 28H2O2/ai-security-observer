@@ -608,5 +608,70 @@
     "status": "reference",
     "checkedAt": "2026-12-09",
     "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "xint",
+    "name": "Xint",
+    "shortName": "Xint",
+    "url": "https://xint.io/blog",
+    "endpoint": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape",
+    "method": "manual",
+    "category": "research",
+    "description": "容器隔离与宿主机安全研究。",
+    "status": "reference",
+    "checkedAt": "2026-12-10",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "uk-aisi",
+    "name": "英国 AI Security Institute",
+    "shortName": "UK AISI",
+    "url": "https://www.aisi.gov.uk/blog",
+    "endpoint": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+    "method": "manual",
+    "category": "research",
+    "description": "模型与智能体边界的受控安全评测。",
+    "status": "reference",
+    "checkedAt": "2026-12-10",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "ossf-malware",
+    "name": "OpenSSF Malicious Packages",
+    "shortName": "OpenSSF",
+    "url": "https://github.com/ossf/malicious-packages",
+    "endpoint": "https://osv.dev/vulnerability/MAL-2026-21600",
+    "method": "manual",
+    "category": "database",
+    "description": "软件包恶意行为的研究者记录，经 OSV 分发。",
+    "status": "reference",
+    "checkedAt": "2026-12-10",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "float",
+    "name": "Float",
+    "shortName": "Float",
+    "url": "https://float.energy/news",
+    "endpoint": "https://float.energy/news/a-statement-from-float",
+    "method": "manual",
+    "category": "vendor",
+    "description": "受影响公司对源码失窃的正式说明。",
+    "status": "reference",
+    "checkedAt": "2026-12-10",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "chatplus",
+    "name": "ChatPlus",
+    "shortName": "ChatPlus",
+    "url": "https://www.chatplus.jp/news/",
+    "endpoint": "https://www.chatplus.jp/news/news20261208/",
+    "method": "manual",
+    "category": "vendor",
+    "description": "日本聊天机器人与智能体服务运营方的事故通报。",
+    "status": "reference",
+    "checkedAt": "2026-12-10",
+    "notes": "本轮读取原始材料，未接入自动采集。"
   }
 ]

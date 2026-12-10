@@ -1,15 +1,40 @@
 {
   "meta": {
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-10",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "advisory-ossf-gadgethumans-mcp-malware"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-12-08",
       "end": "2026-12-08",
-      "total": 3,
+      "total": 6,
       "sections": [
         {
           "kind": "incident",
@@ -22,6 +47,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-ossf-weex-mcp-malware",
+            "advisory-xint-gvisor-sandbox-escape",
             "cve-2026-142748"
           ]
         },
@@ -29,6 +56,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-aisi-kimi-k31-pro-cyber-ranges",
             "research-checkpoint-eggshell"
           ]
         }
@@ -119,7 +147,7 @@
       "mode": "daily",
       "start": "2026-12-04",
       "end": "2026-12-04",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -137,7 +165,9 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-actava-verticalexploit"
+          ]
         }
       ]
     },
@@ -145,12 +175,14 @@
       "mode": "daily",
       "start": "2026-12-03",
       "end": "2026-12-03",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
-          "itemIds": []
+          "itemIds": [
+            "primary-float-ai-agent-source-code-theft"
+          ]
         },
         {
           "kind": "advisory",
@@ -415,7 +447,7 @@
       "mode": "daily",
       "start": "2026-11-20",
       "end": "2026-11-20",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -428,7 +460,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-130901"
+            "cve-2026-130901",
+            "cve-2026-145602"
           ]
         },
         {
@@ -496,14 +529,15 @@
       "mode": "daily",
       "start": "2026-11-17",
       "end": "2026-11-17",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
             "primary-agent-framework-pypi-malware",
-            "primary-bitdefender-agent-repository-malware"
+            "primary-bitdefender-agent-repository-malware",
+            "primary-chatplus-agentplus-server-intrusion"
           ]
         },
         {
@@ -2366,7 +2400,7 @@
       "mode": "weekly",
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 5,
+      "total": 9,
       "sections": [
         {
           "kind": "incident",
@@ -2380,6 +2414,9 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-ossf-gadgethumans-mcp-malware",
+            "advisory-ossf-weex-mcp-malware",
+            "advisory-xint-gvisor-sandbox-escape",
             "cve-2026-142748"
           ]
         },
@@ -2387,6 +2424,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-aisi-kimi-k31-pro-cyber-ranges",
             "research-checkpoint-eggshell",
             "research-gray-swan-ipi-black"
           ]
@@ -2397,7 +2435,7 @@
       "mode": "weekly",
       "start": "2026-11-30",
       "end": "2026-12-06",
-      "total": 20,
+      "total": 22,
       "sections": [
         {
           "kind": "incident",
@@ -2407,6 +2445,7 @@
             "primary-safedep-fake-mit-ai-api",
             "primary-doordash-ai-assisted-data-breach",
             "primary-pipedream-connector-credentials-compromise",
+            "primary-float-ai-agent-source-code-theft",
             "primary-perplexity-cairn-credential-probing",
             "primary-microsoft-cyberstrikeai-isp"
           ]
@@ -2433,6 +2472,7 @@
           "label": "研究披露",
           "itemIds": [
             "research-openai-anthropic-cryptography-joint-statement",
+            "research-actava-verticalexploit",
             "research-cyera-model-weight-backdoor",
             "research-unit42-neural-override"
           ]
@@ -2479,7 +2519,7 @@
       "mode": "weekly",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "total": 16,
+      "total": 18,
       "sections": [
         {
           "kind": "incident",
@@ -2489,6 +2529,7 @@
             "primary-amazon-cairn-monai-intrusion",
             "primary-agent-framework-pypi-malware",
             "primary-bitdefender-agent-repository-malware",
+            "primary-chatplus-agentplus-server-intrusion",
             "primary-gtig-exploit-agent-staging"
           ]
         },
@@ -2497,6 +2538,7 @@
           "label": "漏洞公告",
           "itemIds": [
             "cve-2026-130901",
+            "cve-2026-145602",
             "cve-2026-133195",
             "advisory-mcp-git-merge-include-execution",
             "cve-2026-130638",
