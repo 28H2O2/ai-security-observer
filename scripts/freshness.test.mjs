@@ -13,8 +13,8 @@ test('12-06 区分确认失陷、被拦截的探测和受控研究，保留补�
  const pipedream=get('primary-pipedream-connector-credentials-compromise');
  assert.equal(pipedream.occurredAt,'2026-12-03');
  assert.equal(pipedream.originalPublishedAt,'2026-12-04');
- assert.equal(pipedream.sourceUpdatedAt,'2026-12-09');
- assert.match(pipedream.impact,/将 Connect 恢复预期推迟/);
+ assert.equal(pipedream.sourceUpdatedAt,'2026-12-11');
+ assert.match(pipedream.impact,/Connect 已恢复.*Workflows 后续安排待公布/);
  assert.equal(pipedream.riskAssessment.activity,'confirmed_exploitation');
  assert.equal(get('primary-perplexity-cairn-credential-probing').riskAssessment.activity,'observed_attempts');
  assert.equal(get('research-openai-anthropic-cryptography-joint-statement').riskAssessment.score,null);
@@ -55,7 +55,10 @@ test('11-23 新 CVE 保留早期披露，评测实站尝试不等同副本利用
  const get=id=>items.find(i=>i.id===id);
  const added=items.filter(i=>i.reviewedAt==='2026-11-23');
  assert.equal(added.length,4);
- assert.equal(makeBriefing(items,'2026-11-23','daily').total,0);
+ const daily=makeBriefing(items,'2026-11-23','daily');
+ assert.equal(daily.total,1);
+ assert.equal(get('cve-2026-147683').originalPublishedAt,'2026-11-23');
+ assert.equal(get('cve-2026-147683').cvePublishedAt,'2026-12-09');
  for(const [id,date,version] of [
   ['cve-2026-134817','2026-10-26','4.2.0'],
   ['cve-2026-134803','2026-11-12','1.7.0'],
@@ -268,9 +271,11 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
  const latest=filterItems(items)[0];
- assert.equal(latest.id,'advisory-ossf-gadgethumans-mcp-malware');
- assert.equal(latest.originalPublishedAt,'2026-12-09');
- assert.equal(latest.reviewedAt,'2026-12-10');
+ assert.equal(latest.id,'primary-group-ib-financial-agent-intrusion');
+ assert.equal(latest.originalPublishedAt,'2026-12-10');
+ assert.equal(latest.reviewedAt,'2026-12-11');
+ assert.equal(latest.riskAssessment.status,'insufficient_evidence');
+ assert.equal(latest.riskAssessment.score,null);
  const iis=items.find(i=>i.id==='cve-2026-142748');
  assert.equal(iis.originalPublishedAt,'2026-12-08');
  assert.equal(iis.cvePublishedAt,'2026-12-09');
@@ -279,9 +284,10 @@ test('审核日期独立于新闻日期，补录历史事件不会成为今日�
  assert.equal(iis.riskAssessment.score,88);
  assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-06','daily').total,2);
- assert.equal(makeBriefing(items,'2026-12-08','daily').total,6);
- assert.equal(makeBriefing(items,'2026-12-09','daily').total,1);
- assert.equal(makeBriefing(items,'2026-12-10','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-12-08','daily').total,7);
+ assert.equal(makeBriefing(items,'2026-12-09','daily').total,4);
+ assert.equal(makeBriefing(items,'2026-12-10','daily').total,2);
+ assert.equal(makeBriefing(items,'2026-12-11','daily').total,0);
  const mission=items.find(i=>i.id==='cve-2026-145604');
  assert.equal(mission.originalPublishedAt,'2026-12-05');
  assert.equal(mission.cvePublishedAt,'2026-12-06');

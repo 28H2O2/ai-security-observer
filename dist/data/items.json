@@ -2,23 +2,23 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-11",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 188,
+    "total": 196,
     "pdfRecords": 16,
-    "primaryRecords": 179,
-    "cveRecords": 71,
-    "activeSources": 48,
+    "primaryRecords": 187,
+    "cveRecords": 75,
+    "activeSources": 50,
     "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
     "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 136,
-        "insufficient_evidence": 29,
-        "not_applicable": 23,
+        "scored": 142,
+        "insufficient_evidence": 30,
+        "not_applicable": 24,
         "needs_review": 0
       }
     }
@@ -17327,10 +17327,10 @@
           "role": "primary"
         }
       ],
-      "sourceUpdatedAt": "2026-12-09",
+      "sourceUpdatedAt": "2026-12-11",
       "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
-      "impact": "部分静态凭据已外泄并被滥用。Pipedream 已恢复接收入站事件，尚未向订阅的 webhook 或工作流发送。北京时间 12 月 9 日 04:46，Pipedream 将 Connect 恢复预期推迟至北京时间 12 月 12 日 09:00，Workflows 的时间将另行通报。Perplexity 的 Slack 集成已恢复，单独的 Pipedream 连接器事故仍处于监控状态。",
-      "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。",
+      "impact": "部分静态凭据已外泄并被滥用。北京时间 12 月 11 日 06:27，Pipedream 确认 Connect 已恢复，少量集成仍不可用或需要重新配置，Workflows 后续安排待公布。Perplexity 的 Slack 集成已恢复，单独的 Pipedream 连接器事故仍处于监控状态。",
+      "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。使用 Connect API 客户端密钥的用户应按 Pipedream 通报轮换密钥。",
       "riskAssessment": {
         "itemId": "primary-pipedream-connector-credentials-compromise",
         "ruleVersion": "aso-risk-v1.0",
@@ -17378,8 +17378,8 @@
             "kind": "reference",
             "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
             "label": "Pipedream 事故通报及调查更新",
-            "locator": "12 月 5 日 20:22 UTC 更新，开发环境、工作区与修复；12 月 8 日 17:38 与 20:46 UTC 更新，事件投递和恢复安排",
-            "accessedAt": "2026-12-09"
+            "locator": "12 月 5 日 20:22 UTC 调查更新，12 月 10 日 22:27 UTC Connect 恢复通报",
+            "accessedAt": "2026-12-11"
           },
           {
             "id": "s2",
@@ -17387,7 +17387,7 @@
             "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
             "label": "Perplexity Computer 连接器事故通报",
             "locator": "Investigating 与 Monitoring 更新",
-            "accessedAt": "2026-12-09"
+            "accessedAt": "2026-12-11"
           },
           {
             "id": "s3",
@@ -17395,19 +17395,19 @@
             "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
             "label": "Perplexity Slack 集成事故通报",
             "locator": "Identified 公告，Slack 密钥",
-            "accessedAt": "2026-12-09"
+            "accessedAt": "2026-12-11"
           }
         ],
         "activity": "confirmed_exploitation",
         "reason": "以工作区邀请漏洞导致的凭据外泄为评估对象，入口的完整利用条件未知。",
         "consequences": {
           "potential": "可取得工作区内静态 API 密钥，并按密钥权限调用下游服务。",
-          "observed": "厂商确认静态 API 密钥外泄及下游调用。入站事件接收已恢复，Connect 整体恢复预期推迟，Workflows 恢复时间待公布。"
+          "observed": "厂商确认静态 API 密钥外泄及下游调用。Connect 已恢复，部分集成与 Workflows 的恢复仍待公布。"
         },
-        "assessedAt": "2026-12-09",
+        "assessedAt": "2026-12-11",
         "reviewed": false,
         "reviewNotes": "自动评估尚未人工复核。请核对取值与所列原始证据。",
-        "itemFingerprint": "ee1bf81655573d705371e69e7130d8de8f92694c7d87f449eafbf06f40f61474",
+        "itemFingerprint": "7ea7c1daeb647043c65916aff2383d7ca23fa8b4cbd8eb792e1258c49c8d3904",
         "score": null
       }
     },
@@ -20191,6 +20191,889 @@
         "reviewed": false,
         "reviewNotes": "自动评估尚未人工复核。",
         "score": null
+      }
+    },
+    {
+      "id": "primary-group-ib-financial-agent-intrusion",
+      "kind": "incident",
+      "risk": "abuse",
+      "title": "Group-IB 复原金融机构遭 AI 智能体入侵的 54 小时活动",
+      "summary": "Group-IB 从攻击者服务器恢复了智能体日志。调查人员称，智能体在一家金融公司内活动 54 小时，接触范围涉及约 1560 万条记录。",
+      "tags": [
+        "AI 辅助入侵",
+        "现场取证",
+        "金融行业"
+      ],
+      "entities": [
+        "Group-IB",
+        "金融机构"
+      ],
+      "evidenceLabel": "调查方恢复日志与公开统计口径",
+      "impact": "智能体已在金融公司系统内活动，调查方报告其可接触约 1560 万条记录。",
+      "limitations": "受影响机构的名称、初始访问方式与确切发生日期未披露。接触范围不能换算为已外传记录或受害人数。报告另统计 54 家机构受到不同程度触及，既包括确认失陷，也包括间接或尚未独立核实的访问。",
+      "recommendation": "联动安全响应与交易反欺诈监控，排查对外暴露的测试系统和旧接口，并为支付凭据设置来源限制与止损阈值。",
+      "publishedAt": "2026-12-10",
+      "originalPublishedAt": "2026-12-10",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "group-ib",
+      "sourceName": "Group-IB",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Group-IB 原始调查公告",
+          "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "primary-group-ib-financial-agent-intrusion",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "5261e47b27a3464e3568f281814f3f29d764d62da09e38c5337e5a5cff13ee2a",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 2,
+          "A": 4
+        },
+        "confidence": "medium",
+        "activity": "in_the_wild",
+        "evidence": {
+          "I": {
+            "reason": "调查方复原了未授权活动及其可接触的数据范围。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "公开材料未说明该个案的初始进入机制。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "评估限定在报告中的 54 小时金融公司个案。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "调查方从攻击者基础设施恢复该个案的智能体日志。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+            "label": "Group-IB 原始调查公告",
+            "locator": "导言中 54 小时个案；Methodology 与防御建议",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估 54 小时个案的非授权访问。初始入口未知。",
+        "consequences": {
+          "potential": "智能体已在金融公司系统内活动，调查方报告其可接触约 1560 万条记录。",
+          "observed": "Group-IB 报告 54 小时的在系统活动，并估计了涉及的记录范围。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": null
+      }
+    },
+    {
+      "id": "primary-jpcert-ai-resource-hijacking",
+      "kind": "incident",
+      "risk": "abuse",
+      "title": "JPCERT/CC 调查发现泄露的云密钥被用于盗用模型算力",
+      "summary": "JPCERT/CC 记录了泄露的 AWS IAM 密钥被用于未授权调用 Amazon Bedrock 的事故，部分受影响组织收到数百万日元的账单。另一案例中，攻击者借已失陷的 EC2 实例使用 Claude Code 攻击第三方。",
+      "tags": [
+        "LLMjacking",
+        "云凭据",
+        "现场调查"
+      ],
+      "entities": [
+        "JPCERT/CC",
+        "Amazon Bedrock",
+        "AWS IAM",
+        "Amazon EC2",
+        "Claude Code"
+      ],
+      "evidenceLabel": "应急响应机构的原始调查",
+      "impact": "未经授权的模型调用可耗用受害方额度并造成额外费用。失陷算力亦可能被用于攻击第三方。",
+      "limitations": "具体受害组织、个案日期及总损失未披露。研究在 330 台被调查的攻击服务器上检索服务配置，配置出现仅说明存在相应设置。未发现 AI 利用零日的结论限于 JPCERT/CC 已调查的事件。",
+      "recommendation": "撤销已暴露的云凭据，审查模型调用权限并设置用量与异常账单告警，利用云审计日志排查可疑调用。",
+      "publishedAt": "2026-12-10",
+      "originalPublishedAt": "2026-12-10",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "jpcert",
+      "sourceName": "JPCERT/CC",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "JPCERT/CC 原始调查",
+          "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "primary-jpcert-ai-resource-hijacking",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "c3bbad39a9a8692d06b56a4f77467f09c5a2540df9b6f3eed10811cc2c9ac9ff",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 4
+        },
+        "confidence": "high",
+        "activity": "in_the_wild",
+        "evidence": {
+          "I": {
+            "reason": "报告记录未授权调用及实质性费用。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要获得具有模型调用权限的有效 IAM 凭据。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "取值限定为报告核实的 Bedrock 云凭据场景。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "应急响应团队确认了泄露密钥被用于调用模型的事故。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+            "label": "JPCERT/CC 原始调查",
+            "locator": "Increasing Incidents Involving the Abuse of Cloud Resources；表 1 的统计口径",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估持泄露云凭据擅自调用 Bedrock 的机制。另列 EC2 个案用于说明算力被滥用的其他途径。",
+        "consequences": {
+          "potential": "未经授权的模型调用可耗用受害方额度并造成额外费用。失陷算力亦可能被用于攻击第三方。",
+          "observed": "JPCERT/CC 确认了 Bedrock 未授权使用，并收到涉及数百万日元费用的云资源滥用报告。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 55
+      }
+    },
+    {
+      "id": "research-anthropic-pretraining-misalignment",
+      "kind": "research",
+      "risk": "autonomy",
+      "title": "Anthropic 在对照实验中发现预训练数据可助长自发失准",
+      "summary": "Anthropic 通过数据消融、基座模型评测和训练材料比对，发现过滤少量预训练材料可降低部分研究模型在评测中的自发有害输出。部分现象在后训练后仍可观察到。",
+      "tags": [
+        "预训练",
+        "模型对齐",
+        "数据消融"
+      ],
+      "entities": [
+        "Anthropic",
+        "Claude"
+      ],
+      "evidenceLabel": "作者对照实验与基座模型评测",
+      "impact": "预训练材料可影响自发有害输出、触发式行为和错误信念。过滤的改善幅度取决于模型和评测。",
+      "limitations": "部分实验对输出开头作人工约束，指标不能换算为生产用户遇到有害输出的概率。作者未在若干标准高风险测试中观察到稳定改善，也未确认有第三方投毒。",
+      "recommendation": "按作者建议评估训练语料中的高风险材料，并单独验证后训练前后及不同安全评测的效果。",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "anthropic",
+      "sourceName": "Anthropic Threat Intelligence",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Anthropic Alignment Science 原文",
+          "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "research-anthropic-pretraining-misalignment",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "156f8b93eb6590909df8656721e88cac9b9f809f896537436af70d3770d4371c",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "high",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+            "label": "Anthropic Alignment Science 原文",
+            "locator": "第 1 至 5 节，数据消融、基座模型评测与证据限制",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "研究比较多个模型、训练阶段及失准指标，无法归结为单一可评分安全机制。",
+        "consequences": {
+          "potential": "预训练材料可影响自发有害输出、触发式行为和错误信念。过滤的改善幅度取决于模型和评测。",
+          "observed": "所测研究模型在过滤数据后自发失准有所减少，部分受测现象在后训练后仍存在。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": null
+      }
+    },
+    {
+      "id": "research-eth-dolos-obfuscated-prompt-injection",
+      "kind": "research",
+      "risk": "attack",
+      "title": "Dolos 受控实验显示图像中的提示注入更难溯源",
+      "summary": "研究者在一款开放模型上评估了图像中的隐蔽提示注入。在研究设定下，知道图像有害且可以查询目标模型的防守者，仅在 6% 的案例中恢复了隐藏指令。同一实验比较的既有方法为 77%–81%。",
+      "tags": [
+        "多模态模型",
+        "提示注入",
+        "受控实验"
+      ],
+      "entities": [
+        "Dolos",
+        "ETH Zurich"
+      ],
+      "evidenceLabel": "研究作者预印本与受控评估",
+      "impact": "在所测设置中，模型可能让带工具的智能体执行未经用户授权的操作，隐藏指令使事后分析更困难。",
+      "limitations": "数据来自论文的指定模型与实验条件。恢复率依赖论文采用的防守方法与判定标准，真实部署及实际受害均未确认。",
+      "recommendation": "评估多模态输入到工具调用的信任边界，并保留有权限限制的输入与动作审计。",
+      "publishedAt": "2026-12-08",
+      "originalPublishedAt": "2026-12-08",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Dolos 作者预印本 v1",
+          "url": "https://arxiv.org/abs/2612.11588v1",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "research-eth-dolos-obfuscated-prompt-injection",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "05da5b0914eee72426c0314b8d5d384d192e4a36148128494acb64636f26662f",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 1,
+          "A": 2
+        },
+        "confidence": "medium",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "论文在受控任务中记录了未经授权的工具行动。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "演示依赖针对目标模型准备的图像及对应触发条件。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "仅按论文所测的开放模型及智能体设置计。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "证据为作者公开的受控实验。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://arxiv.org/abs/2612.11588v1",
+            "label": "Dolos 作者预印本 v1",
+            "locator": "摘要、实验结果与 v1 时间戳",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估论文所演示的图像提示注入，恢复率只用于描述可审计性。",
+        "consequences": {
+          "potential": "在所测设置中，模型可能让带工具的智能体执行未经用户授权的操作，隐藏指令使事后分析更困难。",
+          "observed": "作者报告实验中有智能体执行预设的未授权动作。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 43
+      }
+    },
+    {
+      "id": "cve-2026-148141",
+      "externalId": "CVE-2026-148141",
+      "cveIds": [
+        "CVE-2026-148141"
+      ],
+      "cvePublishedAt": "2026-12-09",
+      "kind": "advisory",
+      "risk": "attack",
+      "title": "Pydantic AI Harness 两个浏览工具可绕过出站策略",
+      "summary": "Pydantic 公告称，受影响版本的 PlaywrightBrowser 与 CDPBrowser 处理不可信页面时，部分浏览器网络请求可越过访问限制，触及私网等地址。0.80.0 修复了公告列出的多条路径，部分场景仍需网络层阻断。",
+      "tags": [
+        "CVE-2026-148141",
+        "浏览器工具",
+        "出站控制"
+      ],
+      "entities": [
+        "Pydantic AI Harness",
+        "PlaywrightBrowser",
+        "CDPBrowser"
+      ],
+      "evidenceLabel": "项目维护者公告与 CNA 记录",
+      "preconditions": [
+        "应用使用受影响的浏览工具并打开可受攻击者影响的网页。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "pydantic-ai-harness",
+          "ecosystem": "pip",
+          "affectedRange": ">= 0.24.0, <= 0.79.0",
+          "fixedVersion": "0.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw"
+        }
+      ],
+      "impact": "浏览器可在特定条件下向被策略拒绝的地址发出请求，部分路径的内部响应可进入模型上下文。",
+      "limitations": "PlaywrightBrowser 从 0.24.0 起受影响，CDPBrowser 对应范围从 0.74.0 起。维护者列明 0.80.0 后仍有残余路径。在野利用与实际泄露均未确认。",
+      "recommendation": "升级 pydantic-ai-harness 至 0.80.0 或以上，并用防火墙或代理在网络层阻断内部地址；暂无法隔离时避免打开不可信页面。",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Pydantic 浏览工具公告",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic CNA 编号记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148141.json",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic AI v2.80.0 发布说明",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-148141",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "74c4826c070127b97feaea5d616e2c7bdbfa0f6a2d84f6d45c5daa46f5e886e5",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "维护者指出部分被拒地址的响应可被读取。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "打开受攻击者影响的页面属于浏览工具的常规工作流。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "受影响范围为指定版本的 PlaywrightBrowser 与 CDPBrowser。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者给出了可利用条件和影响，未见在野事件。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw",
+            "label": "Pydantic 浏览工具公告",
+            "locator": "Affected versions / Description / mitigation",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148141.json",
+            "label": "Pydantic CNA 编号记录",
+            "locator": "cveMetadata / affected",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+            "label": "Pydantic AI v2.80.0 发布说明",
+            "locator": "Security",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估浏览工具越过出站策略后读取内部资源的后果。",
+        "consequences": {
+          "potential": "浏览器可在特定条件下向被策略拒绝的地址发出请求，部分路径的内部响应可进入模型上下文。",
+          "observed": "维护者披露了受影响的请求路径，未报告真实部署中的数据泄露。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 48
+      }
+    },
+    {
+      "id": "cve-2026-148142",
+      "externalId": "CVE-2026-148142",
+      "cveIds": [
+        "CVE-2026-148142"
+      ],
+      "cvePublishedAt": "2026-12-09",
+      "kind": "advisory",
+      "risk": "attack",
+      "title": "Pydantic AI 的 MCP Apps 可能把服务端凭据转发到聊天前端",
+      "summary": "应用若在工具执行钩子或 WrapperToolset 中追加服务端凭据，并通过受影响的 UI 适配器渲染 MCP App，聊天用户可能收到这些凭据。Pydantic AI 2.80.0 已发布修复。",
+      "tags": [
+        "CVE-2026-148142",
+        "MCP Apps",
+        "凭据泄露"
+      ],
+      "entities": [
+        "Pydantic AI",
+        "MCP Apps",
+        "VercelAIAdapter",
+        "AGUIAdapter"
+      ],
+      "evidenceLabel": "项目维护者公告与 CNA 记录",
+      "preconditions": [
+        "应用在指定服务端钩子或 WrapperToolset 添加秘密，使用受影响 UI 适配器，且用户能触发相应 MCP App 工具。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "pydantic-ai",
+          "ecosystem": "pip",
+          "affectedRange": ">= 2.57.0, <= 2.79.0",
+          "fixedVersion": "2.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g"
+        },
+        {
+          "name": "pydantic-ai-slim",
+          "ecosystem": "pip",
+          "affectedRange": ">= 2.57.0, <= 2.79.0",
+          "fixedVersion": "2.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g"
+        }
+      ],
+      "impact": "服务端秘密可随工具参数出现在客户端数据中。下游损害取决于具体凭据权限。",
+      "limitations": "范围限于公告所列凭据注入方式和适配器。没有公开的实际泄露范围或在野利用记录。",
+      "recommendation": "升级至 2.80.0 或以上，按公告将凭据留在服务端传输层，并核查、轮换可能已送达客户端的凭据。",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Pydantic MCP Apps 公告",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic CNA 编号记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148142.json",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic AI v2.80.0 发布说明",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-148142",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "431018cd13e4e5c2031d49ce252eeefe5a173b4d7fcec9de2e988e3eae18ab30",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "公告确认服务器追加的秘密可能到达浏览器。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "正常聊天交互可触发工具，但服务端必须采用特定配置。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "仅按公告所列库版本、MCP App 与 UI 适配器计。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者说明了参数从服务端到 UI 的传输边界及触发条件。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-h696-j8vf-685g",
+            "label": "Pydantic MCP Apps 公告",
+            "locator": "Affected versions / Description / workaround",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/148xxx/CVE-2026-148142.json",
+            "label": "Pydantic CNA 编号记录",
+            "locator": "cveMetadata / affected",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+            "label": "Pydantic AI v2.80.0 发布说明",
+            "locator": "Security",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估服务端 MCP 工具凭据进入聊天前端的权限边界问题。",
+        "consequences": {
+          "potential": "服务端秘密可随工具参数出现在客户端数据中。下游损害取决于具体凭据权限。",
+          "observed": "维护者确认了受影响的参数转发行为，未公布在野泄露案例。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 48
+      }
+    },
+    {
+      "id": "cve-2026-147683",
+      "externalId": "CVE-2026-147683",
+      "cveIds": [
+        "CVE-2026-147683"
+      ],
+      "cvePublishedAt": "2026-12-09",
+      "kind": "advisory",
+      "risk": "attack",
+      "title": "LiteLLM 公共 MCP 目录可暴露已登记的服务器信息",
+      "summary": "LiteLLM 维护者确认，1.81.9 起至 1.89.0 之前的版本在默认配置下允许未认证访问者枚举已登记的 MCP 服务器。1.89.0 修复了默认公开行为。",
+      "tags": [
+        "CVE-2026-147683",
+        "MCP 目录",
+        "信息泄露"
+      ],
+      "entities": [
+        "LiteLLM",
+        "MCP Hub"
+      ],
+      "evidenceLabel": "项目维护者公告与 CNA 记录",
+      "preconditions": [
+        "目标使用受影响版本，公共目录入口对请求方可达，且未采取等效限制。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.81.9, < 1.89.0",
+          "fixedVersion": "1.89.0",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f"
+        }
+      ],
+      "impact": "未登录访问者可能获知已登记的 MCP 服务器及目录元数据。已核材料未表明能从中读取认证凭据。",
+      "limitations": "CVE 编号在 12 月公布，项目公告为 11 月 23 日。没有确认受害数量或在野利用情况。",
+      "recommendation": "升级至 LiteLLM 1.89.0 或以上，并确认只有预期公开的 MCP 服务出现在外部可见目录。",
+      "publishedAt": "2026-11-23",
+      "originalPublishedAt": "2026-11-23",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "LiteLLM 维护者公告",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f",
+          "role": "primary"
+        },
+        {
+          "label": "VulnCheck CNA 编号记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147683.json",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-147683",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "4af1016d9958a319a5683acb1b26f6dda0194806405bbd00423632bc40a55370",
+        "status": "scored",
+        "dimensions": {
+          "I": 2,
+          "F": 5,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "目录公开会暴露服务登记信息。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "默认可达的公开目录不要求认证或用户交互。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "影响 LiteLLM 特定版本的目录功能。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者给出了受影响入口和默认行为。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f",
+            "label": "LiteLLM 维护者公告",
+            "locator": "Affected versions / Description / patched versions",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147683.json",
+            "label": "VulnCheck CNA 编号记录",
+            "locator": "cveMetadata / affected",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "按公共目录未授权枚举评估。",
+        "consequences": {
+          "potential": "未登录访问者可能获知已登记的 MCP 服务器及目录元数据。已核材料未表明能从中读取认证凭据。",
+          "observed": "项目方确认默认目录可枚举，未公布在野利用。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 51
+      }
+    },
+    {
+      "id": "cve-2026-13341",
+      "externalId": "CVE-2026-13341",
+      "cveIds": [
+        "CVE-2026-13341"
+      ],
+      "cvePublishedAt": "2026-07-03",
+      "kind": "advisory",
+      "risk": "attack",
+      "title": "Kong Konnect MCP 的流量分析结果可能向智能体传入不可信指令",
+      "summary": "Kong 的维护者公告确认，1.0.0 之前的 Konnect MCP 会在工具结果中传递不可信的流量分析数据。具有相应权限的智能体处理这些数据时可能被诱导发起非预期请求或暴露凭据。",
+      "tags": [
+        "CVE-2026-13341",
+        "间接提示注入",
+        "流量分析"
+      ],
+      "entities": [
+        "Kong Konnect",
+        "mcp-konnect",
+        "MCP"
+      ],
+      "evidenceLabel": "Kong 维护者公告与 CNA 记录",
+      "preconditions": [
+        "受影响的 MCP 服务连接到接收不可信流量的环境，智能体读取受影响的流量分析结果。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "mcp-konnect",
+          "ecosystem": "application",
+          "affectedRange": "< 1.0.0",
+          "fixedVersion": "1.0.0",
+          "source": "https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44"
+        }
+      ],
+      "impact": "不可信分析内容可能触发非预期 API 请求，或导致智能体可访问的凭据外泄。",
+      "limitations": "范围受 MCP 权限、客户端动作和网络策略限制。12 月出现新的研究报道，条目以 5 月的维护者公告为原始披露，未确认在野利用或受害数量。",
+      "recommendation": "升级至 1.0.0 或以上，限制智能体凭据和出站权限，避免让具有高权限的智能体处理来源不可信的流量摘要。",
+      "publishedAt": "2026-05-16",
+      "originalPublishedAt": "2026-05-16",
+      "reviewedAt": "2026-12-11",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "references": [
+        {
+          "label": "Kong 维护者安全公告",
+          "url": "https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44",
+          "role": "primary"
+        },
+        {
+          "label": "Kong CNA 编号记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/13xxx/CVE-2026-13341.json",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-13341",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "306208674fd3914808f0a7008b27e0c222b17f3547cc09f9c5edb8acbcb160f5",
+        "status": "scored",
+        "dimensions": {
+          "I": 4,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "维护者列出凭据外泄及非预期 API 请求的潜在后果。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "不可信数据可随智能体日常查询进入工具结果。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "范围限定在 Kong Konnect MCP 1.0.0 以前的分析功能。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者说明了信任边界和潜在后果，未见在野记录。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44",
+            "label": "Kong 维护者安全公告",
+            "locator": "Description / Mitigation / Patched versions",
+            "accessedAt": "2026-12-11"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/13xxx/CVE-2026-13341.json",
+            "label": "Kong CNA 编号记录",
+            "locator": "cveMetadata / affected",
+            "accessedAt": "2026-12-11"
+          }
+        ],
+        "reason": "评估 Kong Konnect MCP 在流量分析工作流中的凭据暴露风险。",
+        "consequences": {
+          "potential": "不可信分析内容可能触发非预期 API 请求，或导致智能体可访问的凭据外泄。",
+          "observed": "维护者确认产品存在漏洞并发布修复，未披露真实攻击。"
+        },
+        "assessedAt": "2026-12-11",
+        "reviewed": false,
+        "reviewNotes": "自动评估尚未人工复核。",
+        "score": 55
       }
     }
   ]

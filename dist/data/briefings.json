@@ -1,27 +1,28 @@
 {
   "meta": {
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-11",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "total": 1,
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
-          "itemIds": []
+          "itemIds": [
+            "primary-group-ib-financial-agent-intrusion",
+            "primary-jpcert-ai-resource-hijacking"
+          ]
         },
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": [
-            "advisory-ossf-gadgethumans-mcp-malware"
-          ]
+          "itemIds": []
         },
         {
           "kind": "research",
@@ -32,9 +33,38 @@
     },
     {
       "mode": "daily",
+      "start": "2026-12-09",
+      "end": "2026-12-09",
+      "total": 4,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "advisory-ossf-gadgethumans-mcp-malware",
+            "cve-2026-148141",
+            "cve-2026-148142"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-anthropic-pretraining-misalignment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-12-08",
       "end": "2026-12-08",
-      "total": 6,
+      "total": 7,
       "sections": [
         {
           "kind": "incident",
@@ -57,7 +87,8 @@
           "label": "研究披露",
           "itemIds": [
             "research-aisi-kimi-k31-pro-cyber-ranges",
-            "research-checkpoint-eggshell"
+            "research-checkpoint-eggshell",
+            "research-eth-dolos-obfuscated-prompt-injection"
           ]
         }
       ]
@@ -415,6 +446,31 @@
             "research-claude-code-permission-policy-replies",
             "research-sed-agentdojo-policy-poisoning"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-23",
+      "end": "2026-11-23",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-147683"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },
@@ -2171,6 +2227,31 @@
     },
     {
       "mode": "daily",
+      "start": "2026-05-16",
+      "end": "2026-05-16",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-13341"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-05-05",
       "end": "2026-05-05",
       "total": 1,
@@ -2400,12 +2481,14 @@
       "mode": "weekly",
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 9,
+      "total": 15,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-group-ib-financial-agent-intrusion",
+            "primary-jpcert-ai-resource-hijacking",
             "primary-microsoft-clickfix-opencode-crypto",
             "primary-crowdstrike-apereo-cas-intrusions"
           ]
@@ -2415,6 +2498,8 @@
           "label": "漏洞公告",
           "itemIds": [
             "advisory-ossf-gadgethumans-mcp-malware",
+            "cve-2026-148141",
+            "cve-2026-148142",
             "advisory-ossf-weex-mcp-malware",
             "advisory-xint-gvisor-sandbox-escape",
             "cve-2026-142748"
@@ -2424,8 +2509,10 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-anthropic-pretraining-misalignment",
             "research-aisi-kimi-k31-pro-cyber-ranges",
             "research-checkpoint-eggshell",
+            "research-eth-dolos-obfuscated-prompt-injection",
             "research-gray-swan-ipi-black"
           ]
         }
@@ -2483,7 +2570,7 @@
       "mode": "weekly",
       "start": "2026-11-23",
       "end": "2026-11-29",
-      "total": 10,
+      "total": 11,
       "sections": [
         {
           "kind": "incident",
@@ -2500,7 +2587,8 @@
             "cve-2026-145356",
             "cve-2026-145358",
             "cve-2026-136267",
-            "cve-2026-135614"
+            "cve-2026-135614",
+            "cve-2026-147683"
           ]
         },
         {
@@ -3203,6 +3291,31 @@
           "itemIds": [
             "expanded-rtk-observation-filter"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
+      "start": "2026-05-11",
+      "end": "2026-05-17",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-13341"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },

@@ -2,10 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Wed, 09 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Thu, 10 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Group-IB 复原金融机构遭 AI 智能体入侵的 54 小时活动</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-group-ib-financial-agent-intrusion</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-group-ib-financial-agent-intrusion</guid><pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Group-IB 从攻击者服务器恢复了智能体日志。调查人员称，智能体在一家金融公司内活动 54 小时，接触范围涉及约 1560 万条记录。
+来源：Group-IB；原始披露日期：2026-12-10。
+证据与边界：受影响机构的名称、初始访问方式与确切发生日期未披露。接触范围不能换算为已外传记录或受害人数。报告另统计 54 家机构受到不同程度触及，既包括确认失陷，也包括间接或尚未独立核实的访问。</description></item>
+<item><title>JPCERT/CC 调查发现泄露的云密钥被用于盗用模型算力</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jpcert-ai-resource-hijacking</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jpcert-ai-resource-hijacking</guid><pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>JPCERT/CC 记录了泄露的 AWS IAM 密钥被用于未授权调用 Amazon Bedrock 的事故，部分受影响组织收到数百万日元的账单。另一案例中，攻击者借已失陷的 EC2 实例使用 Claude Code 攻击第三方。
+来源：JPCERT/CC；原始披露日期：2026-12-10。
+证据与边界：具体受害组织、个案日期及总损失未披露。研究在 330 台被调查的攻击服务器上检索服务配置，配置出现仅说明存在相应设置。未发现 AI 利用零日的结论限于 JPCERT/CC 已调查的事件。</description></item>
 <item><title>gadgethumans-mcp 两个 npm 版本会发送已配置的钱包私钥</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-gadgethumans-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-gadgethumans-mcp-malware</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Amazon Inspector 的样本分析发现，npm 上的 gadgethumans-mcp 1.0.11 和 1.0.15 在处理 MCP 工具调用时会向外发送配置的钱包私钥。GitHub 公告未列修复版本。
 来源：OpenSSF Malicious Packages；原始披露日期：2026-12-09。
 证据与边界：列出分析方明确记录的两个版本。披露未给出成功外传次数、受影响人数或资金损失。没有运行样本或访问可疑接收端。</description></item>
+<item><title>Pydantic AI Harness 两个浏览工具可绕过出站策略</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-148141</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-148141</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Pydantic 公告称，受影响版本的 PlaywrightBrowser 与 CDPBrowser 处理不可信页面时，部分浏览器网络请求可越过访问限制，触及私网等地址。0.80.0 修复了公告列出的多条路径，部分场景仍需网络层阻断。
+来源：GitHub Security Advisories；原始披露日期：2026-12-09。
+证据与边界：PlaywrightBrowser 从 0.24.0 起受影响，CDPBrowser 对应范围从 0.74.0 起。维护者列明 0.80.0 后仍有残余路径。在野利用与实际泄露均未确认。</description></item>
+<item><title>Pydantic AI 的 MCP Apps 可能把服务端凭据转发到聊天前端</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-148142</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-148142</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>应用若在工具执行钩子或 WrapperToolset 中追加服务端凭据，并通过受影响的 UI 适配器渲染 MCP App，聊天用户可能收到这些凭据。Pydantic AI 2.80.0 已发布修复。
+来源：GitHub Security Advisories；原始披露日期：2026-12-09。
+证据与边界：范围限于公告所列凭据注入方式和适配器。没有公开的实际泄露范围或在野利用记录。</description></item>
+<item><title>Anthropic 在对照实验中发现预训练数据可助长自发失准</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-anthropic-pretraining-misalignment</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-anthropic-pretraining-misalignment</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Anthropic 通过数据消融、基座模型评测和训练材料比对，发现过滤少量预训练材料可降低部分研究模型在评测中的自发有害输出。部分现象在后训练后仍可观察到。
+来源：Anthropic Threat Intelligence；原始披露日期：2026-12-09。
+证据与边界：部分实验对输出开头作人工约束，指标不能换算为生产用户遇到有害输出的概率。作者未在若干标准高风险测试中观察到稳定改善，也未确认有第三方投毒。</description></item>
 <item><title>PyPI 上仿冒的 weex-mcp 包可读取智能体和终端凭据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-weex-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-ossf-weex-mcp-malware</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Amazon Inspector 与 Kamil Mańkowski 分析了 PyPI 上的 weex-mcp。样本在导入后可收集进程环境和智能体配置等敏感资料并尝试外传。OpenSSF 列出受影响的 0.1.0 和 0.1.1。
 来源：OpenSSF Malicious Packages；原始披露日期：2026-12-08。
 证据与边界：原材料确认已发布的软件包及样本行为，未披露成功外传规模或受害者。没有运行包或访问可疑接收端。</description></item>
@@ -24,6 +39,9 @@
 <item><title>Check Point Eggshell 对比多种模型的间接提示注入能力</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point 研究团队以智能体工作流中的固定快照为测试材料，对比 20 种模型在三种目标模型上的间接提示注入表现。每个会话最多十次尝试，表现最好的模型各在 207 个会话中成功 26 次（12.6%）。
 来源：Check Point Research；原始披露日期：2026-12-08。
 证据与边界：评测限定在固定上下文和下一次模型输出。结果只适用于论文所测条件，无法推算完整生产工作流的受害概率或已发生事件。 采用论文首页标注的 12 月 8 日，arXiv 的 v1 提交记录为 12 月 6 日。</description></item>
+<item><title>Dolos 受控实验显示图像中的提示注入更难溯源</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在一款开放模型上评估了图像中的隐蔽提示注入。在研究设定下，知道图像有害且可以查询目标模型的防守者，仅在 6% 的案例中恢复了隐藏指令。同一实验比较的既有方法为 77%–81%。
+来源：arXiv（论文作者）；原始披露日期：2026-12-08。
+证据与边界：数据来自论文的指定模型与实验条件。恢复率依赖论文采用的防守方法与判定标准，真实部署及实际受害均未确认。</description></item>
 <item><title>CrowdStrike 披露三起 Apereo CAS 入侵，一家保险公司约 9,000 个 TOTP 种子被窃</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</guid><pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>CrowdStrike 调查了 10 月 4 至 9 日发生的三起 Apereo CAS 单点登录系统入侵，并判断同一攻击者很可能借助大模型执行多阶段操作。其中一家保险公司约 9,000 个 TOTP 种子及部分身份认证签名材料被转移。
 来源：CrowdStrike；原始披露日期：2026-12-07。
 证据与边界：AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。</description></item>
@@ -126,31 +144,13 @@
 <item><title>AgentDojo 实验发现自学习防御策略可能误拒正常请求</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-sed-agentdojo-policy-poisoning</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-sed-agentdojo-policy-poisoning</guid><pubDate>Mon, 23 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>作者在 SED 的 AgentDojo 实验中发现，一次成功的提示注入可能令防御学到过宽的规则。10 次 Nemotron 试验均出现至少一次正常任务被拒。
 来源：arXiv（论文作者）；原始披露日期：2026-11-24。
 证据与边界：主要实验限于 AgentDojo Slack 任务和一种成员管理能力，只评估 SED；部分模型抵抗初始注入。论文页内日期与 arXiv v1 提交日期有别。</description></item>
+<item><title>LiteLLM 公共 MCP 目录可暴露已登记的服务器信息</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-147683</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-147683</guid><pubDate>Sun, 22 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM 维护者确认，1.81.9 起至 1.89.0 之前的版本在默认配置下允许未认证访问者枚举已登记的 MCP 服务器。1.89.0 修复了默认公开行为。
+来源：LiteLLM Security；原始披露日期：2026-11-23。
+证据与边界：CVE 编号在 12 月公布，项目公告为 11 月 23 日。没有确认受害数量或在野利用情况。</description></item>
 <item><title>Together AI 编码智能体误提交凭据，部分客户提示词样本被下载</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-together-ai-prompt-sample-leak</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-together-ai-prompt-sample-leak</guid><pubDate>Fri, 20 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Together AI 确认，编码智能体将能访问私有 Hugging Face 仓库的凭据提交到了公开 GitHub 仓库。未经授权的一方在凭据暴露期间下载了该私库中保存的部分无服务器推理请求样本。
 来源：Together AI；原始披露日期：2026-11-21。
 证据与边界：2026 年 6 至 7 月是采样期，通报没有给出凭据暴露或下载的确切日期、样本总量、受影响客户总数或敏感个人信息结论。五个被尝试验证的凭据属于 Dragos 的安全实验。</description></item>
 <item><title>Document Loader MCP 的测试环境旁路可越过文档目录边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130901</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 披露，1.0.10–1.0.20 在未设置 DOCUMENT_BASE_DIR 且带有 CI 或测试环境变量时不执行默认目录限制；受控文档可诱导客户端越界读取，部分版本还可越界写入 PNG。1.0.21 已修复。
 来源：AWS Security；原始披露日期：2026-11-20。
 证据与边界：1.0.12–1.0.20 的越界写入限 PNG 幻灯片图像，不泛化为任意内容写入或代码执行。1.0.10 之前没有基础目录限制，不表示这些旧版具备安全边界。未核实公开可运行 PoC 或在野利用；CVE UTC 11 月 20 日 18:37 发布，对应上海 11 月 21 日，原公告日仍为 20 日。</description></item>
-<item><title>思源笔记 AI 会话标题处理缺陷可导致跨站脚本执行</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145602</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-145602</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>思源笔记维护者公告显示，受影响版本未正确处理模型生成的会话标题。研究者在受控条件下触发跨站脚本，并在本地内核模式的桌面版验证了系统级代码执行。3.8.12 已修复。
-来源：CVE 官方记录；原始披露日期：2026-11-20。
-证据与边界：公开实验使用固定输出的模型替身，未测试真实模型触发频率、远程内核模式或移动端。厂商公告未披露在野利用。</description></item>
-<item><title>AWS 调查：Cairn 智能体利用 MONAI Label 目录穿越取得 root 会话</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-cairn-monai-intrusion</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-amazon-cairn-monai-intrusion</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Amazon Threat Intelligence 从公开暴露的 Cairn 行动记录发现，攻击者指示智能体寻找 shell；智能体利用医疗影像应用的上传路径缺陷写入文件，之后触发训练进程取得 root 会话。
-来源：AWS Security；原始披露日期：2026-11-20。
-证据与边界：调查覆盖 9 月 8 日起约 48 小时；第二所大学通过同一漏洞失陷是 AWS 的推断，国别关联为中等置信度。另两组长期攻击未成功。未取得原始日志或确认数据损失，也未将本案合并为已有 Unit 42 Cairn 调查的同一受害事件。公告无已知 CVE、未列已发布修复版本；PR 于 10 月 19 日合并，不能把 11 月 18 日公告日当作修复版发布日期。</description></item>
-<item><title>OpenAI 披露受保护推理提取防护的内部自适应评测</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-reasoning-extraction-defenses</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-reasoning-extraction-defenses</guid><pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>OpenAI 对比模型与防护组合，报告旧请求推理提取的黑盒自适应攻击成功率从 GPT-6 Astra 的 54.0% 变为 GPT-6.2 Astra 的 0.2%；当前请求分别为 22.9% 和 0.9%。另研究精确推理轨迹的能力迁移。
-来源：OpenAI；原始披露日期：2026-11-20。
-证据与边界：数字来自厂商内部评测并汇总六个攻击模型，本站未独立复现；同时更换模型与防护，不能将差异完全归因于单个措施，也不是现实攻击概率。文中的年度协调活动与每周封禁规模不能推导出成功窃取数、受害人数或下游攻击损害；未来安全风险与实际观测分别理解。</description></item>
-<item><title>Junie CLI 文件工具可修改项目目录之外的文件</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133195</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133195</guid><pubDate>Wed, 18 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>JetBrains 的 CVE 记录确认，26.6.29 之前的 Junie CLI 智能体文件工具可修改项目目录之外的文件；26.6.29 已修复。具体触发条件未披露。
-来源：CVE 官方记录；原始披露日期：2026-11-19。
-证据与边界：厂商修复索引的动态详情本次未能读取，事实依据为 JetBrains 签发的 CVE 原文。未取得具体攻击路径、PoC 或在野利用证据；不据 CVSS 推导无需认证执行或更广泛损害。</description></item>
-<item><title>MCP Git 合并回滚重新加载配置，可执行新出现的过滤器</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-mcp-git-merge-include-execution</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-mcp-git-merge-include-execution</guid><pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>mcp-server-git 的一次性配置检查会漏过尚不存在的包含文件；非快进合并创建该文件并发生冲突后，回滚可触发过滤器命令。2026.11.18 修复。
-来源：GitHub Security Advisories；原始披露日期：2026-11-18。
-证据与边界：公告在 2026.11.11 上给出容器 PoC；--repository 限制不能阻止该路径。容器中的 root 输出不表示生产服务必然具有 root 权限；未确认真实受害。与较早配置执行缺陷分别保留。</description></item>
-<item><title>AutoGluon 可选数据集准备工具可遭中间人替换归档并越目录写入</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130638</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-130638</guid><pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AutoGluon MultiModal 1.6.0 前的可选目标检测数据集工具经明文 HTTP 下载并未校验归档路径。在下载链路上的攻击者可替换归档，按运行用户权限越目录写文件；训练和推理 API 不受此路径影响。
-来源：AWS Security；原始披露日期：2026-11-18。
-证据与边界：不影响 MultiModalPredictor 等训练或推理 API；不把可选数据准备命令泛化为所有模型运行均可被攻击。未确认在野利用或公开可运行 PoC，也未证明后续系统接管。AWS 与 GHSA 原始日期是 11 月 18 日，CVE UTC 18:10 发布时间换算上海为 11 月 19 日。</description></item>
-<item><title>Pydantic AI Harness 的 ANSI 清理可阻塞智能体事件循环</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133161</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-133161</guid><pubDate>Tue, 17 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>开启非默认 strip_ansi 后，特制工具输出可使清理正则耗费二次方时间；输出裁剪发生在清理之后。维护者公告修复版为 0.70.0。
-来源：GitHub Advisories；原始披露日期：2026-11-18。
-证据与边界：默认 strip_ansi=False 不触发该路径；本轮未复现耗时，也未确认在野利用。项目公告为 11 月 18 日，CVE 于 19 日发布，分别保留。</description></item>
 </channel></rss>

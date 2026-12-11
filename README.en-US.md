@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-10 (`Asia/Shanghai`) |
-| Deduplicated entries | 188 (53 real-world incidents / 71 vulnerability advisories / 64 research disclosures) |
-| With primary disclosure | 179 |
-| With explicit CVE IDs | 71 |
-| Contributing sources | 48 |
+| Snapshot review date | 2026-12-11 (`Asia/Shanghai`) |
+| Deduplicated entries | 196 (55 real-world incidents / 75 vulnerability advisories / 66 research disclosures) |
+| With primary disclosure | 187 |
+| With explicit CVE IDs | 75 |
+| Contributing sources | 50 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 136 scored / 29 insufficient evidence / 23 not applicable / 0 pending |
+| ASO assessment coverage | 142 scored / 30 insufficient evidence / 24 not applicable / 0 pending |
 
-The December 10 update adds eight entries covering the ChatPlus and Float intrusions, two malicious MCP packages, gVisor and SiYuan vulnerabilities, and controlled evaluations by VertEx and the UK AI Security Institute. It also adds in-the-wild evidence to the IIS advisory. See the [update verification log](research/update-2026-12-10.md).
+The December 11 update adds eight entries covering field investigations by Group-IB and JPCERT/CC, Anthropic's pretraining research, the Dolos image prompt-injection study, and vulnerabilities in Pydantic AI, LiteLLM, and Kong. It also updates the Pipedream incident with the confirmed restoration of Connect. See the [update verification log](research/update-2026-12-11.md).
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 

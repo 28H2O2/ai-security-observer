@@ -673,5 +673,31 @@
     "status": "reference",
     "checkedAt": "2026-12-10",
     "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "group-ib",
+    "name": "Group-IB",
+    "shortName": "Group-IB",
+    "url": "https://www.group-ib.com/",
+    "endpoint": "https://www.group-ib.com/media-center/press-releases/ai-agent-financial-data-breach/",
+    "method": "manual",
+    "category": "research",
+    "description": "威胁情报团队依据恢复日志和基础设施资料发布的原始调查。",
+    "status": "reference",
+    "checkedAt": "2026-12-11",
+    "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "jpcert",
+    "name": "JPCERT/CC",
+    "shortName": "JPCERT/CC",
+    "url": "https://blogs.jpcert.or.jp/en/",
+    "endpoint": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+    "method": "manual",
+    "category": "research",
+    "description": "日本计算机应急响应协调中心公开的原始事故调查。",
+    "status": "reference",
+    "checkedAt": "2026-12-11",
+    "notes": "本轮读取原始材料，未接入自动采集。"
   }
 ]
