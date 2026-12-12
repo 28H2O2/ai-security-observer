@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-12-11",
+    "updatedAt": "2026-12-12",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
@@ -9,14 +9,15 @@
       "mode": "daily",
       "start": "2026-12-10",
       "end": "2026-12-10",
-      "total": 2,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
             "primary-group-ib-financial-agent-intrusion",
-            "primary-jpcert-ai-resource-hijacking"
+            "primary-jpcert-ai-resource-hijacking",
+            "primary-maryland-beacon-cyber-incident"
           ]
         },
         {
@@ -27,7 +28,10 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-arxiv-malicious-mcp-package-scanner-evaluation",
+            "research-crowdstrike-openclaw-external-content-controls"
+          ]
         }
       ]
     },
@@ -35,12 +39,14 @@
       "mode": "daily",
       "start": "2026-12-09",
       "end": "2026-12-09",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
-          "itemIds": []
+          "itemIds": [
+            "primary-openai-training-third-party-code-service"
+          ]
         },
         {
           "kind": "advisory",
@@ -1974,6 +1980,56 @@
     },
     {
       "mode": "daily",
+      "start": "2026-08-11",
+      "end": "2026-08-11",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-95858"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-08-07",
+      "end": "2026-08-07",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-95857"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-08-05",
       "end": "2026-08-05",
       "total": 2,
@@ -2053,7 +2109,7 @@
       "mode": "daily",
       "start": "2026-07-23",
       "end": "2026-07-23",
-      "total": 1,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -2063,7 +2119,10 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-95855",
+            "cve-2026-95856"
+          ]
         },
         {
           "kind": "research",
@@ -2481,7 +2540,7 @@
       "mode": "weekly",
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 15,
+      "total": 19,
       "sections": [
         {
           "kind": "incident",
@@ -2489,6 +2548,8 @@
           "itemIds": [
             "primary-group-ib-financial-agent-intrusion",
             "primary-jpcert-ai-resource-hijacking",
+            "primary-maryland-beacon-cyber-incident",
+            "primary-openai-training-third-party-code-service",
             "primary-microsoft-clickfix-opencode-crypto",
             "primary-crowdstrike-apereo-cas-intrusions"
           ]
@@ -2509,6 +2570,8 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-malicious-mcp-package-scanner-evaluation",
+            "research-crowdstrike-openclaw-external-content-controls",
             "research-anthropic-pretraining-misalignment",
             "research-aisi-kimi-k31-pro-cyber-ranges",
             "research-checkpoint-eggshell",
@@ -3088,7 +3151,7 @@
       "mode": "weekly",
       "start": "2026-08-10",
       "end": "2026-08-16",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -3100,7 +3163,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-95858"
+          ]
         },
         {
           "kind": "research",
@@ -3116,7 +3181,7 @@
       "mode": "weekly",
       "start": "2026-08-03",
       "end": "2026-08-09",
-      "total": 5,
+      "total": 6,
       "sections": [
         {
           "kind": "incident",
@@ -3128,7 +3193,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-95857"
+          ]
         },
         {
           "kind": "research",
@@ -3146,7 +3213,7 @@
       "mode": "weekly",
       "start": "2026-07-20",
       "end": "2026-07-26",
-      "total": 1,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -3156,7 +3223,10 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-95855",
+            "cve-2026-95856"
+          ]
         },
         {
           "kind": "research",

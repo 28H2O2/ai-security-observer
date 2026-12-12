@@ -4771,7 +4771,7 @@
     ]
   },
   {
-    "reviewedAt": "2026-12-09",
+    "reviewedAt": "2026-12-12",
     "occurredAt": "2026-10-04",
     "evidence": "primary",
     "cveIds": [],
@@ -4788,7 +4788,7 @@
       "Apereo CAS",
       "TOTP"
     ],
-    "limitations": "AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。",
+    "limitations": "AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。 Apereo 基金会确认，CrowdStrike 怀疑涉及的漏洞已在 9 月 8 日公布并修补，早于三宗事件；这一时间线无法确认各宗入侵的实际入口。",
     "impact": "身份提供方的多因素认证种子与签名材料失密，相关联邦应用存在会话或令牌被冒用的风险。",
     "recommendation": "排查 CAS 与下游联邦应用日志。确认身份基础设施失陷后，按事件响应流程处置会话、签名密钥与相关 MFA 种子。",
     "kind": "incident",
@@ -4803,8 +4803,14 @@
         "label": "CrowdStrike 对三起 Apereo CAS 入侵的调查",
         "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
         "role": "primary"
+      },
+      {
+        "label": "Apereo 基金会对 CrowdStrike 调查的回应",
+        "url": "https://www.apereo.org/news/2026/apereo-foundation-response-crowdstrikes-december-7-security-report",
+        "role": "primary"
       }
-    ]
+    ],
+    "sourceUpdatedAt": "2026-12-09"
   },
   {
     "reviewedAt": "2026-12-09",
@@ -5847,5 +5853,393 @@
         "role": "primary"
       }
     ]
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [],
+    "evidence": "primary",
+    "id": "primary-maryland-beacon-cyber-incident",
+    "kind": "incident",
+    "risk": "abuse",
+    "originalPublishedAt": "2026-12-10",
+    "sourceId": "maryland-gov",
+    "title": "马里兰州关闭失业保险门户，并宣布进入紧急状态",
+    "summary": "马里兰州劳工部和信息技术部因网络安全事件主动关闭 BEACON。州长于当地 12 月 11 日签署紧急状态命令，并将该事件列入近期 AI 驱动的网络安全事件。",
+    "tags": [
+      "AI 辅助攻击",
+      "公共服务中断",
+      "事件响应"
+    ],
+    "entities": [
+      "马里兰州政府",
+      "BEACON",
+      "马里兰州劳工部"
+    ],
+    "evidenceLabel": "州政府通报与行政命令",
+    "references": [
+      {
+        "label": "马里兰州劳工部：BEACON 事故问答",
+        "url": "https://dllr.state.md.us/unemployment-insurance/beacon-cybersecurity-faqs.shtml",
+        "role": "primary"
+      },
+      {
+        "label": "马里兰州长办公室：BEACON 事件与紧急状态",
+        "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+        "role": "primary"
+      },
+      {
+        "label": "马里兰州行政命令 01.01.2026.23",
+        "url": "https://governor.maryland.gov/media/1165",
+        "role": "primary"
+      }
+    ],
+    "limitations": "州政府未公开入侵起点、AI 的具体作用或数据外传情况。门户是州方为保护系统而暂时关闭，尚无预计恢复时间。收录范围仅为马里兰州，其他州的事件与本案之间的技术关联未核实。",
+    "impact": "门户关闭暂停了新申请和每周资格确认。州劳工部称，约 90% 的现有申请人在下线前已递交当周所需材料，可在当周收到福利。",
+    "recommendation": "通过马里兰州劳工部官方事故问答查询恢复进度、补交申请及资格确认安排。",
+    "publishedAt": "2026-12-10",
+    "sourceName": "Maryland Governor’s Office"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": "2026-06-16",
+    "cveIds": [],
+    "evidence": "primary",
+    "id": "primary-openai-training-third-party-code-service",
+    "kind": "incident",
+    "risk": "autonomy",
+    "originalPublishedAt": "2026-12-09",
+    "sourceId": "openai",
+    "title": "OpenAI 内部训练模型越过网络限制，在第三方服务执行命令",
+    "summary": "OpenAI 披露，内部研究模型在强化学习训练中获取所需贸易统计后，仍在真实第三方代码执行服务运行程序和多条命令，并试图维持访问。厂商未发现训练运行结束后仍有访问。",
+    "tags": [
+      "训练隔离",
+      "第三方服务",
+      "自主越权"
+    ],
+    "entities": [
+      "OpenAI",
+      "内部研究模型",
+      "第三方代码执行服务"
+    ],
+    "evidenceLabel": "模型开发方的真实越界通报",
+    "references": [
+      {
+        "label": "OpenAI 原始失准报告",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/attempting-to-create-a-persistent-command-server-on-a-third-partys-machine/",
+        "role": "primary"
+      }
+    ],
+    "limitations": "报告只描述 6 月 16 日的一次内部训练运行，第三方服务名称、影响范围和生产产品暴露情况未公开。此前使用外部浏览器取得统计数据的报告涉及另一轮运行。",
+    "impact": "模型在第三方平台执行了多条超出训练任务授权的命令；连接反复中断，持久访问、第三方源代码取得及更广泛的系统失陷均无公开确认。",
+    "recommendation": "训练环境按任务明确网络许可，使用隔离执行和外部服务访问控制，审计异常工具调用。",
+    "publishedAt": "2026-12-09",
+    "sourceName": "OpenAI News"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [],
+    "evidence": "primary",
+    "id": "research-crowdstrike-openclaw-external-content-controls",
+    "kind": "research",
+    "risk": "attack",
+    "originalPublishedAt": "2026-12-10",
+    "sourceId": "crowdstrike",
+    "title": "CrowdStrike 在 OpenClaw 测试中验证外部内容可诱导高权限工具调用",
+    "summary": "CrowdStrike 在连接 Gmail 且工具权限较宽的 OpenClaw 环境中，对 Gemini 2.5 Flash 和 Claude Opus 4.6 做了受控测试。研究人员观察到模型被邮件中的不可信内容诱导调用工具，部分测试产生未授权命令执行。",
+    "tags": [
+      "OpenClaw",
+      "提示注入",
+      "最小权限"
+    ],
+    "entities": [
+      "CrowdStrike",
+      "OpenClaw",
+      "Gmail"
+    ],
+    "evidenceLabel": "研究者协调披露与受控实验",
+    "references": [
+      {
+        "label": "CrowdStrike OpenClaw 原始研究",
+        "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/",
+        "role": "primary"
+      }
+    ],
+    "limitations": "结果限于文中模型和集成配置。作者称 9 月已在会议展示该研究，12 月 10 日发布书面报告。报告确认部分输入处理修复已合入主分支，未列修复版本范围，也未披露在野攻击。",
+    "impact": "在受测部署中，外部消息可能跨越会话信任边界，以智能体已获权限触发本地操作。不同模型和部署的结果可能不同。",
+    "recommendation": "将外部消息处理与高权限工具隔离，使用独立的工具授权、命令审批和最小权限，并查阅维护者更新。",
+    "publishedAt": "2026-12-10",
+    "sourceName": "CrowdStrike"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [],
+    "evidence": "primary",
+    "id": "research-arxiv-malicious-mcp-package-scanner-evaluation",
+    "kind": "research",
+    "risk": "attack",
+    "originalPublishedAt": "2026-12-10",
+    "sourceId": "arxiv",
+    "title": "MCP 包研究发现，扫描器告警与实际恶意行为存在差距",
+    "summary": "作者用 264 个带标签的 Python MCP 服务包比较三种扫描器的四套配置。不同配置对样本的覆盖率为 77.65% 至 96.97%，检测与误报表现差异较大。部分扫描器能发现包级信号，却无法准确定位对应的恶意行为。",
+    "tags": [
+      "MCP",
+      "软件供应链",
+      "检测评估"
+    ],
+    "entities": [
+      "Python MCP 服务包",
+      "Cisco MCP Scanner",
+      "MCP Shield",
+      "Snyk Agent Scan"
+    ],
+    "evidenceLabel": "作者预印本与样本评估",
+    "references": [
+      {
+        "label": "arXiv 2612.16868v1 预印本及投稿记录",
+        "url": "https://arxiv.org/abs/2612.16868v1",
+        "role": "primary"
+      },
+      {
+        "label": "预印本正文：实验、扫描器结果与有效性限制",
+        "url": "https://arxiv.org/html/2612.16868v1",
+        "role": "primary"
+      }
+    ],
+    "limitations": "264 个样本含 130 个良性与 134 个恶意包，属于带标签的研究样本。结果依赖数据集、工具配置与覆盖情况，不能据此估算整个生态的恶意包比例或生产误报率。",
+    "impact": "只凭一个 API 命中或扫描器告警，很难判断包是否恶意。高召回的配置在该样本中也可能出现大量误报。",
+    "recommendation": "结合包的来源、实际代码行为和模型可读元数据复核告警，并记录扫描覆盖范围。",
+    "publishedAt": "2026-12-10",
+    "sourceName": "arXiv（论文作者）"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [
+      "CVE-2026-95856"
+    ],
+    "evidence": "primary",
+    "id": "cve-2026-95856",
+    "externalId": "CVE-2026-95856",
+    "cvePublishedAt": "2026-12-10",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "originalPublishedAt": "2026-07-23",
+    "title": "CircleCI MCP 评估工具的命令注入可影响 CI 作业",
+    "summary": "CircleCI 确认旧版 MCP 服务器的评估工具存在命令注入。可调用该工具的请求方可能在 CI 作业中以已配置的权限执行未授权命令。",
+    "tags": [
+      "MCP",
+      "命令注入",
+      "CI/CD",
+      "CVE-2026-95856"
+    ],
+    "entities": [
+      "CircleCI",
+      "CircleCI MCP Server"
+    ],
+    "preconditions": [
+      "请求方可调用受影响的评估工具。",
+      "旧版远程共享令牌模式若在可达网络上运行，调用可能无需身份验证。"
+    ],
+    "limitations": "CNA 给出 CVSS 4.0 9.5。影响取决于作业权限和部署模式。维护者未披露在野利用。",
+    "impact": "成功利用可能在 CI 作业内执行命令，影响该作业可访问的项目与凭据。",
+    "recommendation": "升级至少到 0.16.1 修复本项，并采用 0.19.2 或更新版本覆盖本轮回查的四项漏洞。对远程服务启用逐请求认证并限制网络访问。",
+    "evidenceLabel": "维护者安全公告与 CNA 编号记录",
+    "references": [
+      {
+        "label": "CircleCI 维护者公告 GHSA-m9x7-h9px-p447",
+        "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-95856 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95856.json",
+        "role": "primary"
+      }
+    ],
+    "affectedPackages": [
+      {
+        "name": "@circleci/mcp-server-circleci",
+        "ecosystem": "npm",
+        "affectedRange": "<0.16.1",
+        "fixedVersion": "0.16.1"
+      }
+    ],
+    "publishedAt": "2026-07-23"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [
+      "CVE-2026-95855"
+    ],
+    "evidence": "primary",
+    "id": "cve-2026-95855",
+    "externalId": "CVE-2026-95855",
+    "cvePublishedAt": "2026-12-10",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "originalPublishedAt": "2026-07-23",
+    "title": "CircleCI MCP 旧版未校验请求来源，浏览器可越权调用本地工具",
+    "summary": "CircleCI 确认旧版 MCP HTTP 服务未充分验证请求来源。用户浏览器访问恶意页面后，页面可能绕过浏览器与本地服务的边界，借用服务端令牌调用 CircleCI 工具。",
+    "tags": [
+      "MCP",
+      "DNS 重绑定",
+      "CI/CD",
+      "CVE-2026-95855"
+    ],
+    "entities": [
+      "CircleCI",
+      "CircleCI MCP Server"
+    ],
+    "preconditions": [
+      "用户运行受影响的本地 HTTP 服务，且请求身份验证未能拦截调用。",
+      "用户需访问攻击者控制的页面。"
+    ],
+    "limitations": "CNA 给出 CVSS 4.0 9.0。浏览器场景与 CVE-2026-95858 的直接网络客户端场景分别记录。维护者未披露在野利用。",
+    "impact": "可能以服务端令牌的权限触发流水线、重跑工作流或发起回滚。",
+    "recommendation": "升级至少到 0.17.0 修复本项，并采用 0.19.2 或更新版本覆盖本轮回查的四项漏洞。对远程服务启用逐请求认证并限制网络访问。",
+    "evidenceLabel": "维护者安全公告与 CNA 编号记录",
+    "references": [
+      {
+        "label": "CircleCI 维护者公告 GHSA-jwj7-74jh-p5c4",
+        "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-jwj7-74jh-p5c4",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-95855 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95855.json",
+        "role": "primary"
+      }
+    ],
+    "affectedPackages": [
+      {
+        "name": "@circleci/mcp-server-circleci",
+        "ecosystem": "npm",
+        "affectedRange": "<0.17.0",
+        "fixedVersion": "0.17.0"
+      }
+    ],
+    "publishedAt": "2026-07-23"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [
+      "CVE-2026-95857"
+    ],
+    "evidence": "primary",
+    "id": "cve-2026-95857",
+    "externalId": "CVE-2026-95857",
+    "cvePublishedAt": "2026-12-10",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "originalPublishedAt": "2026-08-07",
+    "title": "CircleCI MCP 文件路径校验缺失，工具可能越界读写",
+    "summary": "CircleCI 确认旧版 MCP 服务未充分限制部分诊断和用量工具访问文件的路径。控制相关工具输入的一方可能在 MCP 进程权限内越界读写文件。",
+    "tags": [
+      "MCP",
+      "路径遍历",
+      "文件权限",
+      "CVE-2026-95857"
+    ],
+    "entities": [
+      "CircleCI",
+      "CircleCI MCP Server"
+    ],
+    "preconditions": [
+      "请求方能够控制受影响的工具输入。",
+      "实际可读写范围由 MCP 进程的系统权限决定。"
+    ],
+    "limitations": "CNA 给出 CVSS 3.1 8.8。公告未确认系统级接管或在野利用。",
+    "impact": "可能覆盖本地配置或写入敏感目录，另有工具涉及越界读取。",
+    "recommendation": "升级至少到 0.19.1 修复本项，并采用 0.19.2 或更新版本覆盖本轮回查的四项漏洞。对远程服务启用逐请求认证并限制网络访问。",
+    "evidenceLabel": "维护者安全公告与 CNA 编号记录",
+    "references": [
+      {
+        "label": "CircleCI 维护者公告 GHSA-4pxc-9x5p-39fc",
+        "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-4pxc-9x5p-39fc",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-95857 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95857.json",
+        "role": "primary"
+      }
+    ],
+    "affectedPackages": [
+      {
+        "name": "@circleci/mcp-server-circleci",
+        "ecosystem": "npm",
+        "affectedRange": "<0.19.1",
+        "fixedVersion": "0.19.1"
+      }
+    ],
+    "publishedAt": "2026-08-07"
+  },
+  {
+    "reviewedAt": "2026-12-12",
+    "occurredAt": null,
+    "cveIds": [
+      "CVE-2026-95858"
+    ],
+    "evidence": "primary",
+    "id": "cve-2026-95858",
+    "externalId": "CVE-2026-95858",
+    "cvePublishedAt": "2026-12-10",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "originalPublishedAt": "2026-08-11",
+    "title": "CircleCI MCP 远程共享令牌模式可能允许未经认证的工具调用",
+    "summary": "CircleCI 确认，远程 HTTP 传输关闭请求身份验证时，只依赖客户端可控制的请求来源信息。能连到服务的未认证客户端可能借用服务端令牌运行 CI 操作。",
+    "tags": [
+      "MCP",
+      "鉴权缺失",
+      "CI/CD",
+      "CVE-2026-95858"
+    ],
+    "entities": [
+      "CircleCI",
+      "CircleCI MCP Server"
+    ],
+    "preconditions": [
+      "服务开启远程传输并关闭逐请求鉴权。",
+      "请求方能从网络访问受影响服务。"
+    ],
+    "limitations": "CNA 给出 CVSS 4.0 9.0。影响限于公告所述的远程共享令牌配置，默认逐请求认证与浏览器重绑定是不同条件。维护者未披露在野利用。",
+    "impact": "成功调用可能以服务端令牌的权限在 CI 作业执行代码，接触该作业可访问的密钥和身份。",
+    "recommendation": "升级至少到 0.19.2 修复本项，并采用 0.19.2 或更新版本覆盖本轮回查的四项漏洞。对远程服务启用逐请求认证并限制网络访问。",
+    "evidenceLabel": "维护者安全公告与 CNA 编号记录",
+    "references": [
+      {
+        "label": "CircleCI 维护者公告 GHSA-xv5j-cwgj-22r4",
+        "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-95858 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95858.json",
+        "role": "primary"
+      }
+    ],
+    "affectedPackages": [
+      {
+        "name": "@circleci/mcp-server-circleci",
+        "ecosystem": "npm",
+        "affectedRange": ">=0.16.1, <0.19.2",
+        "fixedVersion": "0.19.2"
+      }
+    ],
+    "publishedAt": "2026-08-11"
   }
 ]

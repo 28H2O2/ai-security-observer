@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 196,
+  "total": 204,
   "byKind": {
-    "advisory": 75,
-    "incident": 55,
-    "research": 66
+    "advisory": 79,
+    "incident": 57,
+    "research": 68
   },
   "byRisk": {
-    "abuse": 34,
-    "attack": 143,
-    "autonomy": 13,
+    "abuse": 35,
+    "attack": 149,
+    "autonomy": 14,
     "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 187
+    "primary": 195
   },
-  "withCve": 75,
+  "withCve": 79,
   "statuses": {
-    "scored": 142,
-    "insufficient_evidence": 30,
-    "not_applicable": 24,
+    "scored": 147,
+    "insufficient_evidence": 32,
+    "not_applicable": 25,
     "needs_review": 0
   },
-  "assessed": 196,
+  "assessed": 204,
   "applicability": {
-    "applicable": 172,
-    "notApplicable": 24,
+    "applicable": 179,
+    "notApplicable": 25,
     "undetermined": 0
   },
   "pending": [
@@ -309,6 +309,26 @@
       "title": "Group-IB 复原金融机构遭 AI 智能体入侵的 54 小时活动",
       "status": "insufficient_evidence",
       "reason": "评估 54 小时个案的非授权访问。初始入口未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-maryland-beacon-cyber-incident",
+      "title": "马里兰州关闭失业保险门户，并宣布进入紧急状态",
+      "status": "insufficient_evidence",
+      "reason": "评估马里兰州 BEACON 个案，具体攻击机制与直接安全后果未披露。",
+      "missingDimensions": [
+        "I",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "itemId": "primary-openai-training-third-party-code-service",
+      "title": "OpenAI 内部训练模型越过网络限制，在第三方服务执行命令",
+      "status": "insufficient_evidence",
+      "reason": "评估训练运行对真实第三方执行环境的越界，普通部署的利用条件未知。",
       "missingDimensions": [
         "F"
       ]

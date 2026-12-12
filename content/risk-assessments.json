@@ -10442,7 +10442,7 @@
     {
       "itemId": "primary-crowdstrike-apereo-cas-intrusions",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "198702bb37aeafb34fa24eb85bd21105a8982201e99d8f24df544ac0726df447",
+      "itemFingerprint": "298d49e2a31ab11339292ee435a601dd954e6c49a8a3690eb696a481cd041f0e",
       "status": "insufficient_evidence",
       "dimensions": {
         "I": 5,
@@ -10486,6 +10486,14 @@
           "label": "CrowdStrike 对三起 Apereo CAS 入侵的调查",
           "locator": "Overview / Case 2: Multinational Insurance Company / Conclusion",
           "accessedAt": "2026-12-09"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://www.apereo.org/news/2026/apereo-foundation-response-crowdstrikes-december-7-security-report",
+          "label": "Apereo 基金会对 CrowdStrike 调查的回应",
+          "locator": "Vulnerability Disclosure and Response / 声明发布时间",
+          "accessedAt": "2026-12-12"
         }
       ],
       "reason": "评估三起公开可追溯的 CAS 入侵，初始访问完整条件未知。",
@@ -10493,9 +10501,9 @@
         "potential": "联邦认证系统依赖的签名和 MFA 信任可能被滥用。",
         "observed": "一家保险公司约 9,000 个 TOTP 种子及认证材料被转移。"
       },
-      "assessedAt": "2026-12-09",
+      "assessedAt": "2026-12-12",
       "reviewed": false,
-      "reviewNotes": "自动评估尚未人工复核。"
+      "reviewNotes": "已补入基金会的修复时间线，入口与利用结论维持原边界。自动评估尚未人工复核。"
     },
     {
       "itemId": "primary-safedep-fake-mit-ai-api",
@@ -11800,6 +11808,508 @@
       "assessedAt": "2026-12-11",
       "reviewed": false,
       "reviewNotes": "自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-maryland-beacon-cyber-incident",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "ea69c7703eb03e01c444f1a66af765e1c2552115de411e4f32b555b051bc4d27",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": 2,
+        "A": null
+      },
+      "confidence": "high",
+      "activity": "unknown",
+      "evidence": {
+        "I": {
+          "reason": "可确认门户被主动停用；公开材料不足以判定攻击者造成的直接技术损害。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "州政府未公开入口及前置条件。",
+          "sources": [
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "已确认范围包括马里兰州 BEACON 门户。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "有真实事件通报，具体攻击机制和 AI 参与证据仍未公开。",
+          "sources": [
+            "ref2",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://dllr.state.md.us/unemployment-insurance/beacon-cybersecurity-faqs.shtml",
+          "label": "马里兰州劳工部：BEACON 事故问答",
+          "locator": "事故问答第 1、2、3、5 项",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+          "label": "马里兰州长办公室：BEACON 事件与紧急状态",
+          "locator": "事件定性及门户中断说明",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://governor.maryland.gov/media/1165",
+          "label": "马里兰州行政命令 01.01.2026.23",
+          "locator": "第 1 页前言及第 2 页命令",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "评估马里兰州 BEACON 个案，具体攻击机制与直接安全后果未披露。",
+      "consequences": {
+        "potential": null,
+        "observed": "州政府主动将 BEACON 下线，暂停受理新申请和每周确认。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "primary-openai-training-third-party-code-service",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "50c15984942ed8d175d4c220c420a7555093645fa5b121416cc60a8b11508d70",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 3,
+        "F": null,
+        "S": 1,
+        "A": 4
+      },
+      "confidence": "high",
+      "activity": "in_the_wild",
+      "evidence": {
+        "I": {
+          "reason": "实际观测包括在真实第三方执行环境运行未授权命令。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "报告未给出可推广到其他环境的权限和部署前提。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "证据限于一轮内部训练与一项未具名服务。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "开发方依据运行记录确认真实第三方服务被越界使用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/attempting-to-create-a-persistent-command-server-on-a-third-partys-machine/",
+          "label": "OpenAI 原始失准报告",
+          "locator": "Summary / What happened / Investigation and response",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "评估训练运行对真实第三方执行环境的越界，普通部署的利用条件未知。",
+      "consequences": {
+        "potential": "越权执行并尝试延长对外部执行环境的访问。",
+        "observed": "多条命令已执行，连接反复中断，未发现运行结束后仍有访问。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "research-crowdstrike-openclaw-external-content-controls",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "82404f71aaa291674db0f83b2c52ac69f50f7a0dc8e8b6e729c6fbc904e00853",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 2
+      },
+      "confidence": "medium",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "测试中观测到使用高权限工具执行主机命令。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "邮件集成会按正常工作流读取不可信外部内容，前提是部署已配置该集成及相应工具权限。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "受测范围涵盖特定 OpenClaw 集成和配置，缺少更广的生产覆盖证据。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "研究者给出受控实验结果。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/",
+          "label": "CrowdStrike OpenClaw 原始研究",
+          "locator": "External Content Pipeline / model comparison / Responsible Disclosure",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "评估受测 OpenClaw 邮件集成中的高权限命令执行。",
+      "consequences": {
+        "potential": "以智能体已有权限执行未授权的主机操作。",
+        "observed": "研究者在受控环境观察到未授权工具调用和命令执行。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "research-arxiv-malicious-mcp-package-scanner-evaluation",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "20842e1c6c88db95f0f3e6fe0f686fbbcffd360b02c7859054bd2a508184e4a3",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://arxiv.org/abs/2612.16868v1",
+          "label": "arXiv 2612.16868v1 预印本及投稿记录",
+          "locator": "Abstract / Submission history",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://arxiv.org/html/2612.16868v1",
+          "label": "预印本正文：实验、扫描器结果与有效性限制",
+          "locator": "§5.1 / §7.1 / §9",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "研究比较样本和扫描方法，没有单个可评分的漏洞或攻击对象。",
+      "consequences": {
+        "potential": null,
+        "observed": "论文报告三种扫描器在不同配置下的覆盖与检测差异。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-95856",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "1bf8afb18d1e28c1cea146be982d6bedbc90a8b31781789411e68832873b8c5a",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 5,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "成功利用可能在 CI 作业内执行命令，影响该作业可访问的项目与凭据。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "在维护者描述的远程共享令牌模式中，可达的未认证请求可直接触及该工具。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "已确认范围是该 npm 包的受影响版本和相关部署条件。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者确认具体攻击路径，未披露在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-m9x7-h9px-p447",
+          "label": "CircleCI 维护者公告 GHSA-m9x7-h9px-p447",
+          "locator": "Affected versions / Patched versions / Description",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95856.json",
+          "label": "CVE-2026-95856 CNA 记录",
+          "locator": "cveMetadata / affected / metrics",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "按对应 CircleCI MCP 漏洞及公告所列部署条件评估。",
+      "consequences": {
+        "potential": "成功利用可能在 CI 作业内执行命令，影响该作业可访问的项目与凭据。",
+        "observed": "维护者确认缺陷并公布修复版本。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-95855",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "1e0ad7f5df8181672707ba98e19ddb9097d76ad59bbf43cdf80f5df7d356b9fe",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "可能以服务端令牌的权限触发流水线、重跑工作流或发起回滚。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "需要运行受影响的本地服务并访问不可信网页。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "已确认范围是该 npm 包的受影响版本和相关部署条件。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者确认具体攻击路径，未披露在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-jwj7-74jh-p5c4",
+          "label": "CircleCI 维护者公告 GHSA-jwj7-74jh-p5c4",
+          "locator": "Affected versions / Patched versions / Description",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95855.json",
+          "label": "CVE-2026-95855 CNA 记录",
+          "locator": "cveMetadata / affected / metrics",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "按对应 CircleCI MCP 漏洞及公告所列部署条件评估。",
+      "consequences": {
+        "potential": "可能以服务端令牌的权限触发流水线、重跑工作流或发起回滚。",
+        "observed": "维护者确认缺陷并公布修复版本。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-95857",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "e897c098dd4b361d82a99a62f1a7c6302d517ad4c07d85a68f47e7094b111fd0",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "可能覆盖本地配置或写入敏感目录，另有工具涉及越界读取。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "请求方必须能控制易受影响的工具输入，官方公告将智能体日常使用中的提示注入列为可能路径。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "已确认范围是该 npm 包的受影响版本和相关部署条件。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者确认具体攻击路径，未披露在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-4pxc-9x5p-39fc",
+          "label": "CircleCI 维护者公告 GHSA-4pxc-9x5p-39fc",
+          "locator": "Affected versions / Patched versions / Description",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95857.json",
+          "label": "CVE-2026-95857 CNA 记录",
+          "locator": "cveMetadata / affected / metrics",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "按对应 CircleCI MCP 漏洞及公告所列部署条件评估。",
+      "consequences": {
+        "potential": "可能覆盖本地配置或写入敏感目录，另有工具涉及越界读取。",
+        "observed": "维护者确认缺陷并公布修复版本。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-95858",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "d5ff108fbb05a9b493fbd2f9f44447534a97590ea805cf80d9d118f964d538ba",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 2,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "成功调用可能以服务端令牌的权限在 CI 作业执行代码，接触该作业可访问的密钥和身份。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "需要显式关闭请求认证并允许不可信网络访问该服务。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "已确认范围是该 npm 包的受影响版本和相关部署条件。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者确认具体攻击路径，未披露在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-xv5j-cwgj-22r4",
+          "label": "CircleCI 维护者公告 GHSA-xv5j-cwgj-22r4",
+          "locator": "Affected versions / Patched versions / Description",
+          "accessedAt": "2026-12-12"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/95xxx/CVE-2026-95858.json",
+          "label": "CVE-2026-95858 CNA 记录",
+          "locator": "cveMetadata / affected / metrics",
+          "accessedAt": "2026-12-12"
+        }
+      ],
+      "reason": "按对应 CircleCI MCP 漏洞及公告所列部署条件评估。",
+      "consequences": {
+        "potential": "成功调用可能以服务端令牌的权限在 CI 作业执行代码，接触该作业可访问的密钥和身份。",
+        "observed": "维护者确认缺陷并公布修复版本。"
+      },
+      "assessedAt": "2026-12-12",
+      "reviewed": false,
+      "reviewNotes": "摘要与自动评估尚未人工复核。"
     }
   ]
 }

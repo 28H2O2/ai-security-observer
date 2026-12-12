@@ -285,9 +285,23 @@ test('审核日期独立于新闻日期，补录历史事件不会成为今日�
  assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-06','daily').total,2);
  assert.equal(makeBriefing(items,'2026-12-08','daily').total,7);
- assert.equal(makeBriefing(items,'2026-12-09','daily').total,4);
- assert.equal(makeBriefing(items,'2026-12-10','daily').total,2);
+ assert.equal(makeBriefing(items,'2026-12-09','daily').total,5);
+ assert.equal(makeBriefing(items,'2026-12-10','daily').total,5);
  assert.equal(makeBriefing(items,'2026-12-11','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-12-12','daily').total,0);
+ for(const [number,date,fix] of [[95855,'2026-07-23','0.17.0'],[95856,'2026-07-23','0.16.1'],[95857,'2026-08-07','0.19.1'],[95858,'2026-08-11','0.19.2']]){
+  const advisory=items.find(item=>item.id===`cve-2026-${number}`);
+  assert.equal(advisory.originalPublishedAt,date);
+  assert.equal(advisory.cvePublishedAt,'2026-12-10');
+  assert.equal(advisory.affectedPackages[0].fixedVersion,fix);
+  assert.equal(advisory.riskAssessment.activity,'attack_path');
+ }
+ const maryland=items.find(item=>item.id==='primary-maryland-beacon-cyber-incident');
+ assert.equal(maryland.kind,'incident');
+ assert.equal(maryland.riskAssessment.score,null);
+ const openclaw=items.find(item=>item.id==='research-crowdstrike-openclaw-external-content-controls');
+ assert.equal(openclaw.kind,'research');
+ assert.equal(openclaw.riskAssessment.activity,'controlled_poc');
  const mission=items.find(i=>i.id==='cve-2026-145604');
  assert.equal(mission.originalPublishedAt,'2026-12-05');
  assert.equal(mission.cvePublishedAt,'2026-12-06');

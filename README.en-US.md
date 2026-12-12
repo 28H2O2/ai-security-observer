@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-11 (`Asia/Shanghai`) |
-| Deduplicated entries | 196 (55 real-world incidents / 75 vulnerability advisories / 66 research disclosures) |
-| With primary disclosure | 187 |
-| With explicit CVE IDs | 75 |
-| Contributing sources | 50 |
+| Snapshot review date | 2026-12-12 (`Asia/Shanghai`) |
+| Deduplicated entries | 204 (57 real-world incidents / 79 vulnerability advisories / 68 research disclosures) |
+| With primary disclosure | 195 |
+| With explicit CVE IDs | 79 |
+| Contributing sources | 51 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 142 scored / 30 insufficient evidence / 24 not applicable / 0 pending |
+| ASO assessment coverage | 147 scored / 32 insufficient evidence / 25 not applicable / 0 pending |
 
-The December 11 update adds eight entries covering field investigations by Group-IB and JPCERT/CC, Anthropic's pretraining research, the Dolos image prompt-injection study, and vulnerabilities in Pydantic AI, LiteLLM, and Kong. It also updates the Pipedream incident with the confirmed restoration of Connect. See the [update verification log](research/update-2026-12-11.md).
+The December 12 update adds eight entries covering the Maryland unemployment portal outage, an OpenAI training incident involving a third-party service, controlled OpenClaw testing, an MCP package scanner evaluation, and four CircleCI MCP vulnerabilities. It adds the Apereo Foundation's response to the existing CAS incident record. [Update verification log](research/update-2026-12-12.md)
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-12-10.md](research/update-2026-12-10.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-12.md](research/update-2026-12-12.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 

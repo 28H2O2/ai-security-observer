@@ -699,5 +699,17 @@
     "status": "reference",
     "checkedAt": "2026-12-11",
     "notes": "本轮读取原始材料，未接入自动采集。"
+  },
+  {
+    "id": "maryland-gov",
+    "name": "Maryland Governor’s Office",
+    "shortName": "马里兰州政府",
+    "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+    "endpoint": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+    "method": "manual",
+    "category": "vendor",
+    "description": "记录马里兰州政府对公共服务安全事故及应急措施的直接披露。",
+    "status": "manual",
+    "notes": "州长办公室发布事件说明和行政命令，服务状态由州劳工部更新。"
   }
 ]
