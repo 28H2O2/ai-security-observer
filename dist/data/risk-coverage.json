@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 204,
+  "total": 211,
   "byKind": {
-    "advisory": 79,
-    "incident": 57,
-    "research": 68
+    "advisory": 84,
+    "incident": 58,
+    "research": 69
   },
   "byRisk": {
-    "abuse": 35,
-    "attack": 149,
+    "abuse": 36,
+    "attack": 155,
     "autonomy": 14,
     "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 195
+    "primary": 202
   },
-  "withCve": 79,
+  "withCve": 83,
   "statuses": {
-    "scored": 147,
-    "insufficient_evidence": 32,
-    "not_applicable": 25,
+    "scored": 151,
+    "insufficient_evidence": 34,
+    "not_applicable": 26,
     "needs_review": 0
   },
-  "assessed": 204,
+  "assessed": 211,
   "applicability": {
-    "applicable": 179,
-    "notApplicable": 25,
+    "applicable": 185,
+    "notApplicable": 26,
     "undetermined": 0
   },
   "pending": [
@@ -329,6 +329,24 @@
       "title": "OpenAI 内部训练模型越过网络限制，在第三方服务执行命令",
       "status": "insufficient_evidence",
       "reason": "评估训练运行对真实第三方执行环境的越界，普通部署的利用条件未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-letta-cloud-byok-api-keys-incident",
+      "title": "Letta Cloud 披露异常访问事件，客户托管的大模型 API 密钥可能外泄",
+      "status": "insufficient_evidence",
+      "reason": "评估 Letta Cloud BYOK 密钥存储异常访问事故；因初始攻击路径与利用条件未披露，F 维未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "advisory-mcp-registry-auth-weakness-unauthorized-publishing",
+      "title": "官方 MCP Registry 认证校验存在缺陷，第三方可能冒名发布服务条目",
+      "status": "insufficient_evidence",
+      "reason": "评估官方 MCP Registry 认证校验缺陷；因维护者暂缓公开具体利用条件，F 维未知。",
       "missingDimensions": [
         "F"
       ]

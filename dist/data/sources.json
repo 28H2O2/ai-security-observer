@@ -711,5 +711,31 @@
     "description": "记录马里兰州政府对公共服务安全事故及应急措施的直接披露。",
     "status": "manual",
     "notes": "州长办公室发布事件说明和行政命令，服务状态由州劳工部更新。"
+  },
+  {
+    "id": "f5",
+    "name": "F5 Security",
+    "shortName": "F5 Security",
+    "url": "https://my.f5.com/manage/s/article/K000163962",
+    "endpoint": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144435.json",
+    "method": "manual",
+    "category": "vendor",
+    "description": "F5 安全产品与 AI 防护组件官方漏洞公告及 CNA 记录。",
+    "status": "reference",
+    "checkedAt": "2026-12-13",
+    "notes": "本轮核对 F5 官方 CNA 记录与 CISA KEV 目录；my.f5.com 页面在静态读取中返回加载页，未接入自动采集。"
+  },
+  {
+    "id": "letta",
+    "name": "Letta",
+    "shortName": "Letta",
+    "url": "https://www.letta.com/blog/december-2026-security-incident/",
+    "endpoint": "https://www.letta.com/blog/december-2026-security-incident/",
+    "method": "manual",
+    "category": "vendor",
+    "description": "AI 智能体托管平台的官方安全事故披露。",
+    "status": "reference",
+    "checkedAt": "2026-12-13",
+    "notes": "本轮直接读取官方事故说明页面，未接入自动采集，不代表已复核全部历史发布。"
   }
 ]

@@ -1,15 +1,40 @@
 {
   "meta": {
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-13",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
+      "start": "2026-12-11",
+      "end": "2026-12-11",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-150263"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-12-10",
       "end": "2026-12-10",
-      "total": 5,
+      "total": 6,
       "sections": [
         {
           "kind": "incident",
@@ -29,6 +54,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-agentic-fault-analysis-key-recovery",
             "research-arxiv-malicious-mcp-package-scanner-evaluation",
             "research-crowdstrike-openclaw-external-content-controls"
           ]
@@ -39,12 +65,13 @@
       "mode": "daily",
       "start": "2026-12-09",
       "end": "2026-12-09",
-      "total": 5,
+      "total": 8,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-letta-cloud-byok-api-keys-incident",
             "primary-openai-training-third-party-code-service"
           ]
         },
@@ -53,8 +80,10 @@
           "label": "漏洞公告",
           "itemIds": [
             "advisory-ossf-gadgethumans-mcp-malware",
+            "cve-2026-144435",
             "cve-2026-148141",
-            "cve-2026-148142"
+            "cve-2026-148142",
+            "cve-2026-149781"
           ]
         },
         {
@@ -130,7 +159,7 @@
       "mode": "daily",
       "start": "2026-12-06",
       "end": "2026-12-06",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -143,7 +172,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "advisory-mcp-registry-auth-weakness-unauthorized-publishing"
+          ]
         },
         {
           "kind": "research",
@@ -2135,6 +2166,31 @@
     },
     {
       "mode": "daily",
+      "start": "2026-07-18",
+      "end": "2026-07-18",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-85735"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-07-16",
       "end": "2026-07-16",
       "total": 1,
@@ -2540,7 +2596,7 @@
       "mode": "weekly",
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 19,
+      "total": 24,
       "sections": [
         {
           "kind": "incident",
@@ -2549,6 +2605,7 @@
             "primary-group-ib-financial-agent-intrusion",
             "primary-jpcert-ai-resource-hijacking",
             "primary-maryland-beacon-cyber-incident",
+            "primary-letta-cloud-byok-api-keys-incident",
             "primary-openai-training-third-party-code-service",
             "primary-microsoft-clickfix-opencode-crypto",
             "primary-crowdstrike-apereo-cas-intrusions"
@@ -2558,9 +2615,12 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-150263",
             "advisory-ossf-gadgethumans-mcp-malware",
+            "cve-2026-144435",
             "cve-2026-148141",
             "cve-2026-148142",
+            "cve-2026-149781",
             "advisory-ossf-weex-mcp-malware",
             "advisory-xint-gvisor-sandbox-escape",
             "cve-2026-142748"
@@ -2570,6 +2630,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-agentic-fault-analysis-key-recovery",
             "research-arxiv-malicious-mcp-package-scanner-evaluation",
             "research-crowdstrike-openclaw-external-content-controls",
             "research-anthropic-pretraining-misalignment",
@@ -2585,7 +2646,7 @@
       "mode": "weekly",
       "start": "2026-11-30",
       "end": "2026-12-06",
-      "total": 22,
+      "total": 23,
       "sections": [
         {
           "kind": "incident",
@@ -2604,6 +2665,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "advisory-mcp-registry-auth-weakness-unauthorized-publishing",
             "advisory-litellm-gemini-managed-agents-ssrf",
             "cve-2026-145604",
             "cve-2026-144226",
@@ -3241,7 +3303,7 @@
       "mode": "weekly",
       "start": "2026-07-13",
       "end": "2026-07-19",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -3251,7 +3313,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-85735"
+          ]
         },
         {
           "kind": "research",

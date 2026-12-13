@@ -12,15 +12,15 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 资料审阅日期 | 2026-12-12（Asia/Shanghai） |
-| 去重资料 | 204 条（真实事件 57 / 漏洞公告 79 / 研究披露 68） |
-| 附原始披露 | 195 条 |
-| 带明确 CVE 编号 | 79 条 |
-| 实际供稿来源 | 51 个 |
+| 资料审阅日期 | 2026-12-13（Asia/Shanghai） |
+| 去重资料 | 211 条（真实事件 58 / 漏洞公告 84 / 研究披露 69） |
+| 附原始披露 | 202 条 |
+| 带明确 CVE 编号 | 83 条 |
+| 实际供稿来源 | 53 个 |
 | PDF 汇编原始收录 | 16 条 |
-| ASO 评分 | 147 已评分 / 32 证据不足 / 25 不适用 / 0 待处理 |
+| ASO 评分 | 151 已评分 / 34 证据不足 / 26 不适用 / 0 待处理 |
 
-12 月 12 日新增 8 条，涵盖马里兰州失业保险门户中断、OpenAI 内部训练模型越界、OpenClaw 受控实验、MCP 包扫描器评估和四项 CircleCI MCP 漏洞。Apereo CAS 事件补入维护者回应。[本轮核验记录](research/update-2026-12-12.md)
+12 月 13 日新增 7 条，涵盖 F5 AI Guardrails 已遭在野利用的 SSRF（CISA KEV）、Letta Cloud 托管 API 密钥事件、Pydantic AI CodeMode 反序列化、mcp-shell-server 命令执行、concord-mcp 加密降级、官方 MCP Registry 认证缺陷与自主硬件故障注入研究，并补入 CVE-2026-142748 的 CISA KEV 收录及 Unit 42 勒索软件投递观测。[本轮核验记录](research/update-2026-12-13.md)
 
 这是**人工整理的静态快照**：没有实时抓取、定时采集、在线模型摘要或自动事实核验，部署也不会自动产生新情报。日期只表示审阅快照，不表示采集器运行时间。AI 辅助生成的摘要与评分均**尚未人工复核**。
 
@@ -107,7 +107,7 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 - [DESIGN.md](DESIGN.md)：视觉、排印与交互约定
 - [docs/aso-risk-score.md](docs/aso-risk-score.md)：ASO 评分公式、四维锚点与维护步骤
 - [research/site-methodology.md](research/site-methodology.md)：来源、消息格式与核验方法
-- [research/update-2026-12-12.md](research/update-2026-12-12.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
+- [research/update-2026-12-13.md](research/update-2026-12-13.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md)：ASO 全量评估记录
 - 工程参考：[AIHOT](https://github.com/KKKKhazix/AIHOT)（MIT）、[AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia)、[S33R](https://github.com/clivoa/S33R)；本项目未复制其品牌、界面或后台代码
 

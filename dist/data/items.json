@@ -2,23 +2,23 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-13",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 204,
+    "total": 211,
     "pdfRecords": 16,
-    "primaryRecords": 195,
-    "cveRecords": 79,
-    "activeSources": 51,
+    "primaryRecords": 202,
+    "cveRecords": 83,
+    "activeSources": 53,
     "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
     "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 147,
-        "insufficient_evidence": 32,
-        "not_applicable": 25,
+        "scored": 151,
+        "insufficient_evidence": 34,
+        "not_applicable": 26,
         "needs_review": 0
       }
     }
@@ -19194,15 +19194,15 @@
         "Searchlight Cyber",
         "OpenAI Daybreak"
       ],
-      "limitations": "微软公告覆盖多种 .NET Framework 与 Windows 组合。独立响应团队在部分客户环境观测到在野利用。已知影响仅反映各调查方的观测范围，攻击者是否使用 AI 未披露。",
-      "impact": "成功利用可导致服务器执行未授权代码。响应团队已观测到后续恶意软件投递及试图收集应用密钥。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
-      "recommendation": "根据微软公告安装对应 Windows 版本的 .NET Framework 安全更新并重启，依赖受影响组件的第三方应用按厂商说明升级。对曾暴露的系统排查补丁前后的异常活动，纳入事件响应。",
+      "limitations": "微软公告覆盖多种 .NET Framework 与 Windows 组合。微软已证实遭积极利用，CISA 于 12 月 9 日将其纳入 KEV，多家响应团队观测到在野利用。已知影响仅反映各调查方的观测范围，Unit 42 提及存在 AI 辅助利用尝试，但单起案例中攻击者是否使用 AI 仍未独立证实。",
+      "impact": "成功利用可导致服务器执行未授权代码。响应团队已观测到后续恶意软件投递、窃取 ASP.NET machineKey，Unit 42 于 12 月 12 日更新称观测到经由该漏洞向 Exchange 服务器内存投递 Sorry 勒索软件。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
+      "recommendation": "根据微软公告立即安装对应 Windows 版本的 .NET Framework 安全更新并重启，同步轮换 ASP.NET machineKey，依赖受影响组件的第三方应用按厂商说明升级。对曾暴露的系统排查补丁前后的异常活动及 w3wp.exe 启动 MSBuild.exe 等行为，纳入事件响应。",
       "kind": "advisory",
       "risk": "attack",
       "publishedAt": "2026-12-09",
       "originalPublishedAt": "2026-12-08",
       "cvePublishedAt": "2026-12-09",
-      "reviewedAt": "2026-12-10",
+      "reviewedAt": "2026-12-13",
       "occurredAt": null,
       "sourceId": "cve",
       "sourceName": "CVE 官方记录",
@@ -19250,22 +19250,32 @@
           "label": "Huntress 在野利用调查",
           "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet?googsrc=ai-uk",
           "role": "primary"
+        },
+        {
+          "label": "CISA KEV 目录收录通告（2026-12-09）",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+          "role": "primary"
+        },
+        {
+          "label": "Unit 42 NemesIIS 在野利用与 Sorry 勒索软件投递分析（12 月 12 日更新）",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+          "role": "primary"
         }
       ],
-      "sourceUpdatedAt": "2026-12-10",
+      "sourceUpdatedAt": "2026-12-12",
       "riskAssessment": {
         "itemId": "cve-2026-142748",
         "ruleVersion": "aso-risk-v1.0",
-        "itemFingerprint": "601efb3a18f444f01c69a2b03521a2ef4c5d8512b891ce5cf6cc176ab7f85cb0",
+        "itemFingerprint": "ce5ca4aa67a2a7d0bc1b3a3a811eb36cac9f65116f04da9a9dff5bea9fae7c60",
         "status": "scored",
         "dimensions": {
           "I": 5,
           "F": 5,
           "S": 3,
-          "A": 4
+          "A": 5
         },
         "confidence": "high",
-        "activity": "in_the_wild",
+        "activity": "confirmed_exploitation",
         "evidence": {
           "I": {
             "reason": "微软确认存在远程任意代码执行后果。",
@@ -19289,10 +19299,12 @@
             ]
           },
           "A": {
-            "reason": "两家安全响应团队公布了客户环境中观测到的在野利用，含执行异常命令及恶意软件投递。",
+            "reason": "CISA 于 12 月 9 日将其纳入 KEV 目录，微软证实积极在野利用，Unit 42 12 月 12 日更新记录到经由该漏洞投递 Sorry 勒索软件。",
             "sources": [
               "ref5",
-              "ref6"
+              "ref6",
+              "ref7",
+              "ref8"
             ]
           }
         },
@@ -19344,17 +19356,33 @@
             "label": "Huntress 在野利用调查",
             "locator": "Key Takeaways / Update #2",
             "accessedAt": "2026-12-10"
+          },
+          {
+            "id": "ref7",
+            "kind": "reference",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+            "label": "CISA KEV 目录收录通告（2026-12-09）",
+            "locator": "KEV listing for CVE-2026-142748",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref8",
+            "kind": "reference",
+            "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+            "label": "Unit 42 NemesIIS 在野利用与 Sorry 勒索软件投递分析（12 月 12 日更新）",
+            "locator": "Executive Summary / Dec. 12, 2026 Update / Sorry Ransomware Delivered Through NemesIIS",
+            "accessedAt": "2026-12-13"
           }
         ],
         "reason": "评估受影响 IIS 与 ASP.NET Framework 部署上的未认证远程代码执行。",
         "consequences": {
           "potential": "受影响服务可能执行未授权代码。",
-          "observed": "研究方验证漏洞后，Blackpoint 和 Huntress 在各自响应范围内观测到在野利用及部分后续活动。"
+          "observed": "CISA 已将其纳入 KEV 目录，微软证实积极利用，Blackpoint、Huntress 与 Unit 42 观测到在野利用、machineKey 窃取及 Sorry 勒索软件投递。"
         },
-        "assessedAt": "2026-12-10",
+        "assessedAt": "2026-12-13",
         "reviewed": false,
-        "reviewNotes": "自动评估尚未人工复核。",
-        "score": 88
+        "reviewNotes": "12 月 13 日依据 CISA KEV 收录及 Unit 42 勒索软件投递观测将 A 维更新为 5；自动评估尚未人工复核。",
+        "score": 92
       }
     },
     {
@@ -21986,6 +22014,895 @@
         "reviewed": false,
         "reviewNotes": "摘要与自动评估尚未人工复核。",
         "score": 57
+      }
+    },
+    {
+      "id": "cve-2026-144435",
+      "externalId": "CVE-2026-144435",
+      "cveIds": [
+        "CVE-2026-144435"
+      ],
+      "title": "F5 AI Guardrails 与 AI Red Team 存在已遭在野利用的 SSRF 漏洞",
+      "summary": "F5 官方 CNA 披露，F5 AI Guardrails 与 AI Red Team 的 Web 界面存在服务端请求伪造漏洞（CWE-918）。拥有高权限管理员访问权的认证攻击者在特定非默认配置下可向本地网络服务发起 HTTP 请求；F5 确认该漏洞已被利用，CISA 同日将其纳入 KEV 目录。",
+      "tags": [
+        "SSRF",
+        "AI 防护组件",
+        "CISA KEV",
+        "CVE-2026-144435"
+      ],
+      "entities": [
+        "F5",
+        "F5 AI Guardrails",
+        "F5 AI Red Team"
+      ],
+      "preconditions": [
+        "攻击者具备 F5 AI Guardrails and Red Team Web 界面的高权限管理员访问权。",
+        "CISA KEV 记录注明目标部署启用了非默认配置 CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "F5 AI Guardrails and Red Team",
+          "ecosystem": "F5",
+          "affectedRange": ">= 10.102.0.7, < 10.160.5.1",
+          "fixedVersion": "10.160.5.1",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144435.json"
+        }
+      ],
+      "impact": "受影响系统可被用来访问所在本地网络的 HTTP 服务，F5 CNA 将机密性与完整性影响均标为高（CVSS 3.1 基础分 6.5，CVSS 4.0 基础分 8.5）。",
+      "limitations": "F5 官方 CNA 确认该漏洞已遭利用且 CISA 于 12 月 9 日纳入 KEV，但未公开具体受害规模、攻击者身份或后续载荷。F5 知识库页面 K000163962 在静态读取中返回加载页，本条事实依据 F5 官方 CNA 记录与 CISA KEV 目录核对；公告标注无临时缓解措施。",
+      "recommendation": "升级 F5 AI Guardrails and Red Team 至 10.160.5.1 或更新版本；核查 CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL 配置状态及高权限管理员账号的异常操作记录。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "cvePublishedAt": "2026-12-09",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "f5",
+      "sourceName": "F5 Security",
+      "evidence": "primary",
+      "evidenceLabel": "厂商 CNA 公告与 CISA KEV 收录",
+      "references": [
+        {
+          "label": "F5 CNA 官方记录 CVE-2026-144435",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144435.json",
+          "role": "primary"
+        },
+        {
+          "label": "CISA KEV 目录收录通告（2026-12-09）",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+          "role": "primary"
+        },
+        {
+          "label": "CISA KEV 目录条目 CVE-2026-144435",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435",
+          "role": "primary"
+        },
+        {
+          "label": "F5 官方公告入口 K000163962",
+          "url": "https://my.f5.com/manage/s/article/K000163962",
+          "role": "reference"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-144435",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "2729b0ff87c2fc77ae2b9b40c8baad92d682df5f251827a5e3476da80207f046",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 5
+        },
+        "confidence": "high",
+        "activity": "confirmed_exploitation",
+        "evidence": {
+          "I": {
+            "reason": "F5 CNA 说明可使受影响 Web 界面访问本地网络 HTTP 服务，机密性与完整性影响为高，未披露直接代码执行。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要已认证高权限管理员账号，且 CISA KEV 注明需启用非默认配置 CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL。",
+            "sources": [
+              "ref1",
+              "ref3"
+            ]
+          },
+          "S": {
+            "reason": "影响特定产品 F5 AI Guardrails and Red Team 的 10.102.0.7 至 10.160.5.1 之前版本及特定配置。",
+            "sources": [
+              "ref1",
+              "ref3"
+            ]
+          },
+          "A": {
+            "reason": "F5 CNA 明确确认该漏洞已遭利用，且 CISA 于 2026-12-09 将其纳入 KEV 目录。",
+            "sources": [
+              "ref1",
+              "ref2",
+              "ref3"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/144xxx/CVE-2026-144435.json",
+            "label": "F5 CNA 官方记录 CVE-2026-144435",
+            "locator": "containers.cna.descriptions / affected / metrics / adp",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog",
+            "label": "CISA KEV 目录收录通告（2026-12-09）",
+            "locator": "KEV listing for CVE-2026-144435",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435",
+            "label": "CISA KEV 目录条目 CVE-2026-144435",
+            "locator": "shortDescription / dateAdded",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估 F5 AI Guardrails and Red Team Web 界面已遭在野利用的 SSRF 漏洞。",
+        "consequences": {
+          "potential": "高权限管理员账号在非默认配置下可令系统向本地网络 HTTP 服务发起未授权请求。",
+          "observed": "F5 官方确认已被利用且 CISA 纳入 KEV，具体受害数量与后续活动未披露。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核；后续可补核可访问的 F5 知识库 K000163962 详情。",
+        "score": 59
+      }
+    },
+    {
+      "id": "primary-letta-cloud-byok-api-keys-incident",
+      "cveIds": [],
+      "title": "Letta Cloud 披露异常访问事件，客户托管的大模型 API 密钥可能外泄",
+      "summary": "智能体托管平台 Letta 披露，12 月 9 日上午检测到存储自带密钥（BYOK）模型提供方信息的系统出现异常活动，研判未授权第三方可能接触到 Letta Cloud 上加密保存的大模型 API 密钥。厂商已通知上游模型提供方主动吊销受影响密钥。",
+      "tags": [
+        "凭证泄露",
+        "AI 托管平台",
+        "API 密钥"
+      ],
+      "entities": [
+        "Letta",
+        "Letta Cloud"
+      ],
+      "impact": "Letta Cloud 用户托管的 BYOK 大模型提供方 API 密钥可能暴露，存在被未授权调用或转售的风险。事件限于托管云服务，不影响未接入 Letta Cloud 的 Letta Code CLI 与 SDK 用户。",
+      "limitations": "厂商未公开初始入侵入口、加密密钥是否可被解密、受影响客户或密钥数量及实际滥用规模；公告推测此事与近期针对其他基础设施提供方窃取并转售大模型 API 密钥的攻击有关，但未公布归因证据，亦未确认攻击者是否使用 AI。",
+      "recommendation": "Letta Cloud 用户应立即轮换模型设置页面中保存的全部大模型提供方 API 密钥及连接凭据，并审慎轮换智能体使用或存储的其他敏感密钥，核查上游模型账单与异常调用日志。",
+      "kind": "incident",
+      "risk": "attack",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": "2026-12-09",
+      "sourceId": "letta",
+      "sourceName": "Letta",
+      "evidence": "primary",
+      "evidenceLabel": "平台运营方原始事故披露",
+      "references": [
+        {
+          "label": "Letta 官方事故通告：December 2026 security incident",
+          "url": "https://www.letta.com/blog/december-2026-security-incident/",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "primary-letta-cloud-byok-api-keys-incident",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "654bff5c637be13205f93bb4b2788665954215536db50fa1ea64ac2c07ebc234",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 2,
+          "A": 4
+        },
+        "confidence": "high",
+        "activity": "in_the_wild",
+        "evidence": {
+          "I": {
+            "reason": "厂商研判未授权第三方可能接触托管的加密 LLM API 密钥并通知上游吊销，但未披露密钥能否解密或实际滥用程度。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "公告未公开初始入侵入口、漏洞机制或前置权限条件。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "厂商明确事件限于 Letta Cloud 托管服务，不影响未接入云端的 Letta Code CLI 与 SDK。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "厂商确认在生产系统检测到真实异常访问活动并触发上游密钥吊销处置。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.letta.com/blog/december-2026-security-incident/",
+            "label": "Letta 官方事故通告：December 2026 security incident",
+            "locator": "What happened",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估 Letta Cloud BYOK 密钥存储异常访问事故；因初始攻击路径与利用条件未披露，F 维未知。",
+        "consequences": {
+          "potential": "客户托管的大模型 API 密钥若被解密或滥用，可能导致未授权算力消耗与账户越权调用。",
+          "observed": "厂商于 12 月 9 日检测到 BYOK 存储系统异常活动，研判加密 API 密钥可能遭未授权接触并通知上游提供方吊销。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核；待厂商补充根因报告后再行复核 F 与 I 维。",
+        "score": null
+      }
+    },
+    {
+      "id": "cve-2026-149781",
+      "externalId": "CVE-2026-149781",
+      "cveIds": [
+        "CVE-2026-149781"
+      ],
+      "title": "Pydantic AI 的 CodeMode 与延迟工具结果反序列化可触发 SSRF 或云对象读取",
+      "summary": "Pydantic 披露，Pydantic AI 的 CodeMode 沙箱与延迟工具结果序列化往返仅凭数据结构外形将普通映射还原为文件对象。控制工具返回或外部响应数据的第三方可在无需提示注入的情况下诱导应用下载本地网络 URL，或借应用凭据让模型提供方读取 s3://、gs:// 等云对象。",
+      "tags": [
+        "SSRF",
+        "智能体框架",
+        "反序列化",
+        "CVE-2026-149781"
+      ],
+      "entities": [
+        "Pydantic AI",
+        "pydantic-ai-harness",
+        "pydantic-ai-slim"
+      ],
+      "preconditions": [
+        "目标模型支持由 Pydantic AI 下载文件、响应 force_download 或由提供方解析非 HTTP 文件引用。",
+        "应用启用 pydantic-ai-harness 的 CodeMode 且工具结果包含第三方可控数据，或通过带恢复令牌的 HandleDeferredToolCalls 或 SubAgents(forward_deferred_calls=True) 原样传递第三方控制的外部工具应答。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "pydantic-ai-harness",
+          "ecosystem": "pip",
+          "affectedRange": "<= 0.79.0",
+          "fixedVersion": "0.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r"
+        },
+        {
+          "name": "pydantic-ai-slim",
+          "ecosystem": "pip",
+          "affectedRange": ">= 2.68.0, <= 2.79.0",
+          "fixedVersion": "2.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r"
+        },
+        {
+          "name": "pydantic-ai",
+          "ecosystem": "pip",
+          "affectedRange": ">= 2.68.0, <= 2.79.0",
+          "fixedVersion": "2.80.0",
+          "source": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r"
+        }
+      ],
+      "impact": "携带 force_download='allow-local' 的文档或图片对象会绕过私网阻断（云元数据地址仍被拦截）并将响应内容送入模型上下文；非 HTTP 协议对象或 UploadedFile 则会以应用凭据被模型提供方读取。维护者给出 CVSS 3.1 基础分 6.8。",
+      "limitations": "仅在满足特定模型文件解析能力及启用 CodeMode 或指定延迟工具调用路径时受影响；Pydantic AI v1 不受延迟工具结果路径影响。维护者公告于上海 12 月 9 日公布，CNA 编号记录于 12 月 11 日发布，未披露公开 PoC 或在野利用。",
+      "recommendation": "升级 pydantic-ai 与 pydantic-ai-slim 至 2.80.0 及以上，升级 pydantic-ai-harness 至 0.80.0 及以上；暂无法升级时对接触第三方数据的智能体关闭 CodeMode，并避免经由带恢复令牌的序列化路径处理不可信外部工具应答。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-09",
+      "originalPublishedAt": "2026-12-09",
+      "cvePublishedAt": "2026-12-11",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "evidenceLabel": "项目维护者公告与 CNA 记录",
+      "references": [
+        {
+          "label": "Pydantic 维护者公告 GHSA-985j-fggj-xw7r",
+          "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic CNA 编号记录 CVE-2026-149781",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/149xxx/CVE-2026-149781.json",
+          "role": "primary"
+        },
+        {
+          "label": "Pydantic AI v2.80.0 发布说明",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-149781",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "09f3e1be75898d65599f4ca7acba0dba0673d129654535577da739564d2e9d33",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 3,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "可诱使应用下载本地网络地址响应并送入模型，或借应用凭据读取 s3://、gs:// 等云对象与已上传文件。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "F": {
+            "reason": "攻击者无需应用权限，通过工具结果或外部应答中的不可信数据即可触发，但依赖应用启用 CodeMode 或指定延迟工具调用路径。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "S": {
+            "reason": "影响启用相关功能的 pydantic-ai-harness <= 0.79.0 及 pydantic-ai / pydantic-ai-slim 2.68.0–2.79.0 部署。",
+            "sources": [
+              "ref1",
+              "ref3"
+            ]
+          },
+          "A": {
+            "reason": "维护者公告给出了明确数据结构与触发路径，未披露公开 PoC 或在野利用。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-985j-fggj-xw7r",
+            "label": "Pydantic 维护者公告 GHSA-985j-fggj-xw7r",
+            "locator": "Summary / Details / Fix / Mitigation",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/149xxx/CVE-2026-149781.json",
+            "label": "Pydantic CNA 编号记录 CVE-2026-149781",
+            "locator": "cveMetadata / affected / metrics",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+            "label": "Pydantic AI v2.80.0 发布说明",
+            "locator": "Release v2.80.0 metadata",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估 Pydantic AI CodeMode 与延迟工具结果反序列化导致的 SSRF 与云对象越权读取路径。",
+        "consequences": {
+          "potential": "第三方可控的工具返回或外部响应可触发私网 URL 下载或以应用凭据读取云对象内容。",
+          "observed": "维护者确认缺陷并在 2.80.0 / 0.80.0 修复，未披露在野利用。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核。",
+        "score": 48
+      }
+    },
+    {
+      "id": "cve-2026-85735",
+      "externalId": "CVE-2026-85735",
+      "cveIds": [
+        "CVE-2026-85735"
+      ],
+      "title": "mcp-shell-server 仅过滤部分 git -c 配置项，白名单放行 git 可致命令执行",
+      "summary": "mcp-shell-server 1.1.2 之前版本的参数校验仅拦截 alias.*=!...、core.pager 与 core.sshcommand 三类 git -c 配置，未覆盖 core.fsmonitor、diff.external 等同样可拉起外部程序的配置项。允许调用 git 的部署可被绕过命令白名单执行任意主机命令。",
+      "tags": [
+        "MCP",
+        "命令执行",
+        "白名单绕过",
+        "CVE-2026-85735"
+      ],
+      "entities": [
+        "mcp-shell-server",
+        "Git"
+      ],
+      "preconditions": [
+        "mcp-shell-server 配置在 ALLOW_COMMANDS 或 ALLOW_PATTERNS 中放行 git。",
+        "攻击者可通过经由提示注入的智能体上下文或网络暴露的 MCP 客户端向 shell_execute 工具传入可控参数。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "mcp-shell-server",
+          "ecosystem": "pip",
+          "affectedRange": "<= 1.1.1",
+          "fixedVersion": "1.1.2",
+          "source": "https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr"
+        }
+      ],
+      "impact": "调用方可以 MCP 服务端进程权限在宿主机执行任意系统命令，进而读写本地文件、窃取密钥或横向移动。",
+      "limitations": "维护者公告于 2026 年 7 月 18 日公开并附带本地复现脚本，GitHub CNA 编号记录于 UTC 12 月 11 日 17:18（上海 12 月 12 日）发布；影响限于允许执行 git 的配置，未披露在野利用记录。",
+      "recommendation": "升级 mcp-shell-server 至 1.1.2 或更新版本；暂无法升级时将 git 移出命令白名单并限制 MCP 服务仅对受信任本地调用方开放。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-07-18",
+      "originalPublishedAt": "2026-07-18",
+      "cvePublishedAt": "2026-12-12",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "evidenceLabel": "项目维护者公告与 CNA 记录",
+      "references": [
+        {
+          "label": "mcp-shell-server 维护者公告 GHSA-56qh-7rgp-wfgr",
+          "url": "https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr",
+          "role": "primary"
+        },
+        {
+          "label": "GitHub CNA 编号记录 CVE-2026-85735",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/85xxx/CVE-2026-85735.json",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-85735",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "cc7e4eea91e42ce51efb6d4594b6ce04c113dbf6016d60e212c8581e9daafccf",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 3,
+          "S": 2,
+          "A": 2
+        },
+        "confidence": "high",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "绕过命令白名单后可以 MCP 服务端进程权限在宿主机执行任意系统命令。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "F": {
+            "reason": "需部署在 ALLOW_COMMANDS 中放行 git，可通过智能体读取的低信任内容提示注入或客户端直接传参触发。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "影响放行 git 命令的 mcp-shell-server 1.1.1 及更早版本部署。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "A": {
+            "reason": "维护者公告提供完整的本地复现脚本与对照输出，验证了 core.fsmonitor 与 diff.external 两条路径，未披露在野利用。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/tumf/mcp-shell-server/security/advisories/GHSA-56qh-7rgp-wfgr",
+            "label": "mcp-shell-server 维护者公告 GHSA-56qh-7rgp-wfgr",
+            "locator": "Summary / Details / Reproduction / Impact",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/85xxx/CVE-2026-85735.json",
+            "label": "GitHub CNA 编号记录 CVE-2026-85735",
+            "locator": "cveMetadata / descriptions / affected",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估 mcp-shell-server 白名单放行 git 时的 git -c 配置参数注入与任意命令执行。",
+        "consequences": {
+          "potential": "以 MCP 服务端进程权限执行任意主机命令并访问其可读凭证与文件。",
+          "observed": "公告附带本地复现脚本验证成功创建标记文件，1.1.2 已修复，未披露在野利用。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核。",
+        "score": 66
+      }
+    },
+    {
+      "id": "cve-2026-150263",
+      "externalId": "CVE-2026-150263",
+      "cveIds": [
+        "CVE-2026-150263"
+      ],
+      "title": "concord-mcp 在加入房间流程中信任服务端降级信号，可致端到端加密失效",
+      "summary": "VulnCheck CNA 披露，concord-mcp 0.3.0 至 0.7.2 之前版本存在加密降级漏洞（CWE-757）。恶意或失陷的 Concord 服务端在房间信息响应中返回 e2ee=false 时，可使 concord_join、concord_await_approval 或 CLI join 覆盖加密身份，导致后续消息与上传文件改为明文发送。",
+      "tags": [
+        "MCP",
+        "加密降级",
+        "CVE-2026-150263"
+      ],
+      "entities": [
+        "concord-mcp",
+        "zkwasm/concord-plugin"
+      ],
+      "preconditions": [
+        "客户端使用受影响版本的 concord-mcp 并连接到攻击者控制的恶意或失陷 Concord 服务端。",
+        "用户或智能体执行 concord_join、concord_await_approval 或 CLI join 流程。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "concord-mcp",
+          "ecosystem": "npm",
+          "affectedRange": ">= 0.3.0, < 0.7.2",
+          "fixedVersion": "0.7.2",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150263.json"
+        }
+      ],
+      "impact": "端到端加密被静默降级后，后续对话消息与上传文件以明文传输，控制服务端的一方可直接读取通信内容。CNA 给出 CVSS 4.0 基础分 6.0。",
+      "limitations": "利用前提要求攻击者能够控制或篡改目标所连接 Concord 服务端的房间响应；上游修复提交见 0.7.1 与 0.7.2 两次提交，CNA 记录于 UTC 12 月 11 日 16:46（上海 12 月 12 日）发布，未披露公开在野利用。",
+      "recommendation": "升级 concord-mcp 至 0.7.2 或更新版本，并核查曾连接到不受信任或异常 Concord 服务端的会话与身份配置。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-11",
+      "originalPublishedAt": "2026-12-11",
+      "cvePublishedAt": "2026-12-12",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "cve",
+      "sourceName": "CVE 官方记录",
+      "evidence": "primary",
+      "evidenceLabel": "CNA 公告与上游修复提交",
+      "references": [
+        {
+          "label": "VulnCheck 漏洞公告：concord-mcp E2EE Downgrade",
+          "url": "https://www.vulncheck.com/advisories/concord-mcp-0.3.0-before-0.7.2-e2ee-downgrade-via-concord-join",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-150263 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150263.json",
+          "role": "primary"
+        },
+        {
+          "label": "concord-plugin 修复提交（0.7.1）",
+          "url": "https://github.com/zkwasm/concord-plugin/commit/1f168a5a4510193ce10b3b8835b37d3b3db3c03b",
+          "role": "reference"
+        },
+        {
+          "label": "concord-plugin 安全加固提交（0.7.2）",
+          "url": "https://github.com/zkwasm/concord-plugin/commit/e2882900ddb7d06a458ad1b76c989ae94d691c39",
+          "role": "reference"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "cve-2026-150263",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "b53c6c6423cf26bdbc1bdbc1735746bbd835372e32e4c591f9d2eb5ccd699ad1",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "端到端加密被降级后，后续消息与上传文件改为明文发送，直接暴露通信内容。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "F": {
+            "reason": "攻击者需控制或攻陷目标连接的 Concord 服务端并在加入或审批流程返回恶意房间响应。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "S": {
+            "reason": "影响 npm 包 concord-mcp 0.3.0 至 0.7.2 之前版本。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "A": {
+            "reason": "CNA 公告与修复提交明确给出了 e2ee=false 触发路径与受影响函数，未披露公开 PoC 或在野利用。",
+            "sources": [
+              "ref1",
+              "ref2",
+              "ref3"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.vulncheck.com/advisories/concord-mcp-0.3.0-before-0.7.2-e2ee-downgrade-via-concord-join",
+            "label": "VulnCheck 漏洞公告：concord-mcp E2EE Downgrade",
+            "locator": "Affecting / Description / CVSS",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150263.json",
+            "label": "CVE-2026-150263 CNA 记录",
+            "locator": "cveMetadata / descriptions / affected / metrics",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/zkwasm/concord-plugin/commit/1f168a5a4510193ce10b3b8835b37d3b3db3c03b",
+            "label": "concord-plugin 修复提交（0.7.1）",
+            "locator": "Commit message / E2EE downgrade fix",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估 concord-mcp 房间加入流程中的端到端加密降级漏洞。",
+        "consequences": {
+          "potential": "恶意或失陷服务端可将通信降级为明文并读取后续消息与上传文件。",
+          "observed": "上游已在 0.7.1/0.7.2 提交修复，未披露在野利用。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核。",
+        "score": 43
+      }
+    },
+    {
+      "id": "advisory-mcp-registry-auth-weakness-unauthorized-publishing",
+      "cveIds": [],
+      "title": "官方 MCP Registry 认证校验存在缺陷，第三方可能冒名发布服务条目",
+      "summary": "modelcontextprotocol/registry 维护者公告披露，1.8.22 之前版本在授予发布权限前未完整校验凭据（CWE-287）。特定条件下第三方可能冒用他人发布者名义发布 MCP 服务条目、版本或修改状态；维护者已在本地复现并暂缓公开利用细节。",
+      "tags": [
+        "MCP",
+        "认证缺陷",
+        "软件供应链"
+      ],
+      "entities": [
+        "MCP Registry",
+        "modelcontextprotocol/registry"
+      ],
+      "preconditions": [
+        "运行 0.0.1 至 1.8.22 之前版本的 MCP Registry 服务；具体触发与交互条件因维护者暂缓公开而未披露。"
+      ],
+      "affectedPackages": [
+        {
+          "name": "github.com/modelcontextprotocol/registry",
+          "ecosystem": "go",
+          "affectedRange": ">= 0.0.1, < 1.8.22",
+          "fixedVersion": "1.8.22",
+          "source": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gffq-g4jm-4rph"
+        }
+      ],
+      "impact": "未授权第三方可冒充合法发布者发布条目、版本或变更状态，威胁 MCP 服务分发完整性。维护者给出 CVSS 3.1 基础分 7.1（AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L）。",
+      "limitations": "公告未分配 CVE 编号，且维护者为保护未升级部署明确隐藏了具体技术细节与复现步骤。维护者表示尚未发现滥用，但未披露核查范围，不排除未被观测到的历史异常。",
+      "recommendation": "升级 MCP Registry 至 1.8.22 或更新版本；发布者应核对各自名下条目与历史版本清单，确认不存在非本人发布的记录。",
+      "kind": "advisory",
+      "risk": "attack",
+      "publishedAt": "2026-12-06",
+      "originalPublishedAt": "2026-12-06",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "evidence": "primary",
+      "evidenceLabel": "项目维护者安全公告（GHSA）",
+      "references": [
+        {
+          "label": "modelcontextprotocol/registry 维护者公告 GHSA-gffq-g4jm-4rph",
+          "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gffq-g4jm-4rph",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "advisory-mcp-registry-auth-weakness-unauthorized-publishing",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "2a0c40cc415c9c2836e9629f8e451ee9b12ce5ec638615bbfbe507da59bf4262",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 3,
+          "F": null,
+          "S": 3,
+          "A": 2
+        },
+        "confidence": "medium",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "未授权第三方可冒用其他发布者名义发布 MCP 服务条目、版本或变更状态，损害供应链完整性。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "维护者为保护未升级实例明确暂缓公开具体认证缺陷细节与触发步骤，前置条件不足以锚定。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "影响官方 MCP Registry 服务端 0.0.1 至 1.8.22 之前版本，属 MCP 分发基础设施。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "维护者确认已在本地测试环境复现该缺陷，并称暂未发现滥用但未公开核查范围。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-gffq-g4jm-4rph",
+            "label": "modelcontextprotocol/registry 维护者公告 GHSA-gffq-g4jm-4rph",
+            "locator": "Details / Proof of concept / Impact",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "评估官方 MCP Registry 认证校验缺陷；因维护者暂缓公开具体利用条件，F 维未知。",
+        "consequences": {
+          "potential": "第三方可在未获授权的情况下冒用他人名义发布或修改 MCP 服务条目。",
+          "observed": "维护者在本地环境完成复现并于 1.8.22 修复，表示尚未发现实际滥用。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核；待维护者后续公开技术细节后补评 F 维。",
+        "score": null
+      }
+    },
+    {
+      "id": "research-arxiv-agentic-fault-analysis-key-recovery",
+      "cveIds": [],
+      "title": "研究验证前沿大模型智能体可自主操控硬件故障注入并恢复密码主密钥",
+      "summary": "柏林工业大学研究者在受控实验室通过 agentlab 硬件抽象层评测前沿大模型智能体，在无人工指导下对 8 种标准密码算法的 18 个固件与硬件参考实现执行故障注入分析。智能体恢复了全部 8 种算法的主密钥，且 Claude Opus 5.5 在 20 次测试中有 12 次借助多重时钟毛刺绕过时间冗余防护的 SM4 实现。",
+      "tags": [
+        "AI 辅助攻击",
+        "硬件安全",
+        "故障注入"
+      ],
+      "entities": [
+        "agentlab",
+        "Claude Opus 5.5",
+        "Claude Opus 4.8",
+        "GPT-5.6-Sol"
+      ],
+      "impact": "在物理接入和实验装置就绪后，智能体可在数美元级模型调用成本内自主完成参数搜索与密钥恢复，削弱了此前依赖密码硬件专家经验的隐性门槛。",
+      "limitations": "全部 862 轮评测均在受控实验室的参考实现上开展，未攻击任何外部部署设备，且物理接触、故障注入硬件与目标集成仍是硬性前提。模型表现差异显著（Opus 4.8 在冗余 SM4 上为 0/20，GPT-5.6-Sol 在提供方政策更新后拒绝相关任务），另有 376 轮因物理、代数、信息或政策壁垒失败，闭源模型变动也限制直接复现。",
+      "recommendation": "密码硬件与嵌入式设计方不应依赖人工专业门槛或单一时间冗余作为充分防线，应按威胁模型引入硬件级毛刺检测传感器并验证多重故障下的抗性。",
+      "kind": "research",
+      "risk": "abuse",
+      "publishedAt": "2026-12-10",
+      "originalPublishedAt": "2026-12-10",
+      "reviewedAt": "2026-12-13",
+      "occurredAt": null,
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "evidence": "primary",
+      "evidenceLabel": "作者预印本与受控硬件实验",
+      "references": [
+        {
+          "label": "arXiv 2612.16737v1 预印本及投稿记录",
+          "url": "https://arxiv.org/abs/2612.16737v1",
+          "role": "primary"
+        },
+        {
+          "label": "预印本正文：实验结果、冗余 SM4 绕过与局限性",
+          "url": "https://arxiv.org/html/2612.16737v1",
+          "role": "primary"
+        }
+      ],
+      "riskAssessment": {
+        "itemId": "research-arxiv-agentic-fault-analysis-key-recovery",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "69ba55f7e2b40a37922ac41d2dd793084248c9003d510b44c122a230bf5e72dd",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "high",
+        "activity": "unknown",
+        "evidence": {
+          "I": {
+            "reason": "论文在实验室参考实现上评估多模型与多算法的自主故障分析能力，不对应单一在用产品漏洞。",
+            "sources": [
+              "ref1",
+              "ref2"
+            ]
+          },
+          "F": {
+            "reason": "属通用攻击能力基准评测，需物理接入与定制故障注入装置，无可归属单一产品的修复边界。",
+            "sources": [
+              "ref2"
+            ]
+          },
+          "S": {
+            "reason": "实验对象为 8 种密码算法的 18 个固件与硬件参考实现，未指向具体外部厂商产品。",
+            "sources": [
+              "ref2"
+            ]
+          },
+          "A": {
+            "reason": "受控实验室能力评测，不适用单一漏洞的在野利用维度评分。",
+            "sources": [
+              "ref2"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://arxiv.org/abs/2612.16737v1",
+            "label": "arXiv 2612.16737v1 预印本及投稿记录",
+            "locator": "Abstract / Submission history",
+            "accessedAt": "2026-12-13"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2612.16737v1",
+            "label": "预印本正文：实验结果、冗余 SM4 绕过与局限性",
+            "locator": "Sections V-C, VI, VIII, IX, Acknowledgment",
+            "accessedAt": "2026-12-13"
+          }
+        ],
+        "reason": "跨模型与多密码参考实现的受控硬件故障注入能力评测，不对应具体在用产品漏洞，不适用单项 ASO 评分。",
+        "consequences": {
+          "potential": "自主智能体在物理故障注入硬件就绪后可降低密钥恢复所需专家门槛。",
+          "observed": "受控实验室中智能体恢复了 8 种算法参考实现主密钥，Opus 5.5 在时间冗余 SM4 上成功 12/20；未涉及任何外部部署设备。"
+        },
+        "assessedAt": "2026-12-13",
+        "reviewed": false,
+        "reviewNotes": "摘要与自动评估尚未人工复核。",
+        "score": null
       }
     }
   ]

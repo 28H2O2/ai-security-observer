@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-13",
   "timeZone": "Asia/Shanghai",
-  "notes": "本轮核对增量披露与回查线索，新增 8 条，补充 Apereo CAS 事件的维护者回应。AI 辅助摘要与自动评估尚未人工复核。"
+  "notes": "本轮核对增量披露与前期线索回查，新增 7 条（含 F5 AI Guardrails 活跃利用 SSRF、Letta Cloud 托管密钥事件、Pydantic AI、mcp-shell-server、concord-mcp、MCP Registry 及硬件故障注入智能体研究），并更新 CVE-2026-142748 的 CISA KEV 收录与勒索软件投递观测。AI 辅助摘要与自动评估尚未人工复核。"
 }

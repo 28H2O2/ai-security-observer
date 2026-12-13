@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-12 (`Asia/Shanghai`) |
-| Deduplicated entries | 204 (57 real-world incidents / 79 vulnerability advisories / 68 research disclosures) |
-| With primary disclosure | 195 |
-| With explicit CVE IDs | 79 |
-| Contributing sources | 51 |
+| Snapshot review date | 2026-12-13 (`Asia/Shanghai`) |
+| Deduplicated entries | 211 (58 real-world incidents / 84 vulnerability advisories / 69 research disclosures) |
+| With primary disclosure | 202 |
+| With explicit CVE IDs | 83 |
+| Contributing sources | 53 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 147 scored / 32 insufficient evidence / 25 not applicable / 0 pending |
+| ASO assessment coverage | 151 scored / 34 insufficient evidence / 26 not applicable / 0 pending |
 
-The December 12 update adds eight entries covering the Maryland unemployment portal outage, an OpenAI training incident involving a third-party service, controlled OpenClaw testing, an MCP package scanner evaluation, and four CircleCI MCP vulnerabilities. It adds the Apereo Foundation's response to the existing CAS incident record. [Update verification log](research/update-2026-12-12.md)
+The December 13 update adds seven entries covering an actively exploited F5 AI Guardrails SSRF (CISA KEV), the Letta Cloud BYOK API key incident, Pydantic AI CodeMode deserialization, mcp-shell-server git config command execution, concord-mcp E2EE downgrade, an official MCP Registry authentication weakness, and an autonomous hardware fault-injection study, and updates CVE-2026-142748 with its CISA KEV listing and Unit 42 ransomware exploitation observations. [Update verification log](research/update-2026-12-13.md)
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-12-12.md](research/update-2026-12-12.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-13.md](research/update-2026-12-13.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 
