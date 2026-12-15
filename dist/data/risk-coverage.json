@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 211,
+  "total": 223,
   "byKind": {
-    "advisory": 84,
-    "incident": 58,
-    "research": 69
+    "advisory": 92,
+    "incident": 60,
+    "research": 71
   },
   "byRisk": {
-    "abuse": 36,
-    "attack": 155,
+    "abuse": 37,
+    "attack": 166,
     "autonomy": 14,
     "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 202
+    "primary": 214
   },
-  "withCve": 83,
+  "withCve": 91,
   "statuses": {
-    "scored": 151,
-    "insufficient_evidence": 34,
-    "not_applicable": 26,
+    "scored": 160,
+    "insufficient_evidence": 35,
+    "not_applicable": 28,
     "needs_review": 0
   },
-  "assessed": 211,
+  "assessed": 223,
   "applicability": {
-    "applicable": 185,
-    "notApplicable": 26,
+    "applicable": 195,
+    "notApplicable": 28,
     "undetermined": 0
   },
   "pending": [
@@ -347,6 +347,15 @@
       "title": "官方 MCP Registry 认证校验存在缺陷，第三方可能冒名发布服务条目",
       "status": "insufficient_evidence",
       "reason": "评估官方 MCP Registry 认证校验缺陷；因维护者暂缓公开具体利用条件，F 维未知。",
+      "missingDimensions": [
+        "F"
+      ]
+    },
+    {
+      "itemId": "primary-microsoft-serdia-updater",
+      "title": "微软在 SerDia 更新渠道投递窃密程序的事件中发现智能体活动迹象",
+      "status": "insufficient_evidence",
+      "reason": "更新渠道失陷的前置条件不足，保留 F 未知。",
       "missingDimensions": [
         "F"
       ]

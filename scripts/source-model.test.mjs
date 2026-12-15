@@ -5,12 +5,12 @@ import {sourceCatalogView} from '../dist/source-model.js';
 const sources=JSON.parse(readFileSync(new URL('../content/sources.json',import.meta.url),'utf8'));
 const {items}=JSON.parse(readFileSync(new URL('../dist/data/items.json',import.meta.url),'utf8'));
 
-test('来源图保留55个唯一来源，按22/27/5/1分类，排除PDF和工程参考',()=>{
+test('来源图保留56个唯一来源，按22/28/5/1分类，排除PDF和工程参考',()=>{
  const view=sourceCatalogView(sources);
  const visible=view.groups.flatMap(group=>group.sources);
- assert.equal(view.total,55);assert.equal(view.count,55);
- assert.deepEqual(view.groups.map(group=>[group.id,group.sources.length]),[['vendor',22],['research',27],['database',5],['chinese',1]]);
- assert.equal(new Set(visible.map(source=>source.id)).size,55);
+ assert.equal(view.total,56);assert.equal(view.count,56);
+ assert.deepEqual(view.groups.map(group=>[group.id,group.sources.length]),[['vendor',22],['research',28],['database',5],['chinese',1]]);
+ assert.equal(new Set(visible.map(source=>source.id)).size,56);
  assert.ok(!visible.some(source=>['pdf','aihot'].includes(source.id)));
  assert.equal(view.selected,null);
 });

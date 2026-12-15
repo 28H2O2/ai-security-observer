@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-13",
+  "reviewedAt": "2026-12-15",
   "timeZone": "Asia/Shanghai",
-  "notes": "本轮核对增量披露与前期线索回查，新增 7 条（含 F5 AI Guardrails 活跃利用 SSRF、Letta Cloud 托管密钥事件、Pydantic AI、mcp-shell-server、concord-mcp、MCP Registry 及硬件故障注入智能体研究），并更新 CVE-2026-142748 的 CISA KEV 收录与勒索软件投递观测。AI 辅助摘要与自动评估尚未人工复核。"
+  "notes": "12 月 15 日补核上次审阅以来至北京时间 10:28 的增量，新增 12 条、修订 1 条。按原文日期归档，14 日无新增首发，15 日收录微软 SerDia 调查和 AWS Edge CV Portal 三项公告，另补录 8 条早期资料。AI 辅助摘要与自动评估尚未人工复核。"
 }

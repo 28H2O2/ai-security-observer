@@ -737,5 +737,18 @@
     "status": "reference",
     "checkedAt": "2026-12-13",
     "notes": "本轮直接读取官方事故说明页面，未接入自动采集，不代表已复核全部历史发布。"
+  },
+  {
+    "id": "air-security",
+    "name": "AIR Research Lab",
+    "shortName": "AIR",
+    "url": "https://www.air.security/blog-posts/ai-hulud",
+    "endpoint": "https://www.air.security/blog-posts/ai-hulud",
+    "method": "manual",
+    "category": "research",
+    "description": "跟踪编码智能体配置与软件供应链风险。",
+    "status": "reference",
+    "checkedAt": "2026-12-15",
+    "notes": "核对 AI Hulud 的仓库写入记录与样本分析。"
   }
 ]

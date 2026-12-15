@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-13 (`Asia/Shanghai`) |
-| Deduplicated entries | 211 (58 real-world incidents / 84 vulnerability advisories / 69 research disclosures) |
-| With primary disclosure | 202 |
-| With explicit CVE IDs | 83 |
-| Contributing sources | 53 |
+| Snapshot review date | 2026-12-15 (`Asia/Shanghai`) |
+| Deduplicated entries | 223 (60 real-world incidents / 92 vulnerability advisories / 71 research disclosures) |
+| With primary disclosure | 214 |
+| With explicit CVE IDs | 91 |
+| Contributing sources | 54 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 151 scored / 34 insufficient evidence / 26 not applicable / 0 pending |
+| ASO assessment coverage | 160 scored / 35 insufficient evidence / 28 not applicable / 0 pending |
 
-The December 13 update adds seven entries covering an actively exploited F5 AI Guardrails SSRF (CISA KEV), the Letta Cloud BYOK API key incident, Pydantic AI CodeMode deserialization, mcp-shell-server git config command execution, concord-mcp E2EE downgrade, an official MCP Registry authentication weakness, and an autonomous hardware fault-injection study, and updates CVE-2026-142748 with its CISA KEV listing and Unit 42 ransomware exploitation observations. [Update verification log](research/update-2026-12-13.md)
+The December 15 review added 12 entries and updated the NemesIIS honeypot evidence. By original disclosure date in Shanghai, four entries fall on December 15 (Microsoft’s SerDia investigation and three AWS Edge CV Portal advisories), none on December 14, and eight on earlier dates. [Verification log](research/update-2026-12-15.md)
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 

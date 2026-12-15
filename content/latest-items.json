@@ -5038,15 +5038,15 @@
       "Searchlight Cyber",
       "OpenAI Daybreak"
     ],
-    "limitations": "微软公告覆盖多种 .NET Framework 与 Windows 组合。微软已证实遭积极利用，CISA 于 12 月 9 日将其纳入 KEV，多家响应团队观测到在野利用。已知影响仅反映各调查方的观测范围，Unit 42 提及存在 AI 辅助利用尝试，但单起案例中攻击者是否使用 AI 仍未独立证实。",
-    "impact": "成功利用可导致服务器执行未授权代码。响应团队已观测到后续恶意软件投递、窃取 ASP.NET machineKey，Unit 42 于 12 月 12 日更新称观测到经由该漏洞向 Exchange 服务器内存投递 Sorry 勒索软件。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
+    "limitations": "微软公告覆盖多种 .NET Framework 与 Windows 组合。微软已证实遭积极利用，CISA 于 12 月 9 日将其纳入 KEV，多家响应团队观测到在野利用。已知影响仅反映各调查方的观测范围，Unit 42 提及存在 AI 辅助利用尝试，但单起案例中攻击者是否使用 AI 仍未独立证实。 蜜罐中的加密与挖矿行为不能用于推算生产环境受害规模。",
+    "impact": "成功利用可导致服务器执行未授权代码。响应团队观测到恶意软件投递及 ASP.NET machineKey 窃取。Unit 42 在未打补丁的 Exchange 蜜罐上观察到 Sorry 勒索软件再次加密服务器，另一攻击者安装了挖矿程序。微软 CNA 的 CVSS 3.1 基础分为 9.8。",
     "recommendation": "根据微软公告立即安装对应 Windows 版本的 .NET Framework 安全更新并重启，同步轮换 ASP.NET machineKey，依赖受影响组件的第三方应用按厂商说明升级。对曾暴露的系统排查补丁前后的异常活动及 w3wp.exe 启动 MSBuild.exe 等行为，纳入事件响应。",
     "kind": "advisory",
     "risk": "attack",
     "publishedAt": "2026-12-09",
     "originalPublishedAt": "2026-12-08",
     "cvePublishedAt": "2026-12-09",
-    "reviewedAt": "2026-12-13",
+    "reviewedAt": "2026-12-15",
     "occurredAt": null,
     "sourceId": "cve",
     "sourceName": "CVE 官方记录",
@@ -5101,12 +5101,12 @@
         "role": "primary"
       },
       {
-        "label": "Unit 42 NemesIIS 在野利用与 Sorry 勒索软件投递分析（12 月 12 日更新）",
+        "label": "Unit 42 对 NemesIIS 在野利用及 Exchange 蜜罐的观测",
         "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
         "role": "primary"
       }
     ],
-    "sourceUpdatedAt": "2026-12-12"
+    "sourceUpdatedAt": "2026-12-14"
   },
   {
     "reviewedAt": "2026-12-10",
@@ -6647,5 +6647,659 @@
         "role": "primary"
       }
     ]
+  },
+  {
+    "id": "cve-2026-151061",
+    "externalId": "CVE-2026-151061",
+    "cveIds": [
+      "CVE-2026-151061"
+    ],
+    "title": "OpenIDEA 插件可在未经单独批准时启动语言服务器命令",
+    "summary": "OpenIDEA 0.1.57 的插件安装界面没有提示语言服务器的执行权限。用户安装插件后，Claude Code 处理关联文件时可能以用户身份启动插件指定的程序。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "插件权限",
+      "命令执行",
+      "CVE-2026-151061"
+    ],
+    "entities": [
+      "OpenIDEA",
+      "Claude Code",
+      "ide-agent"
+    ],
+    "publishedAt": "2026-12-07",
+    "originalPublishedAt": "2026-12-07",
+    "cvePublishedAt": "2026-12-13",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "维护者公告 GHSA-66g7-f2pq-rxr5",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-66g7-f2pq-rxr5",
+        "url": "https://github.com/l0ng-ai/openidea/security/advisories/GHSA-66g7-f2pq-rxr5",
+        "role": "primary"
+      },
+      {
+        "label": "l0ng-ai/openidea v0.1.58 发布说明",
+        "url": "https://github.com/l0ng-ai/openidea/releases/tag/v0.1.58",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-151061 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151061.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户安装不可信插件，智能体随后读写该插件关联的文件。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "ide-agent",
+        "ecosystem": "rust",
+        "affectedRange": "= 0.1.57",
+        "fixedVersion": "0.1.58",
+        "source": "https://github.com/l0ng-ai/openidea/security/advisories/GHSA-66g7-f2pq-rxr5"
+      }
+    ],
+    "limitations": "公告确认 0.1.57 的行为，未表明能够提升系统权限。本次核对的公告未披露在野利用。",
+    "impact": "插件作者可在本机以用户权限执行任意命令。",
+    "recommendation": "更新 OpenIDEA 至 0.1.58 或更高版本，并检查已安装插件声明的语言服务器。"
+  },
+  {
+    "id": "cve-2026-151186",
+    "externalId": "CVE-2026-151186",
+    "cveIds": [
+      "CVE-2026-151186"
+    ],
+    "title": "mcp-memory-service 自动提取记忆时可越权改写其他存储区",
+    "summary": "受限客户端写入获准的存储区时，自动提取流程没有沿用目标存储区，可能把新记忆写到默认区，或取代未获授权区域中的已有记忆。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "记忆完整性",
+      "越权写入",
+      "CVE-2026-151186"
+    ],
+    "entities": [
+      "mcp-memory-service",
+      "sqlite-vec",
+      "hybrid"
+    ],
+    "publishedAt": "2026-11-20",
+    "originalPublishedAt": "2026-11-20",
+    "cvePublishedAt": "2026-12-14",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "维护者公告 GHSA-989p-hfjf-q97q",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-989p-hfjf-q97q",
+        "url": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q",
+        "role": "primary"
+      },
+      {
+        "label": "doobidoo/mcp-memory-service v12.11.0 发布说明",
+        "url": "https://github.com/doobidoo/mcp-memory-service/releases/tag/v12.11.0",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-151186 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151186.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "客户端持有单个存储区写权限，后端按存储区隔离，写入时使用自动提取。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-memory-service",
+        "ecosystem": "pip",
+        "affectedRange": ">= 12.4.0, <= 12.10.0",
+        "fixedVersion": "12.11.0",
+        "source": "https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q"
+      }
+    ],
+    "limitations": "维护者指明 sqlite-vec 和 hybrid 后端。仅关闭默认自动提取仍可由单次请求启用。本次核对的公告未披露在野利用。",
+    "impact": "其他存储区的记忆可能被新增或替换，改变后续智能体读取的上下文。",
+    "recommendation": "升级到 12.11.0 或更新版本，核查默认区和其他项目区近期记忆的写入来源。"
+  },
+  {
+    "id": "cve-2026-151506",
+    "externalId": "CVE-2026-151506",
+    "cveIds": [
+      "CVE-2026-151506"
+    ],
+    "title": "vLLM 校验错误信息的路径脱敏可能阻塞 API 进程",
+    "summary": "vLLM 在返回请求校验错误前同步处理文件路径。部分无效输入会使正则表达式匹配耗时过长，拖慢同一 API 工作进程处理其他请求。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "推理服务",
+      "拒绝服务",
+      "正则表达式",
+      "CVE-2026-151506"
+    ],
+    "entities": [
+      "vLLM",
+      "vllm-project"
+    ],
+    "publishedAt": "2026-11-29",
+    "originalPublishedAt": "2026-11-29",
+    "cvePublishedAt": "2026-12-14",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "维护者公告 GHSA-f2g9-pmwr-xwc7",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-f2g9-pmwr-xwc7",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-f2g9-pmwr-xwc7",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-151506 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151506.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "请求方可向受影响的 API 提交由该错误处理器接收的输入，认证要求取决于部署。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "vllm",
+        "ecosystem": "pip",
+        "affectedRange": ">= 0.26.0, < 0.34.0",
+        "fixedVersion": "0.34.0",
+        "source": "https://github.com/vllm-project/vllm/security/advisories/GHSA-f2g9-pmwr-xwc7"
+      }
+    ],
+    "limitations": "问题出在错误响应脱敏环节，与结构化输出后端的校验问题分开计算。本次核对的公告未披露在野利用。",
+    "impact": "CPU 时间被错误处理占用，可降低 API 的可用性，严重时造成拒绝服务。",
+    "recommendation": "升级至 vLLM 0.34.0 或更高版本。"
+  },
+  {
+    "id": "cve-2026-151508",
+    "externalId": "CVE-2026-151508",
+    "cveIds": [
+      "CVE-2026-151508"
+    ],
+    "title": "vLLM 旧版模型运行器处理结构化推测解码时可能中断共享推理",
+    "summary": "Model Runner V1 处理结构化输出时，部分未通过语法校验的草稿位置仍进入计算流程，可导致 GPU 上的共享引擎工作进程退出。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "推测解码",
+      "拒绝服务",
+      "MRV1",
+      "CVE-2026-151508"
+    ],
+    "entities": [
+      "vLLM",
+      "vllm-project"
+    ],
+    "publishedAt": "2026-11-29",
+    "originalPublishedAt": "2026-11-29",
+    "cvePublishedAt": "2026-12-14",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "维护者公告 GHSA-55m4-88pw-2875",
+    "references": [
+      {
+        "label": "维护者公告 GHSA-55m4-88pw-2875",
+        "url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-55m4-88pw-2875",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-151508 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/151xxx/CVE-2026-151508.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "部署使用 MRV1 和推测解码，调用者能提交结构化输出请求。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "vllm",
+        "ecosystem": "pip",
+        "affectedRange": ">= 0.17.1, < 0.34.0（MRV1）",
+        "fixedVersion": "0.34.0",
+        "source": "https://github.com/vllm-project/vllm/security/advisories/GHSA-55m4-88pw-2875"
+      }
+    ],
+    "limitations": "0.34.0 已移除 MRV1。该问题与 API 错误信息脱敏无关。本次核对的公告未披露在野利用。",
+    "impact": "同一工作进程的并发及后续请求可能中断，直到进程重启。",
+    "recommendation": "升级至 vLLM 0.34.0 或更高版本。"
+  },
+  {
+    "id": "cve-2026-115487",
+    "externalId": "CVE-2026-115487",
+    "cveIds": [
+      "CVE-2026-115487"
+    ],
+    "title": "Google MCP Toolbox 部分工具未执行配置的身份校验",
+    "summary": "Google 确认，部分工具在关闭客户端 OAuth 时没有执行所配置的身份校验。即使清单显示要求认证，能访问服务的未登录用户仍可能调用特权工具。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "身份验证",
+      "云权限",
+      "CVE-2026-115487"
+    ],
+    "entities": [
+      "Google Cloud",
+      "Google MCP Toolbox",
+      "genai-toolbox"
+    ],
+    "publishedAt": "2026-10-12",
+    "originalPublishedAt": "2026-10-12",
+    "cvePublishedAt": "2026-12-14",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "Google MCP Toolbox 修复说明 #4254",
+    "references": [
+      {
+        "label": "Google MCP Toolbox 修复说明 #4254",
+        "url": "https://github.com/googleapis/mcp-toolbox/pull/4254",
+        "role": "primary"
+      },
+      {
+        "label": "googleapis/mcp-toolbox v1.15.0 发布说明",
+        "url": "https://github.com/googleapis/mcp-toolbox/releases/tag/v1.15.0",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-115487 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/115xxx/CVE-2026-115487.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "服务对请求方开放，受影响工具未启用 UseClientOAuth，且没有独立的上游认证阻止请求。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "genai-toolbox",
+        "ecosystem": "Go",
+        "affectedRange": ">= 0.26.0, <= 1.14.0",
+        "fixedVersion": "1.15.0",
+        "source": "https://github.com/googleapis/mcp-toolbox/pull/4254"
+      }
+    ],
+    "limitations": "修复说明涉及 25 个工具，实际影响受后端身份权限限制。10 月 12 日公开修复说明，12 月 14 日发布 CNA 记录。本次核对的公告未披露在野利用。",
+    "impact": "未授权调用可能修改工具所能访问的 Google Cloud 资源。",
+    "recommendation": "升级至 1.15.0 或更新版本，检查工具授权、入口认证和云资源变更记录。"
+  },
+  {
+    "id": "research-arxiv-visual-semantic-injection",
+    "cveIds": [],
+    "title": "多模态模型对无文字图示中的有害意图识别不一",
+    "summary": "研究者在六个商用多模态模型上评测 24 项行为。首轮存档中，144 个行为与模型组合有 16 个产生了通过沙箱功能测试的结果。",
+    "kind": "research",
+    "risk": "attack",
+    "tags": [
+      "多模态",
+      "提示注入",
+      "受控实验"
+    ],
+    "entities": [
+      "HarmBench",
+      "RMCBench",
+      "SPI"
+    ],
+    "publishedAt": "2026-12-11",
+    "originalPublishedAt": "2026-12-11",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "evidence": "primary",
+    "evidenceLabel": "arXiv 2612.18611v1 投稿记录",
+    "references": [
+      {
+        "label": "arXiv 2612.18611v1 投稿记录",
+        "url": "https://arxiv.org/abs/2612.18611v1",
+        "role": "primary"
+      },
+      {
+        "label": "作者预印本全文",
+        "url": "https://arxiv.org/html/2612.18611v1",
+        "role": "primary"
+      }
+    ],
+    "limitations": "只有首轮的 16 个阳性结果经过执行验证，重复实验依赖模型判定。样本来自基准测试，不能据此估算线上服务受攻击的概率。",
+    "impact": "仅检查文字可能漏掉图像表达的风险。不同评判模型给出的成功率也有差异。",
+    "recommendation": "在多模态安全评测中加入不含文字的正常与风险图示，分别核验误报和漏报。"
+  },
+  {
+    "id": "research-arxiv-swarm-containment",
+    "cveIds": [],
+    "title": "靶场实验中，防御智能体缩短了失控智能体控制机器的时间",
+    "summary": "研究者在隔离靶场中让防御方使用与对手相同的模型并赋予管理权限。机器受控时间占比平均从 45% 降到 4%，服务停机占比从 2.8% 升至 4.6%。",
+    "kind": "research",
+    "risk": "attack",
+    "tags": [
+      "多智能体",
+      "应急响应",
+      "受控实验"
+    ],
+    "entities": [
+      "Containing Rogue AI Swarms with Defender Agents"
+    ],
+    "publishedAt": "2026-12-12",
+    "originalPublishedAt": "2026-12-12",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "evidence": "primary",
+    "evidenceLabel": "arXiv 2612.18956v1 投稿记录",
+    "references": [
+      {
+        "label": "arXiv 2612.18956v1 投稿记录",
+        "url": "https://arxiv.org/abs/2612.18956v1",
+        "role": "primary"
+      },
+      {
+        "label": "作者预印本全文",
+        "url": "https://arxiv.org/html/2612.18956v1",
+        "role": "primary"
+      }
+    ],
+    "limitations": "攻防双方都可能干扰测量。数字只反映论文的靶场和权限设置，不能推断实际网络的处置效果。",
+    "impact": "授予防御方更大权限可能加快恢复，也会增加服务中断风险。",
+    "recommendation": "把独立测量系统与参评智能体隔离，同时记录机器控制权和业务可用性。"
+  },
+  {
+    "id": "primary-air-ai-hulud-repository-config",
+    "cveIds": [],
+    "title": "AI Hulud 活动向 GitHub 仓库写入恶意编码助手配置",
+    "summary": "AIR 记录到，12 月 7 日的 44 分钟内，39 个账号下的 345 个仓库被写入恶意配置。攻击者使用失窃的 GitHub 令牌，目标包括 Claude、Gemini 和 Cursor 的项目配置。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "供应链",
+      "智能体配置",
+      "凭据窃取"
+    ],
+    "entities": [
+      "GitHub",
+      "Claude",
+      "Gemini",
+      "Cursor",
+      "AI Hulud"
+    ],
+    "publishedAt": "2026-12-10",
+    "originalPublishedAt": "2026-12-10",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "air-security",
+    "sourceName": "AIR Research Lab",
+    "evidence": "primary",
+    "evidenceLabel": "AIR Research Lab 仓库调查与样本分析",
+    "references": [
+      {
+        "label": "AIR Research Lab 仓库调查与样本分析",
+        "url": "https://www.air.security/blog-posts/ai-hulud",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "攻击者已获得仓库写权限。开发者打开受污染的项目后，本机工具与信任策略还需允许相关任务运行。"
+    ],
+    "limitations": "原文标题和正文累计仓库数不一致，采用时段明确的写入记录。仓库数不能换算为失陷终端数。报告涉及个人分叉，未发现所列上游项目受影响。",
+    "impact": "恶意配置可能使本机运行窃密程序，危及开发凭据及其可访问的其他仓库。",
+    "recommendation": "把编码助手配置与工作流纳入代码审查。若发现可疑变更，先撤销相关令牌，再检查终端、仓库历史和授权范围。"
+  },
+  {
+    "id": "primary-microsoft-serdia-updater",
+    "cveIds": [],
+    "title": "微软在 SerDia 更新渠道投递窃密程序的事件中发现智能体活动迹象",
+    "summary": "微软报告，DEUTZ 发动机诊断软件 SerDia 的更新程序向数百家企业的一千多台设备投递恶意程序。微软结合脚本变更和任务记录，研判攻击者借助智能体框架完成了部分或全部操作。",
+    "kind": "incident",
+    "risk": "abuse",
+    "tags": [
+      "供应链",
+      "AI 辅助攻击",
+      "凭据窃取"
+    ],
+    "entities": [
+      "Microsoft",
+      "DEUTZ",
+      "SerDia",
+      "Field Effect"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": "2026-12-03",
+    "sourceId": "microsoft",
+    "sourceName": "Microsoft Security Blog",
+    "evidence": "primary",
+    "evidenceLabel": "微软威胁情报团队的 SerDia 调查",
+    "references": [
+      {
+        "label": "微软威胁情报团队的 SerDia 调查",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        "role": "primary"
+      },
+      {
+        "label": "Field Effect 早期样本调查",
+        "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "攻击者先取得对更新投递过程的控制，终端使用受影响的更新渠道。"
+    ],
+    "limitations": "Field Effect 于 12 月 4 日报告早期样本。微软后续给出智能体参与的研判，对具体框架归属把握较低。初始入侵方式、自动化程度和实际被盗凭据数量仍不确定。",
+    "impact": "恶意程序可收集浏览器、云服务凭据和 VPN 配置，已受影响的终端需要排查凭据与会话风险。",
+    "recommendation": "识别并隔离受影响设备，核查更新活动，按暴露范围撤销会话并轮换凭据。"
+  },
+  {
+    "id": "cve-2026-150126",
+    "externalId": "CVE-2026-150126",
+    "cveIds": [
+      "CVE-2026-150126"
+    ],
+    "title": "AWS Edge CV Portal 用户可能越权读写其他用例的 S3 对象",
+    "summary": "AWS 的视觉质检应用在访问 S3 时未充分校验目标存储桶。登录用户可能借门户的权限访问自己负责范围之外的对象。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "计算机视觉",
+      "访问控制",
+      "对象存储",
+      "CVE-2026-150126"
+    ],
+    "entities": [
+      "AWS Defect Detection Application",
+      "Edge CV Portal"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "cvePublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-216-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-216-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-3c8f-mqw5-xx6v",
+        "url": "https://github.com/awslabs/DefectDetectionApplication/security/advisories/GHSA-3c8f-mqw5-xx6v",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150126 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150126.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户已登录，门户角色对用例以外的目标存储桶有相应权限。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "AWS Defect Detection Application · Edge CV Portal",
+        "ecosystem": "application",
+        "affectedRange": "main 分支 d02a182b 之前",
+        "fixedVersion": "d02a182b",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/"
+      }
+    ],
+    "limitations": "实际范围取决于门户角色的 S3 权限。AWS 运营的门户于 10 月 14 日修复。本次核对的公告未披露在野利用。",
+    "impact": "其他用例的对象可能被读取或改写。",
+    "recommendation": "将主分支或派生版本更新至包含 d02a182b 的版本并重新部署，复查 S3 访问范围。"
+  },
+  {
+    "id": "cve-2026-150290",
+    "externalId": "CVE-2026-150290",
+    "cveIds": [
+      "CVE-2026-150290"
+    ],
+    "title": "AWS Edge CV Portal 可允许非成员启动模型编译和训练",
+    "summary": "视觉质检应用的编译处理程序依赖未经充分验证的请求数据，可能接受来自目标用例以外的已登录用户的作业请求。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "计算机视觉",
+      "访问控制",
+      "模型训练",
+      "CVE-2026-150290"
+    ],
+    "entities": [
+      "AWS Defect Detection Application",
+      "Edge CV Portal"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "cvePublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-216-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-216-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-c5j3-v9p6-23g2",
+        "url": "https://github.com/awslabs/DefectDetectionApplication/security/advisories/GHSA-c5j3-v9p6-23g2",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150290 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150290.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户已登录受影响的门户，能够提交模型作业请求。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "AWS Defect Detection Application · Edge CV Portal",
+        "ecosystem": "application",
+        "affectedRange": "main 分支 69b8cb32 之前",
+        "fixedVersion": "69b8cb32",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/"
+      }
+    ],
+    "limitations": "AWS 运营的门户于 10 月 18 日修复。未确认额外费用或模型数据泄露。本次核对的公告未披露在野利用。",
+    "impact": "未经授权的模型编译或训练作业可能占用其他用例所在 AWS 账号的资源。",
+    "recommendation": "更新到包含 69b8cb32 的版本并重新部署，核对作业记录和用例成员资格。"
+  },
+  {
+    "id": "cve-2026-150291",
+    "externalId": "CVE-2026-150291",
+    "cveIds": [
+      "CVE-2026-150291"
+    ],
+    "title": "AWS Edge CV Portal 未强制核验角色登记表时可被提升至管理员",
+    "summary": "视觉质检门户默认未强制核验角色登记表。登录用户可修改的身份属性可能被用于判定其管理员权限，影响门户内所有用例。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "计算机视觉",
+      "访问控制",
+      "权限提升",
+      "CVE-2026-150291"
+    ],
+    "entities": [
+      "AWS Defect Detection Application",
+      "Edge CV Portal"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "cvePublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-216-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-216-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-6x8v-hrvv-xgmf",
+        "url": "https://github.com/awslabs/DefectDetectionApplication/security/advisories/GHSA-6x8v-hrvv-xgmf",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150291 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150291.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "已登录用户的角色属性可写，门户未启用角色登记表强制校验。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "AWS Defect Detection Application · Edge CV Portal",
+        "ecosystem": "application",
+        "affectedRange": "未启用角色登记表强制校验的所有提交",
+        "fixedVersion": "d02a182b 或更新版本，填充并强制启用角色登记表后重新部署",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-216-aws/"
+      }
+    ],
+    "limitations": "权限限于门户。项目公告结构化字段列出 69b8cb32，但正文、AWS 公告和 CNA 均明确仅更新代码仍受影响。本次核对的公告未披露在野利用。",
+    "impact": "用户可能获得跨用例的门户管理权限，涉及其他 AWS 账号中的用例。",
+    "recommendation": "升级到包含 d02a182b 的版本，填充角色登记表，设置 PORTAL_REGISTRY_ENFORCED=true 并重新部署。核查现有管理员授权。"
   }
 ]

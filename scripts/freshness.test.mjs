@@ -117,7 +117,7 @@ test('11-21 保留真实攻击、目录旁路条件与内部评测边界',()=>{
  const get=id=>items.find(i=>i.id===id);
  const added=items.filter(i=>i.reviewedAt==='2026-11-21');
  assert.equal(added.length,3);
- assert.equal(makeBriefing(items,'2026-11-20','daily').total,4);
+ assert.equal(makeBriefing(items,'2026-11-20','daily').total,5);
  assert.equal(makeBriefing(items,'2026-11-21','daily').total,1);
  const together=get('primary-together-ai-prompt-sample-leak');
  assert.equal(together.originalPublishedAt,'2026-11-21');
@@ -270,7 +270,7 @@ test('11-14 保留实际攻击、研究链与两个独立修复的边界',()=>{
 });
 test('审核日期独立于新闻日期，补录历史事件不会成为今日新闻',()=>{
  assert.equal(meta.updatedAt,read('content/review.json').reviewedAt);
- const latest=filterItems(items)[0];
+ const latest=filterItems(items).find(i=>i.reviewedAt==='2026-12-13');
  assert.equal(latest.id,'cve-2026-150263');
  assert.equal(latest.originalPublishedAt,'2026-12-11');
  assert.equal(latest.cvePublishedAt,'2026-12-12');
@@ -280,16 +280,16 @@ test('审核日期独立于新闻日期，补录历史事件不会成为今日�
  const iis=items.find(i=>i.id==='cve-2026-142748');
  assert.equal(iis.originalPublishedAt,'2026-12-08');
  assert.equal(iis.cvePublishedAt,'2026-12-09');
- assert.equal(iis.sourceUpdatedAt,'2026-12-12');
+ assert.equal(iis.sourceUpdatedAt,'2026-12-14');
  assert.equal(iis.riskAssessment.activity,'confirmed_exploitation');
  assert.equal(iis.riskAssessment.score,92);
  assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-06','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-08','daily').total,7);
  assert.equal(makeBriefing(items,'2026-12-09','daily').total,8);
- assert.equal(makeBriefing(items,'2026-12-10','daily').total,6);
- assert.equal(makeBriefing(items,'2026-12-11','daily').total,1);
- assert.equal(makeBriefing(items,'2026-12-12','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-12-10','daily').total,7);
+ assert.equal(makeBriefing(items,'2026-12-11','daily').total,2);
+ assert.equal(makeBriefing(items,'2026-12-12','daily').total,1);
  assert.equal(makeBriefing(items,'2026-12-13','daily').total,0);
  const f5=items.find(item=>item.id==='cve-2026-144435');
  assert.equal(f5.originalPublishedAt,'2026-12-09');
@@ -437,4 +437,24 @@ test('11-11 核验保留旧公告日期、上海 CVE 日期和未完成的外传
  const reviewed=items.filter(i=>i.reviewedAt==='2026-11-11');
  assert.equal(reviewed.length,8);
  assert.ok(reviewed.every(i=>i.riskAssessment.reviewed===false&&!i.riskAssessment.stale));
+});
+
+test('12-14 至 15 日补核按原文日期归档，区分配置要求、真实投递和靶场实验',()=>{
+ const reviewed=items.filter(i=>i.reviewedAt==='2026-12-15');
+ assert.equal(reviewed.length,13);
+ const get=id=>reviewed.find(i=>i.id===id);
+ assert.equal(makeBriefing(items,'2026-12-14','daily').total,0);
+ assert.equal(makeBriefing(items,'2026-12-15','daily').total,4);
+ assert.equal(get('cve-2026-115487').originalPublishedAt,'2026-10-12');
+ assert.equal(get('cve-2026-115487').cvePublishedAt,'2026-12-14');
+ assert.match(get('cve-2026-150291').recommendation,/PORTAL_REGISTRY_ENFORCED=true/);
+ assert.equal(get('cve-2026-151186').affectedPackages[0].fixedVersion,'12.11.0');
+ assert.match(get('cve-2026-142748').impact,/蜜罐/);
+ const serdia=get('primary-microsoft-serdia-updater');
+ assert.equal(serdia.occurredAt,'2026-12-03');
+ assert.equal(serdia.riskAssessment.dimensions.F,null);
+ assert.equal(serdia.riskAssessment.score,null);
+ assert.equal(get('primary-air-ai-hulud-repository-config').riskAssessment.activity,'in_the_wild');
+ assert.equal(get('research-arxiv-swarm-containment').riskAssessment.status,'not_applicable');
+ assert.ok(reviewed.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
 });

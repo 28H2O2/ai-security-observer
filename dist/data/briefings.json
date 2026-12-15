@@ -1,15 +1,69 @@
 {
   "meta": {
-    "updatedAt": "2026-12-13",
+    "updatedAt": "2026-12-15",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "total": 4,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-microsoft-serdia-updater"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-150126",
+            "cve-2026-150290",
+            "cve-2026-150291"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-arxiv-swarm-containment"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-12-11",
       "end": "2026-12-11",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -26,7 +80,9 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-arxiv-visual-semantic-injection"
+          ]
         }
       ]
     },
@@ -34,12 +90,13 @@
       "mode": "daily",
       "start": "2026-12-10",
       "end": "2026-12-10",
-      "total": 6,
+      "total": 7,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-air-ai-hulud-repository-config",
             "primary-group-ib-financial-agent-intrusion",
             "primary-jpcert-ai-resource-hijacking",
             "primary-maryland-beacon-cyber-incident"
@@ -132,7 +189,7 @@
       "mode": "daily",
       "start": "2026-12-07",
       "end": "2026-12-07",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -144,7 +201,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-151061"
+          ]
         },
         {
           "kind": "research",
@@ -356,6 +415,32 @@
     },
     {
       "mode": "daily",
+      "start": "2026-11-29",
+      "end": "2026-11-29",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-151506",
+            "cve-2026-151508"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-11-28",
       "end": "2026-11-28",
       "total": 2,
@@ -540,7 +625,7 @@
       "mode": "daily",
       "start": "2026-11-20",
       "end": "2026-11-20",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -554,7 +639,8 @@
           "label": "漏洞公告",
           "itemIds": [
             "cve-2026-130901",
-            "cve-2026-145602"
+            "cve-2026-145602",
+            "cve-2026-151186"
           ]
         },
         {
@@ -1300,6 +1386,31 @@
             "primary-badengram-memory-backdoor",
             "primary-visual-studio-ssms-copilot-rce"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-10-12",
+      "end": "2026-10-12",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-115487"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },
@@ -2594,14 +2705,44 @@
   "weekly": [
     {
       "mode": "weekly",
-      "start": "2026-12-07",
-      "end": "2026-12-13",
-      "total": 24,
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-microsoft-serdia-updater"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-150126",
+            "cve-2026-150290",
+            "cve-2026-150291"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "total": 28,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-air-ai-hulud-repository-config",
             "primary-group-ib-financial-agent-intrusion",
             "primary-jpcert-ai-resource-hijacking",
             "primary-maryland-beacon-cyber-incident",
@@ -2623,13 +2764,16 @@
             "cve-2026-149781",
             "advisory-ossf-weex-mcp-malware",
             "advisory-xint-gvisor-sandbox-escape",
-            "cve-2026-142748"
+            "cve-2026-142748",
+            "cve-2026-151061"
           ]
         },
         {
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-swarm-containment",
+            "research-arxiv-visual-semantic-injection",
             "research-arxiv-agentic-fault-analysis-key-recovery",
             "research-arxiv-malicious-mcp-package-scanner-evaluation",
             "research-crowdstrike-openclaw-external-content-controls",
@@ -2695,7 +2839,7 @@
       "mode": "weekly",
       "start": "2026-11-23",
       "end": "2026-11-29",
-      "total": 11,
+      "total": 13,
       "sections": [
         {
           "kind": "incident",
@@ -2709,6 +2853,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-151506",
+            "cve-2026-151508",
             "cve-2026-145356",
             "cve-2026-145358",
             "cve-2026-136267",
@@ -2732,7 +2878,7 @@
       "mode": "weekly",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "total": 18,
+      "total": 19,
       "sections": [
         {
           "kind": "incident",
@@ -2752,6 +2898,7 @@
           "itemIds": [
             "cve-2026-130901",
             "cve-2026-145602",
+            "cve-2026-151186",
             "cve-2026-133195",
             "advisory-mcp-git-merge-include-execution",
             "cve-2026-130638",
@@ -2932,7 +3079,7 @@
       "mode": "weekly",
       "start": "2026-10-12",
       "end": "2026-10-18",
-      "total": 6,
+      "total": 7,
       "sections": [
         {
           "kind": "incident",
@@ -2946,7 +3093,8 @@
           "label": "漏洞公告",
           "itemIds": [
             "cve-2026-111770",
-            "primary-aws-sagemaker-git-log-secrets"
+            "primary-aws-sagemaker-git-log-secrets",
+            "cve-2026-115487"
           ]
         },
         {
