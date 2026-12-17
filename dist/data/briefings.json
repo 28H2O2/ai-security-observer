@@ -1,20 +1,53 @@
 {
   "meta": {
-    "updatedAt": "2026-12-15",
+    "updatedAt": "2026-12-17",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "total": 4,
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-kaspersky-pickle-models"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-115499",
+            "cve-2026-135413"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-cert-pl-kosa-csirt",
+            "research-openai-nginx-http2-evaluation"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-15",
+      "end": "2026-12-15",
+      "total": 8,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-anthropic-gtg-23003-recruitment",
+            "primary-jfrog-agent-takeout",
             "primary-microsoft-serdia-updater"
           ]
         },
@@ -22,6 +55,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-135219",
             "cve-2026-150126",
             "cve-2026-150290",
             "cve-2026-150291"
@@ -30,7 +64,34 @@
         {
           "kind": "research",
           "label": "研究披露",
+          "itemIds": [
+            "research-arxiv-routeleak"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-14",
+      "end": "2026-12-14",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
           "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-arxiv-coding-agent-guard-effects"
+          ]
         }
       ]
     },
@@ -122,7 +183,7 @@
       "mode": "daily",
       "start": "2026-12-09",
       "end": "2026-12-09",
-      "total": 8,
+      "total": 9,
       "sections": [
         {
           "kind": "incident",
@@ -140,7 +201,8 @@
             "cve-2026-144435",
             "cve-2026-148141",
             "cve-2026-148142",
-            "cve-2026-149781"
+            "cve-2026-149781",
+            "cve-2026-152929"
           ]
         },
         {
@@ -826,7 +888,7 @@
       "mode": "daily",
       "start": "2026-11-11",
       "end": "2026-11-11",
-      "total": 5,
+      "total": 6,
       "sections": [
         {
           "kind": "incident",
@@ -840,7 +902,8 @@
             "advisory-mcp-git-repository-config-execution",
             "cve-2026-100307",
             "cve-2026-125926",
-            "cve-2026-134827"
+            "cve-2026-134827",
+            "cve-2026-150479"
           ]
         },
         {
@@ -904,6 +967,31 @@
           "itemIds": [
             "research-deepmind-adaptive-injection-swarms"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-11-07",
+      "end": "2026-11-07",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-150482"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },
@@ -1447,7 +1535,7 @@
       "mode": "daily",
       "start": "2026-10-08",
       "end": "2026-10-08",
-      "total": 6,
+      "total": 9,
       "sections": [
         {
           "kind": "incident",
@@ -1461,7 +1549,11 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-150480",
+            "cve-2026-150481",
+            "cve-2026-150483"
+          ]
         },
         {
           "kind": "research",
@@ -1478,7 +1570,7 @@
       "mode": "daily",
       "start": "2026-10-07",
       "end": "2026-10-07",
-      "total": 3,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -1491,7 +1583,9 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "advisory-agent-router-mcp-session-subject"
+            "advisory-agent-router-mcp-session-subject",
+            "cve-2026-150478",
+            "cve-2026-150484"
           ]
         },
         {
@@ -1613,7 +1707,7 @@
       "mode": "daily",
       "start": "2026-09-30",
       "end": "2026-09-30",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -1623,7 +1717,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-154174"
+          ]
         },
         {
           "kind": "research",
@@ -1638,7 +1734,7 @@
       "mode": "daily",
       "start": "2026-09-29",
       "end": "2026-09-29",
-      "total": 2,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -1649,7 +1745,9 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-105697"
+            "cve-2026-105697",
+            "cve-2026-150476",
+            "cve-2026-150477"
           ]
         },
         {
@@ -2067,6 +2165,31 @@
           "itemIds": [
             "primary-encrypted-reasoning-replay"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-08-14",
+      "end": "2026-08-14",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-152905"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },
@@ -2707,12 +2830,15 @@
       "mode": "weekly",
       "start": "2026-12-14",
       "end": "2026-12-20",
-      "total": 4,
+      "total": 14,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-kaspersky-pickle-models",
+            "primary-anthropic-gtg-23003-recruitment",
+            "primary-jfrog-agent-takeout",
             "primary-microsoft-serdia-updater"
           ]
         },
@@ -2720,6 +2846,9 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-115499",
+            "cve-2026-135413",
+            "cve-2026-135219",
             "cve-2026-150126",
             "cve-2026-150290",
             "cve-2026-150291"
@@ -2728,7 +2857,12 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-cert-pl-kosa-csirt",
+            "research-openai-nginx-http2-evaluation",
+            "research-arxiv-routeleak",
+            "research-arxiv-coding-agent-guard-effects"
+          ]
         }
       ]
     },
@@ -2736,7 +2870,7 @@
       "mode": "weekly",
       "start": "2026-12-07",
       "end": "2026-12-13",
-      "total": 28,
+      "total": 29,
       "sections": [
         {
           "kind": "incident",
@@ -2762,6 +2896,7 @@
             "cve-2026-148141",
             "cve-2026-148142",
             "cve-2026-149781",
+            "cve-2026-152929",
             "advisory-ossf-weex-mcp-malware",
             "advisory-xint-gvisor-sandbox-escape",
             "cve-2026-142748",
@@ -2923,7 +3058,7 @@
       "mode": "weekly",
       "start": "2026-11-09",
       "end": "2026-11-15",
-      "total": 18,
+      "total": 19,
       "sections": [
         {
           "kind": "incident",
@@ -2946,6 +3081,7 @@
             "cve-2026-100307",
             "cve-2026-125926",
             "cve-2026-134827",
+            "cve-2026-150479",
             "cve-2026-124848",
             "cve-2026-125271"
           ]
@@ -2967,7 +3103,7 @@
       "mode": "weekly",
       "start": "2026-11-02",
       "end": "2026-11-08",
-      "total": 11,
+      "total": 12,
       "sections": [
         {
           "kind": "incident",
@@ -2981,6 +3117,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-150482",
             "advisory-surrealdb-mcp-statement-injection",
             "cve-2026-121458",
             "cve-2026-116635",
@@ -3112,7 +3249,7 @@
       "mode": "weekly",
       "start": "2026-10-05",
       "end": "2026-10-11",
-      "total": 18,
+      "total": 23,
       "sections": [
         {
           "kind": "incident",
@@ -3135,7 +3272,12 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-150480",
+            "cve-2026-150481",
+            "cve-2026-150483",
             "advisory-agent-router-mcp-session-subject",
+            "cve-2026-150478",
+            "cve-2026-150484",
             "primary-aws-agentcore-import-injection",
             "cve-2026-106119"
           ]
@@ -3156,7 +3298,7 @@
       "mode": "weekly",
       "start": "2026-09-28",
       "end": "2026-10-04",
-      "total": 7,
+      "total": 10,
       "sections": [
         {
           "kind": "incident",
@@ -3171,7 +3313,10 @@
             "cve-2026-104850",
             "cve-2026-59951",
             "primary-aws-security-agent-mcp-diff-args",
-            "cve-2026-105697"
+            "cve-2026-154174",
+            "cve-2026-105697",
+            "cve-2026-150476",
+            "cve-2026-150477"
           ]
         },
         {
@@ -3361,7 +3506,7 @@
       "mode": "weekly",
       "start": "2026-08-10",
       "end": "2026-08-16",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -3374,6 +3519,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-152905",
             "cve-2026-95858"
           ]
         },

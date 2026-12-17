@@ -750,5 +750,44 @@
     "status": "reference",
     "checkedAt": "2026-12-15",
     "notes": "核对 AI Hulud 的仓库写入记录与样本分析。"
+  },
+  {
+    "id": "jfrog",
+    "name": "JFrog Security Research",
+    "shortName": "JFrog",
+    "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+    "endpoint": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+    "method": "manual",
+    "category": "research",
+    "description": "分析模型仓库与软件供应链中的恶意内容。",
+    "status": "reference",
+    "checkedAt": "2026-12-17",
+    "notes": "核对 Agent Takeout 的模板、样本分析和沙箱演示。"
+  },
+  {
+    "id": "kaspersky",
+    "name": "Kaspersky Threat Research",
+    "shortName": "Kaspersky",
+    "url": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-malicious-ai-models-on-hugging-face-getting-remote-access-to-victims-devices",
+    "endpoint": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-malicious-ai-models-on-hugging-face-getting-remote-access-to-victims-devices",
+    "method": "manual",
+    "category": "research",
+    "description": "跟踪恶意模型文件与加载过程中的代码执行风险。",
+    "status": "reference",
+    "checkedAt": "2026-12-17",
+    "notes": "核对模型样本调查与恶意 pickle 文件统计口径。"
+  },
+  {
+    "id": "cert-pl",
+    "name": "CERT Polska",
+    "shortName": "CERT Polska",
+    "url": "https://cert.pl/en/posts/2026/12/csirt-bughunting/",
+    "endpoint": "https://cert.pl/en/posts/2026/12/csirt-bughunting/",
+    "method": "manual",
+    "category": "research",
+    "description": "跟踪波兰 CERT 发布的安全研究与漏洞协调披露。",
+    "status": "reference",
+    "checkedAt": "2026-12-17",
+    "notes": "核对五个项目的 AI 辅助审计方法与编号清单。"
   }
 ]

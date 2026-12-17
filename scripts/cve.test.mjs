@@ -15,9 +15,9 @@ const audit=read('research/cve-verification-2026-10-23.json');
 const imported=items.filter(item=>item.sourceId==='cve'&&audit.records.some(r=>r.cveId===item.externalId));
 
 test('8条公告与已核验资料对应，保留项目日期、版本和来源，不混入真实事件',()=>{
- assert.equal(items.length,223);assert.equal(imported.length,8);
- assert.equal(items.filter(item=>item.evidence==='primary').length,214);
- assert.equal(items.filter(item=>item.kind==='incident').length,60);
+ assert.equal(items.length,245);assert.equal(imported.length,8);
+ assert.equal(items.filter(item=>item.evidence==='primary').length,236);
+ assert.equal(items.filter(item=>item.kind==='incident').length,63);
  for(const item of imported){
   const evidence=audit.records.find(record=>record.cveId===item.externalId);
   assert.ok(evidence,item.id);assert.equal(item.kind,'advisory');
@@ -34,16 +34,16 @@ test('8条公告与已核验资料对应，保留项目日期、版本和来源�
 
 test('CVE筛选涵盖既有资料，支持编号、包名、来源、时间与已读组合',()=>{
  const all=filterItems(items,{topic:'cve'});
- assert.equal(all.length,91);assert.equal(meta.cveRecords,91);
+ assert.equal(all.length,107);assert.equal(meta.cveRecords,107);
  assert.ok(all.some(item=>item.externalId==='AISID-2026-0014'));
- assert.equal(filterItems(items,{topic:'cve',source:'cve'}).length,27);
+ assert.equal(filterItems(items,{topic:'cve',source:'cve'}).length,28);
  const recent=filterItems(items,{topic:'cve',source:'cve',period:'30'},new Set(),meta.updatedAt);
- assert.equal(recent.length,7);
+ assert.equal(recent.length,8);
  assert.ok(!recent.some(item=>item.id==='cve-2026-134827'));
- assert.deepEqual(filterItems(items,{topic:'cve',source:'cve',period:'7'},new Set(),meta.updatedAt).map(item=>item.id),['cve-2026-150263','cve-2026-142748']);
+ assert.deepEqual(filterItems(items,{topic:'cve',source:'cve',period:'7'},new Set(),meta.updatedAt).map(item=>item.id),['cve-2026-115499','cve-2026-150263']);
  assert.equal(filterItems(items,{topic:'cve',q:'cve-2026-111767'})[0].id,'cve-2026-111767');
  assert.equal(filterItems(items,{q:'@modelcontextprotocol/client'})[0].id,'cve-2026-104850');
- assert.equal(filterItems(items,{source:'cve',unread:true},new Set([imported[0].id])).length,26);
+ assert.equal(filterItems(items,{source:'cve',unread:true},new Set([imported[0].id])).length,27);
  const probe={...imported[0],title:'一般产品公告',summary:'普通描述',tags:[],entities:[],externalId:null,cveIds:[],affectedPackages:[]};
  assert.equal(filterItems([probe],{topic:'cve'}).length,0);
  probe.cveIds=['CVE-2026-111767'];
@@ -51,11 +51,11 @@ test('CVE筛选涵盖既有资料，支持编号、包名、来源、时间与�
  assert.equal(filterItems([{...probe,cveIds:[],affectedPackages:[{name:'exact-package-name',ecosystem:'pip'}]}],{q:'exact-package-name'}).length,1);
 });
 
-test('CVE来源可在关系图中检索、选中，并关联27条情报',()=>{
+test('CVE来源可在关系图中检索、选中，并关联28条情报',()=>{
  const view=sourceCatalogView(read('content/sources.json'),{q:'CVE',source:'cve'});
  assert.equal(view.selected.id,'cve');assert.equal(view.selected.category,'database');
  assert.ok(view.groups.find(group=>group.id==='database').sources.some(source=>source.id==='cve'));
- assert.equal(items.filter(item=>item.sourceId===view.selected.id).length,27);
+ assert.equal(items.filter(item=>item.sourceId===view.selected.id).length,28);
 });
 
 test('构建拒绝重复CVE公告，已有真实利用事件可以单独记录',()=>{

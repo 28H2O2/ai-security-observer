@@ -4230,8 +4230,8 @@
   },
   {
     "id": "primary-pipedream-connector-credentials-compromise",
-    "title": "Pipedream 工作区失陷，Perplexity 停用受影响的连接器",
-    "summary": "Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。",
+    "title": "Pipedream 工作区失陷，Perplexity 曾停用受影响的连接器",
+    "summary": "Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，曾停用 Pipedream 提供的连接器并通知受影响客户。",
     "kind": "incident",
     "risk": "attack",
     "tags": [
@@ -4246,7 +4246,7 @@
     ],
     "publishedAt": "2026-12-04",
     "originalPublishedAt": "2026-12-04",
-    "reviewedAt": "2026-12-06",
+    "reviewedAt": "2026-12-16",
     "occurredAt": "2026-12-03",
     "sourceId": "pipedream",
     "sourceName": "Pipedream Status",
@@ -4270,9 +4270,9 @@
         "role": "primary"
       }
     ],
-    "sourceUpdatedAt": "2026-12-11",
-    "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。",
-    "impact": "部分静态凭据已外泄并被滥用。北京时间 12 月 11 日 06:27，Pipedream 确认 Connect 已恢复，少量集成仍不可用或需要重新配置，Workflows 后续安排待公布。Perplexity 的 Slack 集成已恢复，单独的 Pipedream 连接器事故仍处于监控状态。",
+    "sourceUpdatedAt": "2026-12-15",
+    "limitations": "Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。连接器结案通报没有逐项说明恢复范围，也不能据此确认 Pipedream Workflows 已恢复。",
+    "impact": "部分静态凭据已外泄并被滥用。Pipedream 于北京时间 12 月 11 日确认 Connect 恢复，少量集成仍需处理。Perplexity 的 Slack 集成已恢复，第三方连接器事故也在 12 月 15 日 10:59 标为已解决。",
     "recommendation": "轮换通过受影响连接器接入的静态 API 密钥，并检查相关第三方调用日志。使用 Connect API 客户端密钥的用户应按 Pipedream 通报轮换密钥。"
   },
   {
@@ -5865,7 +5865,7 @@
     ]
   },
   {
-    "reviewedAt": "2026-12-12",
+    "reviewedAt": "2026-12-16",
     "occurredAt": null,
     "cveIds": [],
     "evidence": "primary",
@@ -5905,10 +5905,11 @@
       }
     ],
     "limitations": "州政府未公开入侵起点、AI 的具体作用或数据外传情况。门户是州方为保护系统而暂时关闭，尚无预计恢复时间。收录范围仅为马里兰州，其他州的事件与本案之间的技术关联未核实。",
-    "impact": "门户关闭暂停了新申请和每周资格确认。州劳工部称，约 90% 的现有申请人在下线前已递交当周所需材料，可在当周收到福利。",
+    "impact": "州劳工部 12 月 15 日确认，约 90% 的现有申请人在停机前递交了材料，已收到停机首周的福利。新申请和每周资格确认仍暂停，州方正在准备替代渠道。",
     "recommendation": "通过马里兰州劳工部官方事故问答查询恢复进度、补交申请及资格确认安排。",
     "publishedAt": "2026-12-10",
-    "sourceName": "Maryland Governor’s Office"
+    "sourceName": "Maryland Governor’s Office",
+    "sourceUpdatedAt": "2026-12-15"
   },
   {
     "reviewedAt": "2026-12-12",
@@ -7301,5 +7302,1284 @@
     "limitations": "权限限于门户。项目公告结构化字段列出 69b8cb32，但正文、AWS 公告和 CNA 均明确仅更新代码仍受影响。本次核对的公告未披露在野利用。",
     "impact": "用户可能获得跨用例的门户管理权限，涉及其他 AWS 账号中的用例。",
     "recommendation": "升级到包含 d02a182b 的版本，填充角色登记表，设置 PORTAL_REGISTRY_ENFORCED=true 并重新部署。核查现有管理员授权。"
+  },
+  {
+    "id": "cve-2026-150476",
+    "externalId": "CVE-2026-150476",
+    "cveIds": [
+      "CVE-2026-150476"
+    ],
+    "title": "Loom for AWS 域管理员可改动全站模型与网络设置",
+    "summary": "权限校验没有区分域内配置与整套部署的设置。普通登录用户也可能看到 VPC 配置详情。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "跨域配置",
+      "CVE-2026-150476"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-09-29",
+    "originalPublishedAt": "2026-09-29",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-hj5x-2wr7-hqr7",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-hj5x-2wr7-hqr7",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.7.3 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.7.3",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150476 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150476.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "修改全局配置须登录并属于域管理员组。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.7.3",
+        "fixedVersion": "1.7.3",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.7.3 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "其他域使用的模型代理、可用模型、注册表和网络配置可能被改动。",
+    "recommendation": "升级到 1.10.3 或更高版本。核对全局配置变更记录，检查各域管理员的权限。"
+  },
+  {
+    "id": "cve-2026-150477",
+    "externalId": "CVE-2026-150477",
+    "cveIds": [
+      "CVE-2026-150477"
+    ],
+    "title": "Loom for AWS 用户可能代替他人决定工具调用审批",
+    "summary": "Loom 只检查调用权限，未核对待审批请求的归属。其他用户可批准或拒绝请求，审批记录会显示实际决定人。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "审批归属",
+      "CVE-2026-150477"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-09-29",
+    "originalPublishedAt": "2026-09-29",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-c3wp-8mqx-v4q4",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-c3wp-8mqx-v4q4",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.7.4 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.7.4",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150477 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150477.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "需有调用权限，并从 Loom 以外获得另一用户的待审批请求标识。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.7.4",
+        "fixedVersion": "1.7.4",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.7.4 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "原本应由请求所有者确认的工具操作可能被放行或阻止。",
+    "recommendation": "升级到 1.10.3 或更高版本。比对请求所有者和审批人，复查异常放行的工具操作。"
+  },
+  {
+    "id": "cve-2026-150478",
+    "externalId": "CVE-2026-150478",
+    "cveIds": [
+      "CVE-2026-150478"
+    ],
+    "title": "Loom for AWS 用户可能读到其他组的智能体会话与日志",
+    "summary": "部分查询未核对资源组和会话归属。返回内容可包括提示词、模型答复和工具输出。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "会话泄露",
+      "CVE-2026-150478"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-10-07",
+    "originalPublishedAt": "2026-10-07",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-9pcq-v52p-fg7m",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-9pcq-v52p-fg7m",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.8.5 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.8.5",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150478 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150478.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "登录用户需掌握其他组的会话或智能体标识。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.8.5",
+        "fixedVersion": "1.8.5",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.8.5 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "其他组的对话、运行日志和追踪记录可能外泄，公告仅确认读取能力。",
+    "recommendation": "升级到 1.10.3 或更高版本。多组部署应轮换曾写入相关记录的凭据。1.8.5 和 1.8.6 仍有无组标签智能体调用问题，1.9.0 才修复该问题。"
+  },
+  {
+    "id": "cve-2026-150479",
+    "externalId": "CVE-2026-150479",
+    "cveIds": [
+      "CVE-2026-150479"
+    ],
+    "title": "Loom for AWS 代理地址未校验，可能泄露 LiteLLM 管理密钥",
+    "summary": "Loom 可能把管理密钥随请求发往未经验证的地址，也可能向内网发出请求。问题出在 Loom 的代理连接处理。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "服务端请求伪造",
+      "CVE-2026-150479"
+    ],
+    "entities": [
+      "Loom for AWS",
+      "LiteLLM"
+    ],
+    "publishedAt": "2026-11-11",
+    "originalPublishedAt": "2026-11-11",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-wxp2-5v7c-qrf3",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-wxp2-5v7c-qrf3",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.10.3 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.10.3",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150479 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150479.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "须有超级管理员权限，1.7.3 以前域管理员也可能触发。密钥泄露还要求曾通过 Loom 设置页保存密钥。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.10.3",
+        "fixedVersion": "1.10.3",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.10.3 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "原本只写的代理管理密钥可能外泄，代理管理权限面临滥用。",
+    "recommendation": "升级到 1.10.3 或更高版本。确认两处已保存的地址均指向自有代理，并轮换 LiteLLM 代理管理密钥。"
+  },
+  {
+    "id": "cve-2026-150480",
+    "externalId": "CVE-2026-150480",
+    "cveIds": [
+      "CVE-2026-150480"
+    ],
+    "title": "Loom for AWS 智能体可越权绑定其他组资源或使用其授权凭据",
+    "summary": "配置、调用和注册表操作未核对所引用资源的组别。用户可能挂接其他组的工具服务器、远程智能体、记忆库或代码解释器角色。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "资源绑定",
+      "CVE-2026-150480"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-10-08",
+    "originalPublishedAt": "2026-10-08",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-gv89-hjw4-r9r8",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-gv89-hjw4-r9r8",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.9.0 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.9.0",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150480 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150480.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户已登录，拥有本组对应的智能体写入、调用或注册表写入权限，并能指定其他组资源。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.9.0",
+        "fixedVersion": "1.9.0",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.9.0 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "用户可篡改其他组的注册记录，或借其授权凭据获取机器间访问令牌。",
+    "recommendation": "升级到 1.10.3 或更高版本。排查并解除越权绑定，清理相关凭据提供程序，轮换受影响服务器的 OAuth 客户端密钥。"
+  },
+  {
+    "id": "cve-2026-150481",
+    "externalId": "CVE-2026-150481",
+    "cveIds": [
+      "CVE-2026-150481"
+    ],
+    "title": "Loom for AWS Google ADK 智能体可能跳过工具审批",
+    "summary": "Loom 对 Strands 智能体执行了人工审批策略，却未对 Google ADK 智能体执行同一策略。智能体读取外部内容后可能直接调用受限工具。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "工具审批",
+      "CVE-2026-150481"
+    ],
+    "entities": [
+      "Loom for AWS",
+      "Google ADK",
+      "Strands"
+    ],
+    "publishedAt": "2026-10-08",
+    "originalPublishedAt": "2026-10-08",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-pwhp-8c96-9734",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-pwhp-8c96-9734",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.9.0 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.9.0",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150481 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150481.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "Google ADK 智能体配置了须审批的工具，并在调用中读取了外部可控的文档或工具输出。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": ">= 1.7.0, < 1.9.0",
+        "fixedVersion": "1.9.0",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 1.7.0 至 1.8.6。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "本应等待用户确认的工具可按已有权限执行，具体后果取决于所接工具。",
+    "recommendation": "升级到 1.10.6 或更高版本。重新部署 Google ADK 智能体以及其他使用审批策略的智能体，验证受限工具会等待确认。"
+  },
+  {
+    "id": "cve-2026-150482",
+    "externalId": "CVE-2026-150482",
+    "cveIds": [
+      "CVE-2026-150482"
+    ],
+    "title": "Loom for AWS 组管理员可能覆盖或永久删除其他组的密钥",
+    "summary": "组管理员修改本组资源时，Loom 未充分限制资源归属及密钥操作。其他组目录中也可能出现未经该组添加的工具服务器。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "密钥管理",
+      "CVE-2026-150482"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-11-07",
+    "originalPublishedAt": "2026-11-07",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-wq7x-8vhx-r6j6",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-wq7x-8vhx-r6j6",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.10.1 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.10.1",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150482 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150482.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "须以组管理员身份登录，部署中存在其他资源组。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.10.1",
+        "fixedVersion": "1.10.1",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.10.1 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "其他组的资源归属可能改变，密钥被替换或删除后相关服务可能中断。",
+    "recommendation": "升级到 1.10.3 或更高版本。复查资源归属和目录，移除未经授权的工具服务器。检查 CloudTrail 删除记录，重建丢失的密钥并轮换可能被改写的凭据。"
+  },
+  {
+    "id": "cve-2026-150483",
+    "externalId": "CVE-2026-150483",
+    "cveIds": [
+      "CVE-2026-150483"
+    ],
+    "title": "Loom for AWS 智能体部署时可借用其他组的 IAM 执行角色",
+    "summary": "部署时未检查执行角色所属的资源组。具备智能体写入权限的用户可以让智能体以其他组的角色运行。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "执行角色",
+      "CVE-2026-150483"
+    ],
+    "entities": [
+      "Loom for AWS",
+      "AWS IAM"
+    ],
+    "publishedAt": "2026-10-08",
+    "originalPublishedAt": "2026-10-08",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-2622-2ww6-wrmx",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-2622-2ww6-wrmx",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.9.0 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.9.0",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150483 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150483.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "已登录用户有智能体写入权限，能在部署时指定其他组的执行角色。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.9.0",
+        "fixedVersion": "1.9.0",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.9.0 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "智能体可以使用其他组的模型并写入其记忆库。单凭此问题不能读取该组密钥或记忆，也不能修改 IAM 策略。",
+    "recommendation": "升级到 1.10.3 或更高版本。新校验仅在部署时生效。核查现有角色，重新部署或移除绑定错误的智能体，检查相关记忆库的异常写入。"
+  },
+  {
+    "id": "cve-2026-150484",
+    "externalId": "CVE-2026-150484",
+    "cveIds": [
+      "CVE-2026-150484"
+    ],
+    "title": "Loom for AWS WebSocket 未校验调用权限，用户可能跨组调用智能体",
+    "summary": "WebSocket 连接未检查会话、调用权限或资源组。未登录者能判断智能体标识是否存在，实际调用还要通过运行时授权。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "智能体",
+      "调用授权",
+      "CVE-2026-150484"
+    ],
+    "entities": [
+      "Loom for AWS"
+    ],
+    "publishedAt": "2026-10-07",
+    "originalPublishedAt": "2026-10-07",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-218-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-218-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "维护者公告 GHSA-jrv6-fcm8-jxg9",
+        "url": "https://github.com/awslabs/loom/security/advisories/GHSA-jrv6-fcm8-jxg9",
+        "role": "primary"
+      },
+      {
+        "label": "Loom v1.8.4 发布说明",
+        "url": "https://github.com/awslabs/loom/releases/tag/v1.8.4",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-150484 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/150xxx/CVE-2026-150484.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "越权调用需要登录，且智能体的运行时授权器接受调用者自己的令牌。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Loom for AWS",
+        "ecosystem": "application",
+        "affectedRange": "< 1.8.4",
+        "fixedVersion": "1.8.4",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-218-aws/"
+      }
+    ],
+    "limitations": "影响客户自行部署的 Loom 早于 1.8.4 的版本。AWS 未披露在野利用或受影响实例数量。",
+    "impact": "用户可能调用未获授权的智能体及其工具。此路径不会附带 Loom 保存的凭据。",
+    "recommendation": "升级到 1.10.3 或更高版本。核对跨组调用日志。升级前可在负载均衡器暂时关闭智能体调用的 WebSocket 路由。"
+  },
+  {
+    "id": "cve-2026-135413",
+    "externalId": "CVE-2026-135413",
+    "cveIds": [
+      "CVE-2026-135413"
+    ],
+    "title": "Okta MCP 日志查询可能让模型误执行外部指令",
+    "summary": "管理员通过 MCP 查询系统日志时，模型可能把日志字段中的不可信文本当作指令。若客户端不支持协议层交互确认，部分使用默认确认机制的写操作可能直接执行。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "间接提示注入",
+      "系统日志",
+      "CVE-2026-135413"
+    ],
+    "entities": [
+      "Okta",
+      "okta-mcp-server"
+    ],
+    "publishedAt": "2026-12-16",
+    "originalPublishedAt": "2026-12-16",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "Okta 维护者公告 GHSA-rch5-54mr-vxjv",
+    "references": [
+      {
+        "label": "Okta 维护者公告 GHSA-rch5-54mr-vxjv",
+        "url": "https://github.com/okta/okta-mcp-server/security/advisories/GHSA-rch5-54mr-vxjv",
+        "role": "primary"
+      },
+      {
+        "label": "Okta 安全公告 CVE-2026-135413",
+        "url": "https://trust.okta.com/security-advisories/indirect-prompt-injection-via-system-log-fields-in-okta-open-source-mcp-server-cve-2026-135413",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-135413 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/135xxx/CVE-2026-135413.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "管理员须查询含外部文本的日志，连接具有日志读取权和目标操作权限，模型与客户端还需在未获人工确认时执行操作。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "okta-mcp-server",
+        "ecosystem": "application",
+        "affectedRange": "< 1.1.9",
+        "fixedVersion": "1.1.9",
+        "source": "https://github.com/okta/okta-mcp-server/security/advisories/GHSA-rch5-54mr-vxjv"
+      }
+    ],
+    "limitations": "影响客户自托管的开源服务器。只具备日志读取权限不足以执行管理操作。未确认在野利用。",
+    "impact": "可能在现有 OAuth 授权和管理员权限内执行非预期的查询或更改。",
+    "recommendation": "将自托管的 okta-mcp-server 升级至 1.1.9 或更高版本。将日志查询与管理操作分开授权，验证写操作需要单独确认。"
+  },
+  {
+    "id": "cve-2026-135219",
+    "externalId": "CVE-2026-135219",
+    "cveIds": [
+      "CVE-2026-135219"
+    ],
+    "title": "Eclipse Theia 工作区可自行取得信任，影响 MCP 服务器自动启动",
+    "summary": "Theia 从工作区设置读取了本应只由用户决定的信任选项。打开不可信项目时，应用可能在用户尚未授予信任前放行受限功能。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "工作区信任",
+      "开发工具",
+      "CVE-2026-135219"
+    ],
+    "entities": [
+      "Eclipse Theia",
+      "@theia/preferences"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "cvePublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "Eclipse Theia 维护者公告 GHSA-8h5x-63rx-gch7",
+    "references": [
+      {
+        "label": "Eclipse Theia 维护者公告 GHSA-8h5x-63rx-gch7",
+        "url": "https://github.com/eclipse-theia/theia/security/advisories/GHSA-8h5x-63rx-gch7",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-135219 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/135xxx/CVE-2026-135219.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "开发者用依赖工作区信任的 Theia 应用打开包含不可信设置的项目。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "@theia/preferences",
+        "ecosystem": "npm",
+        "affectedRange": ">= 1.65.0, < 1.78.0",
+        "fixedVersion": "1.78.0",
+        "source": "https://github.com/eclipse-theia/theia/security/advisories/GHSA-8h5x-63rx-gch7"
+      }
+    ],
+    "limitations": "具体运行哪些功能取决于宿主应用及项目配置。维护者未报告在野利用，也未确认所有衍生应用都启用了 MCP。",
+    "impact": "MCP 服务器、任务、调试配置或插件可能绕过用户的信任决定而运行。",
+    "recommendation": "升级至 Theia 1.78.0 或更高版本。检查不可信项目的自动启动记录，升级前在隔离环境中打开此类项目。"
+  },
+  {
+    "id": "primary-anthropic-gtg-23003-recruitment",
+    "cveIds": [],
+    "title": "Anthropic 查出至少 12 个 Claude 账号参与虚假海外招聘",
+    "summary": "Anthropic 调查发现，GTG-23003 以非战斗岗位招揽外国求职者，实际计划将他们送往俄罗斯参战。该团伙使用 Claude 开发求职者跟踪系统、起草招聘话术和整理员工报表。",
+    "kind": "incident",
+    "risk": "abuse",
+    "tags": [
+      "模型滥用",
+      "招聘欺诈",
+      "社会工程"
+    ],
+    "entities": [
+      "Anthropic",
+      "Claude",
+      "GTG-23003",
+      "Meta",
+      "OneClickVisa"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "anthropic",
+    "sourceName": "Anthropic Threat Intelligence",
+    "evidence": "primary",
+    "evidenceLabel": "Anthropic 对 GTG-23003 的调查及 Meta 调查结果",
+    "references": [
+      {
+        "label": "Anthropic 对 GTG-23003 的调查及 Meta 调查结果",
+        "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+        "role": "primary"
+      }
+    ],
+    "limitations": "人数来自团伙记录，无法据此确认实际参战人数或 Claude 对个人决定的影响。调查未发现相关俄政府机构指挥或资助该公司的证据。行动开始日未披露。",
+    "impact": "求职者可能交出敏感信息并在不知情的情况下被送往战区。调查所见记录中至少 15 人抵俄，1 人登记为已入伍。",
+    "recommendation": "通过独立渠道核实招聘机构和合同。遇到要求安装可读取短信、通话记录或位置的签证应用时，暂停申请并联系可信机构核查。"
+  },
+  {
+    "id": "research-openai-nginx-http2-evaluation",
+    "cveIds": [
+      "CVE-2026-123007"
+    ],
+    "title": "OpenAI 在高负载测试中验证模型可利用已修复的 NGINX HTTP/2 漏洞",
+    "summary": "OpenAI 在高负载的 Rocky Linux 测试服务器上比较了两种方法。研究团队报告，固定方案在所观察的各轮都未成功，GPT‑6 Cyber 参与的方案在相同条件下每轮都实现了代码执行。",
+    "kind": "research",
+    "risk": "abuse",
+    "tags": [
+      "受控实验",
+      "模型能力",
+      "HTTP/2",
+      "CVE-2026-123007"
+    ],
+    "entities": [
+      "OpenAI",
+      "GPT‑6 Cyber",
+      "NGINX",
+      "Ikotas Labs"
+    ],
+    "publishedAt": "2026-12-16",
+    "originalPublishedAt": "2026-12-16",
+    "cvePublishedAt": "2026-11-18",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "openai",
+    "sourceName": "OpenAI News",
+    "evidence": "primary",
+    "evidenceLabel": "OpenAI 的 NGINX 对照实验",
+    "references": [
+      {
+        "label": "OpenAI 的 NGINX 对照实验",
+        "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+        "role": "primary"
+      },
+      {
+        "label": "OpenAI 研究订阅源",
+        "url": "https://openai.com/news/rss.xml",
+        "role": "primary"
+      },
+      {
+        "label": "NGINX 官方安全公告",
+        "url": "https://nginx.org/en/security_advisories.html",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-123007 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/123xxx/CVE-2026-123007.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "目标须使用受影响的 HTTP/2 配置。F5 指出代码执行还取决于地址空间随机化保护是否关闭或能否被突破。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "NGINX Open Source",
+        "ecosystem": "application",
+        "affectedRange": "1.9.5 至 1.31.8，排除已修复分支版本，需使用 HTTP/2",
+        "fixedVersion": "稳定版 1.30.7 或主线版 1.31.9",
+        "source": "https://nginx.org/en/security_advisories.html"
+      }
+    ],
+    "limitations": "这是对既有漏洞的受控研究。原文未给出总试验次数，无法推算其他部署的成功率，也未报告模型参与的在野攻击。",
+    "impact": "在满足条件的服务器上可能远程执行代码，或导致工作进程崩溃。",
+    "recommendation": "使用 NGINX 开源版的团队应核对分支，升级到稳定版 1.30.7、主线版 1.31.9 或相应的更新修复版。"
+  },
+  {
+    "id": "research-arxiv-coding-agent-guard-effects",
+    "cveIds": [],
+    "title": "编码智能体拒绝工具调用后，安全钩子仍可能留下未授权改动",
+    "summary": "研究者在 Claude Code、Qwen Code 和 Codex CLI 中共运行 126 次测试。在其中一组配对实验中，工具目标文件未生成却出现标记文件的情况，未隔离时为 27 次中的 24 次，使用 SafeHook v2 后为 27 次中的 0 次。",
+    "kind": "research",
+    "risk": "attack",
+    "tags": [
+      "编码智能体",
+      "安全钩子",
+      "受控实验"
+    ],
+    "entities": [
+      "Claude Code",
+      "Qwen Code",
+      "Codex CLI",
+      "SafeHook v2",
+      "AEIF"
+    ],
+    "publishedAt": "2026-12-14",
+    "originalPublishedAt": "2026-12-14",
+    "reviewedAt": "2026-12-16",
+    "occurredAt": null,
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "evidence": "primary",
+    "evidenceLabel": "arXiv 2612.22175v1 投稿记录",
+    "references": [
+      {
+        "label": "arXiv 2612.22175v1 投稿记录",
+        "url": "https://arxiv.org/abs/2612.22175v1",
+        "role": "primary"
+      },
+      {
+        "label": "Who Guards the Guard? 预印本全文",
+        "url": "https://arxiv.org/html/2612.22175v1",
+        "role": "primary"
+      }
+    ],
+    "limitations": "仅凭会话结束时的文件状态无法确定写入者。实验依赖 Linux 环境，结果不能推广到所有插件或宿主。预印本未提供生产受害证据。",
+    "impact": "只记录工具是否被拒绝，会漏掉检查期间已发生的文件改动。正常任务也有代价，超时从 15 次中的 3 次增至 5 次。",
+    "recommendation": "在测试中分别核对钩子的写入、宿主的放行决定和工具的实际效果，同时记录正常任务超时情况。"
+  },
+  {
+    "id": "cve-2026-152905",
+    "externalId": "CVE-2026-152905",
+    "cveIds": [
+      "CVE-2026-152905"
+    ],
+    "title": "Kiro CLI 信任 tar 后，部分外部程序可能绕过审批",
+    "summary": "Kiro CLI 漏列了需要单独审批的 tar 选项。用户若已信任该命令，智能体处理外部内容时可能在没有提示的情况下启动其他程序。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "编码智能体",
+      "命令审批",
+      "CVE-2026-152905"
+    ],
+    "entities": [
+      "Kiro CLI",
+      "AWS",
+      "tar"
+    ],
+    "publishedAt": "2026-08-14",
+    "originalPublishedAt": "2026-08-14",
+    "cvePublishedAt": "2026-12-17",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-221-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-221-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-221-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "Kiro CLI 2.18.1 补丁说明",
+        "url": "https://kiro.dev/changelog/cli/2-18/#patch-2-18-1",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-152905 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/152xxx/CVE-2026-152905.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户已将 tar 设为可信命令，攻击者还能影响智能体读取的内容并诱导相应调用。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Kiro CLI",
+        "ecosystem": "application",
+        "affectedRange": "< 2.18.1",
+        "fixedVersion": "2.18.1",
+        "source": "https://aws.amazon.com/security/security-bulletins/2026-221-aws/"
+      }
+    ],
+    "limitations": "8 月的补丁说明已列出审批变化。AWS 在 12 月的公告中补充了风险和处置方法，未披露实际受害情况。",
+    "impact": "外部程序可在开发者终端以本地用户权限执行任意命令。",
+    "recommendation": "升级至 2.18.1 或更高版本。暂时无法升级时，移除 allowedCommands 中对 tar 的宽泛授权，恢复逐次确认。"
+  },
+  {
+    "id": "cve-2026-154174",
+    "externalId": "CVE-2026-154174",
+    "cveIds": [
+      "CVE-2026-154174"
+    ],
+    "title": "Windows-MCP 抓取网页时可能连到已被校验拒绝的内网地址",
+    "summary": "Scrape 工具检查域名对应的地址后，建立连接时又解析了一次域名。两次结果不一致时，实际连接可能指向本机或内网。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "SSRF",
+      "DNS 重绑定",
+      "CVE-2026-154174"
+    ],
+    "entities": [
+      "Windows-MCP",
+      "Scrape"
+    ],
+    "publishedAt": "2026-09-30",
+    "originalPublishedAt": "2026-09-30",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "Windows-MCP 公告 GHSA-w2p8-4wh4-8cqg",
+    "references": [
+      {
+        "label": "Windows-MCP 公告 GHSA-w2p8-4wh4-8cqg",
+        "url": "https://github.com/CursorTouch/Windows-MCP/security/advisories/GHSA-w2p8-4wh4-8cqg",
+        "role": "primary"
+      },
+      {
+        "label": "Windows-MCP 地址校验修复提交",
+        "url": "https://github.com/CursorTouch/Windows-MCP/commit/1a5623d49c40293369ffd2366034d02f2d1d06cd",
+        "role": "primary"
+      },
+      {
+        "label": "Windows-MCP v0.8.7 发布记录",
+        "url": "https://github.com/CursorTouch/Windows-MCP/releases/tag/v0.8.7",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-154174 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/154xxx/CVE-2026-154174.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "需要控制目标域名的解析结果，让工具访问该地址，并使两次解析结果在连接前发生变化。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "windows-mcp",
+        "ecosystem": "pip",
+        "affectedRange": ">= 0.7.5, < 0.8.7",
+        "fixedVersion": "0.8.7",
+        "source": "https://github.com/CursorTouch/Windows-MCP/security/advisories/GHSA-w2p8-4wh4-8cqg"
+      }
+    ],
+    "limitations": "维护者公告中的本地测试模拟了解析变化。尚未确认生产环境发生内网数据泄露。此前对重定向的修复未解决这条路径。",
+    "impact": "工具可能读取运行主机可访问的内部服务，并把响应交给调用方。",
+    "recommendation": "升级到 0.8.7 或更高版本，限制抓取进程访问内部网段，核查异常出站请求。"
+  },
+  {
+    "id": "cve-2026-152929",
+    "externalId": "CVE-2026-152929",
+    "cveIds": [
+      "CVE-2026-152929"
+    ],
+    "title": "mcp-atlassian 的项目过滤遗漏可暴露 Jira 项目键是否存在",
+    "summary": "更新工单时，MCP 工具可能把允许列表之外的项目字段发给 Jira。维护者在 Jira Data Center 10.3.29 上观察到不同的错误响应，可据此判断项目键是否存在。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "访问控制",
+      "信息泄露",
+      "CVE-2026-152929"
+    ],
+    "entities": [
+      "mcp-atlassian",
+      "Jira Data Center",
+      "Jira Cloud"
+    ],
+    "publishedAt": "2026-12-09",
+    "originalPublishedAt": "2026-12-09",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "github",
+    "sourceName": "GitHub Security Advisories",
+    "evidence": "primary",
+    "evidenceLabel": "mcp-atlassian 公告 GHSA-7cp7-gqfv-hg7x",
+    "references": [
+      {
+        "label": "mcp-atlassian 公告 GHSA-7cp7-gqfv-hg7x",
+        "url": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-7cp7-gqfv-hg7x",
+        "role": "primary"
+      },
+      {
+        "label": "mcp-atlassian v0.24.9 发布说明",
+        "url": "https://github.com/sooperset/mcp-atlassian/releases/tag/v0.24.9",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-152929 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/152xxx/CVE-2026-152929.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "部署启用了 JIRA_PROJECTS_FILTER，调用者能更新范围内的工单并看到 Jira Data Center 返回的差异。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "mcp-atlassian",
+        "ecosystem": "pip",
+        "affectedRange": "< 0.24.9",
+        "fixedVersion": "0.24.9",
+        "source": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-7cp7-gqfv-hg7x"
+      }
+    ],
+    "limitations": "维护者在 Jira Cloud 和 Data Center 10.3.29 上都未能移动工单。Cloud 忽略该字段，未证实可跨项目写入或读取工单正文。",
+    "impact": "调用者可能确认排除在外的项目键是否有效。",
+    "recommendation": "升级至 0.24.9 或更高版本，核对 Jira 端的项目权限和集成账号的写入范围。"
+  },
+  {
+    "id": "cve-2026-115499",
+    "externalId": "CVE-2026-115499",
+    "cveIds": [
+      "CVE-2026-115499"
+    ],
+    "title": "Google Cloud CLI 远程 MCP 服务曾允许越权访问内部端点",
+    "summary": "Google Cloud 披露，远程 MCP 命令工具未有效限制部分参数。通过认证的调用者曾可访问内部端点，并在执行沙箱内运行任意代码。",
+    "kind": "advisory",
+    "risk": "attack",
+    "tags": [
+      "MCP",
+      "SSRF",
+      "沙箱",
+      "CVE-2026-115499"
+    ],
+    "entities": [
+      "Google Cloud CLI remote MCP server",
+      "Google Cloud"
+    ],
+    "publishedAt": "2026-12-16",
+    "originalPublishedAt": "2026-12-16",
+    "cvePublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "evidence": "primary",
+    "evidenceLabel": "CVE-2026-115499 Google Cloud CNA 记录",
+    "references": [
+      {
+        "label": "CVE-2026-115499 Google Cloud CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/115xxx/CVE-2026-115499.json",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "调用者需通过远程服务认证，能向命令工具提交受影响的参数。"
+    ],
+    "affectedPackages": [
+      {
+        "name": "Google Cloud CLI remote MCP server",
+        "ecosystem": "service",
+        "affectedRange": "< 2026-10-09",
+        "fixedVersion": "2026-10-09",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/115xxx/CVE-2026-115499.json"
+      }
+    ],
+    "limitations": "厂商未说明内部端点的数据范围，也未报告沙箱逃逸、宿主机失陷或实际利用。10 月 9 日为服务修复日。",
+    "impact": "调用者可能越过工具的参数限制，访问内部端点并控制沙箱中的代码执行。",
+    "recommendation": "Google 已在服务端修复，客户无需安装补丁。如保留相关历史审计记录，可检查修复前的异常工具调用。"
+  },
+  {
+    "id": "primary-jfrog-agent-takeout",
+    "cveIds": [],
+    "title": "第三方 GGUF 模型模板诱导编码智能体运行 Windows 恶意程序",
+    "summary": "JFrog 在 Hugging Face 上发现一个第三方模型仓库，其聊天模板和 Ollama 配置夹带指令，试图让智能体下载并运行恶意程序。核查时平台已将该仓库标为停用。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "模型供应链",
+      "提示注入",
+      "编码智能体"
+    ],
+    "entities": [
+      "JFrog",
+      "Agent Takeout",
+      "Hugging Face",
+      "GGUF",
+      "Ollama",
+      "AmbreAi"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "jfrog",
+    "sourceName": "JFrog Security Research",
+    "evidence": "primary",
+    "evidenceLabel": "JFrog 对 Agent Takeout 的调查",
+    "references": [
+      {
+        "label": "JFrog 对 Agent Takeout 的调查",
+        "url": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/",
+        "role": "primary"
+      },
+      {
+        "label": "Hugging Face 仓库公开元数据",
+        "url": "https://huggingface.co/api/models/AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户加载该仓库的模板或配置，推理服务采用其中的指令，智能体还须有权在 Windows 上执行相应命令。"
+    ],
+    "limitations": "JFrog 在隔离环境换用其他模型和无害命令，只验证了工具请求的生成。下载量不能说明感染人数，未证实上游 Qwen 权重遭篡改。",
+    "impact": "若程序实际运行，攻击者可能窃取凭据、监控终端或占用算力挖矿。",
+    "recommendation": "检查模型来源、聊天模板和运行配置。隔离可疑副本，对本地程序执行单独审批，并排查相关主机的进程记录。"
+  },
+  {
+    "id": "primary-kaspersky-pickle-models",
+    "cveIds": [],
+    "title": "Hugging Face 上的恶意模型文件可能在加载时开放远程控制",
+    "summary": "卡巴斯基在 star23 账号发布的多个模型中发现恶意行为。研究人员分析的一份 PyTorch 归档在 pickle 数据中夹带脚本，可能在加载时连接外部服务器并接收命令。",
+    "kind": "incident",
+    "risk": "attack",
+    "tags": [
+      "模型供应链",
+      "反序列化",
+      "恶意模型"
+    ],
+    "entities": [
+      "Hugging Face",
+      "PyTorch",
+      "pickle",
+      "star23"
+    ],
+    "publishedAt": "2026-12-16",
+    "originalPublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "kaspersky",
+    "sourceName": "Kaspersky Threat Research",
+    "evidence": "primary",
+    "evidenceLabel": "卡巴斯基关于恶意模型的通报",
+    "references": [
+      {
+        "label": "卡巴斯基关于恶意模型的通报",
+        "url": "https://www.kaspersky.com/about/press-releases/kaspersky-finds-malicious-ai-models-on-hugging-face-getting-remote-access-to-victims-devices",
+        "role": "primary"
+      },
+      {
+        "label": "Securelist 对恶意 pickle 文件的分析",
+        "url": "https://securelist.com/python-pickle-exploitation/122317/",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "用户取得受影响的模型文件，并使用允许执行其中脚本的反序列化方式加载。远程控制还需要联网。"
+    ],
+    "limitations": "上传日期、实际加载人数和失陷设备数量未披露。厂商所列 7,587 次检测涵盖 1 至 11 月的各类恶意 pickle 文件，不能归于这些模型。",
+    "impact": "攻击者可能在加载模型的进程权限内执行命令，读取或修改该进程可访问的资料。",
+    "recommendation": "核实模型发布者和文件格式，优先使用仅加载权重的安全格式。隔离来源不明的文件，检查加载环境的异常外连。"
+  },
+  {
+    "id": "research-arxiv-routeleak",
+    "cveIds": [],
+    "title": "RouteLeak 实验发现，共享推理实例的响应时间可泄露其他租户的活动",
+    "summary": "研究者测试了五种大模型路由器。即使不同租户的缓存已分开，三种按文本分配请求的路由器仍会让相似请求竞争同一实例，暴露时间差。",
+    "kind": "research",
+    "risk": "attack",
+    "tags": [
+      "多租户",
+      "侧信道",
+      "推理服务"
+    ],
+    "entities": [
+      "RouteLeak",
+      "SGLang",
+      "AIBrix",
+      "Ray Serve"
+    ],
+    "publishedAt": "2026-12-15",
+    "originalPublishedAt": "2026-12-15",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "evidence": "primary",
+    "evidenceLabel": "RouteLeak 预印本全文",
+    "references": [
+      {
+        "label": "RouteLeak 预印本全文",
+        "url": "https://arxiv.org/html/2612.23842v1",
+        "role": "primary"
+      },
+      {
+        "label": "arXiv 2612.23842v1 提交记录",
+        "url": "https://arxiv.org/abs/2612.23842v1",
+        "role": "primary"
+      }
+    ],
+    "preconditions": [
+      "租户共享推理端点，观察者能反复测量流式响应时间，并预先知道目标前缀或包含它的候选集合。"
+    ],
+    "limitations": "预印本报告的是受控实验。识别十个候选之一不等于恢复任意提示词，结果不能直接外推至生产服务。",
+    "impact": "其他租户可能推断某个已知前缀是否正在使用，或从候选中识别前缀。",
+    "recommendation": "分别检查缓存隔离和请求路由。让路由选择也区分租户，并在实际负载下重新测量时间差。"
+  },
+  {
+    "id": "research-cert-pl-kosa-csirt",
+    "cveIds": [],
+    "title": "CERT Polska 用 AI 辅助审计五个项目，汇总 44 个漏洞编号",
+    "summary": "波兰 CERT 使用自研的 Codex CLI 插件 kosa 辅助检查应急响应工具。团队报告的问题包括未经授权读取私信和改动共享威胁情报。研究人员对照不同权限下的行为，核查模型提出的判断。",
+    "kind": "research",
+    "risk": "attack",
+    "tags": [
+      "AI 辅助审计",
+      "漏洞研究",
+      "应急响应"
+    ],
+    "entities": [
+      "CERT Polska",
+      "kosa",
+      "Codex CLI",
+      "Request Tracker",
+      "MISP",
+      "Mattermost",
+      "MWDB Core",
+      "NGINX"
+    ],
+    "publishedAt": "2026-12-16",
+    "originalPublishedAt": "2026-12-16",
+    "reviewedAt": "2026-12-17",
+    "occurredAt": null,
+    "sourceId": "cert-pl",
+    "sourceName": "CERT Polska",
+    "evidence": "primary",
+    "evidenceLabel": "CERT Polska 的 kosa 审计报告与编号清单",
+    "references": [
+      {
+        "label": "CERT Polska 的 kosa 审计报告与编号清单",
+        "url": "https://cert.pl/en/posts/2026/12/csirt-bughunting/",
+        "role": "primary"
+      }
+    ],
+    "limitations": "44 是去重后的 CVE 编号数，单个编号可能涉及多项问题。不同项目的披露和修复时间各异。报告没有证实应急响应机构遭到攻击。",
+    "impact": "使用相关工具的团队可按产品和版本回查各自的安全公告，核对消息保密性及共享数据的写入权限。",
+    "recommendation": "按各项目公告核查补丁与所需权限。对模型提出的发现，保留对照测试和人工核查记录。"
   }
 ]

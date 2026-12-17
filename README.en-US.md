@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-15 (`Asia/Shanghai`) |
-| Deduplicated entries | 223 (60 real-world incidents / 92 vulnerability advisories / 71 research disclosures) |
-| With primary disclosure | 214 |
-| With explicit CVE IDs | 91 |
-| Contributing sources | 54 |
+| Snapshot review date | 2026-12-17 (`Asia/Shanghai`) |
+| Deduplicated entries | 245 (63 real-world incidents / 107 vulnerability advisories / 75 research disclosures) |
+| With primary disclosure | 236 |
+| With explicit CVE IDs | 107 |
+| Contributing sources | 57 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 160 scored / 35 insufficient evidence / 28 not applicable / 0 pending |
+| ASO assessment coverage | 179 scored / 35 insufficient evidence / 31 not applicable / 0 pending |
 
-The December 15 review added 12 entries and updated the NemesIIS honeypot evidence. By original disclosure date in Shanghai, four entries fall on December 15 (Microsoft’s SerDia investigation and three AWS Edge CV Portal advisories), none on December 14, and eight on earlier dates. [Verification log](research/update-2026-12-15.md)
+Since the December 15 public snapshot, 22 entries were added and two incidents updated. Neither malicious model investigation established an infection count. The Kiro CLI issue is filed under the August 14 patch notes. [December 16 review](research/update-2026-12-16.md) · [December 17 review](research/update-2026-12-17.md)
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-12-13.md](research/update-2026-12-13.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-17.md](research/update-2026-12-17.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 

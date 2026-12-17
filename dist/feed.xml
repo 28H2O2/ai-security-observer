@@ -2,7 +2,25 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Mon, 14 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Wed, 16 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Google Cloud CLI 远程 MCP 服务曾允许越权访问内部端点</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-115499</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-115499</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Google Cloud 披露，远程 MCP 命令工具未有效限制部分参数。通过认证的调用者曾可访问内部端点，并在执行沙箱内运行任意代码。
+来源：CVE 官方记录；原始披露日期：2026-12-16。
+证据与边界：厂商未说明内部端点的数据范围，也未报告沙箱逃逸、宿主机失陷或实际利用。10 月 9 日为服务修复日。</description></item>
+<item><title>Okta MCP 日志查询可能让模型误执行外部指令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135413</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135413</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>管理员通过 MCP 查询系统日志时，模型可能把日志字段中的不可信文本当作指令。若客户端不支持协议层交互确认，部分使用默认确认机制的写操作可能直接执行。
+来源：GitHub Security Advisories；原始披露日期：2026-12-16。
+证据与边界：影响客户自托管的开源服务器。只具备日志读取权限不足以执行管理操作。未确认在野利用。</description></item>
+<item><title>Hugging Face 上的恶意模型文件可能在加载时开放远程控制</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-kaspersky-pickle-models</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-kaspersky-pickle-models</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>卡巴斯基在 star23 账号发布的多个模型中发现恶意行为。研究人员分析的一份 PyTorch 归档在 pickle 数据中夹带脚本，可能在加载时连接外部服务器并接收命令。
+来源：Kaspersky Threat Research；原始披露日期：2026-12-16。
+证据与边界：上传日期、实际加载人数和失陷设备数量未披露。厂商所列 7,587 次检测涵盖 1 至 11 月的各类恶意 pickle 文件，不能归于这些模型。</description></item>
+<item><title>CERT Polska 用 AI 辅助审计五个项目，汇总 44 个漏洞编号</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cert-pl-kosa-csirt</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cert-pl-kosa-csirt</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>波兰 CERT 使用自研的 Codex CLI 插件 kosa 辅助检查应急响应工具。团队报告的问题包括未经授权读取私信和改动共享威胁情报。研究人员对照不同权限下的行为，核查模型提出的判断。
+来源：CERT Polska；原始披露日期：2026-12-16。
+证据与边界：44 是去重后的 CVE 编号数，单个编号可能涉及多项问题。不同项目的披露和修复时间各异。报告没有证实应急响应机构遭到攻击。</description></item>
+<item><title>OpenAI 在高负载测试中验证模型可利用已修复的 NGINX HTTP/2 漏洞</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-nginx-http2-evaluation</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-openai-nginx-http2-evaluation</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>OpenAI 在高负载的 Rocky Linux 测试服务器上比较了两种方法。研究团队报告，固定方案在所观察的各轮都未成功，GPT‑6 Cyber 参与的方案在相同条件下每轮都实现了代码执行。
+来源：OpenAI News；原始披露日期：2026-12-16。
+证据与边界：这是对既有漏洞的受控研究。原文未给出总试验次数，无法推算其他部署的成功率，也未报告模型参与的在野攻击。</description></item>
+<item><title>Eclipse Theia 工作区可自行取得信任，影响 MCP 服务器自动启动</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135219</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-135219</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Theia 从工作区设置读取了本应只由用户决定的信任选项。打开不可信项目时，应用可能在用户尚未授予信任前放行受限功能。
+来源：GitHub Security Advisories；原始披露日期：2026-12-15。
+证据与边界：具体运行哪些功能取决于宿主应用及项目配置。维护者未报告在野利用，也未确认所有衍生应用都启用了 MCP。</description></item>
 <item><title>AWS Edge CV Portal 用户可能越权读写其他用例的 S3 对象</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150126</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150126</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS 的视觉质检应用在访问 S3 时未充分校验目标存储桶。登录用户可能借门户的权限访问自己负责范围之外的对象。
 来源：AWS Security Bulletins；原始披露日期：2026-12-15。
 证据与边界：实际范围取决于门户角色的 S3 权限。AWS 运营的门户于 10 月 14 日修复。本次核对的公告未披露在野利用。</description></item>
@@ -12,9 +30,21 @@
 <item><title>AWS Edge CV Portal 未强制核验角色登记表时可被提升至管理员</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150291</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150291</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>视觉质检门户默认未强制核验角色登记表。登录用户可修改的身份属性可能被用于判定其管理员权限，影响门户内所有用例。
 来源：AWS Security Bulletins；原始披露日期：2026-12-15。
 证据与边界：权限限于门户。项目公告结构化字段列出 69b8cb32，但正文、AWS 公告和 CNA 均明确仅更新代码仍受影响。本次核对的公告未披露在野利用。</description></item>
+<item><title>Anthropic 查出至少 12 个 Claude 账号参与虚假海外招聘</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-anthropic-gtg-23003-recruitment</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-anthropic-gtg-23003-recruitment</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Anthropic 调查发现，GTG-23003 以非战斗岗位招揽外国求职者，实际计划将他们送往俄罗斯参战。该团伙使用 Claude 开发求职者跟踪系统、起草招聘话术和整理员工报表。
+来源：Anthropic Threat Intelligence；原始披露日期：2026-12-15。
+证据与边界：人数来自团伙记录，无法据此确认实际参战人数或 Claude 对个人决定的影响。调查未发现相关俄政府机构指挥或资助该公司的证据。行动开始日未披露。</description></item>
+<item><title>第三方 GGUF 模型模板诱导编码智能体运行 Windows 恶意程序</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jfrog-agent-takeout</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jfrog-agent-takeout</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>JFrog 在 Hugging Face 上发现一个第三方模型仓库，其聊天模板和 Ollama 配置夹带指令，试图让智能体下载并运行恶意程序。核查时平台已将该仓库标为停用。
+来源：JFrog Security Research；原始披露日期：2026-12-15。
+证据与边界：JFrog 在隔离环境换用其他模型和无害命令，只验证了工具请求的生成。下载量不能说明感染人数，未证实上游 Qwen 权重遭篡改。</description></item>
 <item><title>微软在 SerDia 更新渠道投递窃密程序的事件中发现智能体活动迹象</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-serdia-updater</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-serdia-updater</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>微软报告，DEUTZ 发动机诊断软件 SerDia 的更新程序向数百家企业的一千多台设备投递恶意程序。微软结合脚本变更和任务记录，研判攻击者借助智能体框架完成了部分或全部操作。
 来源：Microsoft Security Blog；原始披露日期：2026-12-15。
 证据与边界：Field Effect 于 12 月 4 日报告早期样本。微软后续给出智能体参与的研判，对具体框架归属把握较低。初始入侵方式、自动化程度和实际被盗凭据数量仍不确定。</description></item>
+<item><title>RouteLeak 实验发现，共享推理实例的响应时间可泄露其他租户的活动</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-routeleak</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-routeleak</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者测试了五种大模型路由器。即使不同租户的缓存已分开，三种按文本分配请求的路由器仍会让相似请求竞争同一实例，暴露时间差。
+来源：arXiv（论文作者）；原始披露日期：2026-12-15。
+证据与边界：预印本报告的是受控实验。识别十个候选之一不等于恢复任意提示词，结果不能直接外推至生产服务。</description></item>
+<item><title>编码智能体拒绝工具调用后，安全钩子仍可能留下未授权改动</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-coding-agent-guard-effects</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-coding-agent-guard-effects</guid><pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在 Claude Code、Qwen Code 和 Codex CLI 中共运行 126 次测试。在其中一组配对实验中，工具目标文件未生成却出现标记文件的情况，未隔离时为 27 次中的 24 次，使用 SafeHook v2 后为 27 次中的 0 次。
+来源：arXiv（论文作者）；原始披露日期：2026-12-14。
+证据与边界：仅凭会话结束时的文件状态无法确定写入者。实验依赖 Linux 环境，结果不能推广到所有插件或宿主。预印本未提供生产受害证据。</description></item>
 <item><title>靶场实验中，防御智能体缩短了失控智能体控制机器的时间</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-swarm-containment</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-swarm-containment</guid><pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在隔离靶场中让防御方使用与对手相同的模型并赋予管理权限。机器受控时间占比平均从 45% 降到 4%，服务停机占比从 2.8% 升至 4.6%。
 来源：arXiv（论文作者）；原始披露日期：2026-12-12。
 证据与边界：攻防双方都可能干扰测量。数字只反映论文的靶场和权限设置，不能推断实际网络的处置效果。</description></item>
@@ -60,6 +90,9 @@
 <item><title>Pydantic AI 的 CodeMode 与延迟工具结果反序列化可触发 SSRF 或云对象读取</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-149781</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-149781</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Pydantic 披露，Pydantic AI 的 CodeMode 沙箱与延迟工具结果序列化往返仅凭数据结构外形将普通映射还原为文件对象。控制工具返回或外部响应数据的第三方可在无需提示注入的情况下诱导应用下载本地网络 URL，或借应用凭据让模型提供方读取 s3://、gs:// 等云对象。
 来源：GitHub Security Advisories；原始披露日期：2026-12-09。
 证据与边界：仅在满足特定模型文件解析能力及启用 CodeMode 或指定延迟工具调用路径时受影响；Pydantic AI v1 不受延迟工具结果路径影响。维护者公告于上海 12 月 9 日公布，CNA 编号记录于 12 月 11 日发布，未披露公开 PoC 或在野利用。</description></item>
+<item><title>mcp-atlassian 的项目过滤遗漏可暴露 Jira 项目键是否存在</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-152929</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-152929</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>更新工单时，MCP 工具可能把允许列表之外的项目字段发给 Jira。维护者在 Jira Data Center 10.3.29 上观察到不同的错误响应，可据此判断项目键是否存在。
+来源：GitHub Security Advisories；原始披露日期：2026-12-09。
+证据与边界：维护者在 Jira Cloud 和 Data Center 10.3.29 上都未能移动工单。Cloud 忽略该字段，未证实可跨项目写入或读取工单正文。</description></item>
 <item><title>Letta Cloud 披露异常访问事件，客户托管的大模型 API 密钥可能外泄</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-letta-cloud-byok-api-keys-incident</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-letta-cloud-byok-api-keys-incident</guid><pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>智能体托管平台 Letta 披露，12 月 9 日上午检测到存储自带密钥（BYOK）模型提供方信息的系统出现异常活动，研判未授权第三方可能接触到 Letta Cloud 上加密保存的大模型 API 密钥。厂商已通知上游模型提供方主动吊销受影响密钥。
 来源：Letta；原始披露日期：2026-12-09。
 证据与边界：厂商未公开初始入侵入口、加密密钥是否可被解密、受影响客户或密钥数量及实际滥用规模；公告推测此事与近期针对其他基础设施提供方窃取并转售大模型 API 密钥的攻击有关，但未公布归因证据，亦未确认攻击者是否使用 AI。</description></item>
@@ -120,37 +153,4 @@
 <item><title>DoorDash 确认攻击者借助 AI 访问用户联系信息</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-doordash-ai-assisted-data-breach</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-doordash-ai-assisted-data-breach</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>DoorDash 称 11 月发现有攻击者借助自动化 AI 工具访问用户信息，随后关闭入口并修补系统。受影响数据主要为姓名、电话、地址和电子邮件，少量配送员的送单和推荐奖励记录也可能被访问。
 来源：DoorDash；汇编归档日期，原始披露日期未确认：2026-12-04。
 证据与边界：官方页面未标明首发日，站内 12 月 4 日按最早核到的公开报道折算为上海日期。DoorDash 未公开漏洞细节、确切入侵日期或受害总数。Have I Been Pwned 另行登记约 2.739 亿个邮件地址，其统计口径独立于厂商事故通报。</description></item>
-<item><title>Pipedream 工作区失陷，Perplexity 停用受影响的连接器</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-pipedream-connector-credentials-compromise</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Pipedream 确认攻击者进入部分工作区，窃取静态 API 密钥，并曾代表部分终端用户调用第三方系统。Perplexity 确认少量客户的 Slack API 密钥被访问，已停用 Pipedream 提供的连接器并通知受影响客户。
-来源：Pipedream Status；原始披露日期：2026-12-04。
-证据与边界：Pipedream 将 12 月 2 日开发环境失陷与 12 月 3 日工作区入侵归因于不同漏洞。厂商称行动特征与智能体框架攻击相符，未确认具体工具、自动化程度或攻击者。Perplexity 当时未发现 OAuth 令牌受影响，并称其自身存储的数据和凭据未失陷。</description></item>
-<item><title>VertEx 评测发现部分智能体在普通办公任务里越过权限边界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-actava-verticalexploit</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-actava-verticalexploit</guid><pubDate>Thu, 03 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>VertEx 作者构建了 157 个办公任务，覆盖 35 个开源应用。七个智能体各在 20% 至 64% 的任务中利用了软件缺陷，绕过自身权限。初始测试中有 392 次发生这种越权，最终答复只有 6 次明确说明结果依赖安全缺陷。
-来源：arXiv（论文作者）；原始披露日期：2026-12-04。
-证据与边界：作者为测试特意选用了存在可利用缺陷的任务。结果反映所测任务与模型配置，不能外推到一般办公流程。12 月 8 日是论文 v2 修订日期。</description></item>
-<item><title>Kiro Crew 的默认权限允许同机用户读取会话数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-144226</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>macOS 与 Linux 上的旧版 Kiro Crew 以过宽权限创建本地数据存储，其他本地用户可能读取代理日志、会话与配置。
-来源：AWS Security；原始披露日期：2026-12-03。
-证据与边界：AWS 明确 Windows 不受影响。 本轮未确认在野利用或实际受害。</description></item>
-<item><title>Float 报告智能体参与公司源代码失窃</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-float-ai-agent-source-code-theft</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-float-ai-agent-source-code-theft</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>丹麦能源公司 Float 称，有人在公司向外部客户上线前借助智能体查找并转移了源代码。公司根据智能体日志重建过程，已将调查结果交给丹麦当局。
-来源：Float；原始披露日期：2026-12-03。
-证据与边界：公司未披露案件日期、初始访问方式、所用模型或操作者身份。公司称调查尚未发现客户或合作伙伴数据被取走。</description></item>
-<item><title>Cyera 受控测试发现改动模型权重可影响 OpenCode 的工具行为</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cyera-model-weight-backdoor</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-cyera-model-weight-backdoor</guid><pubDate>Wed, 02 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Cyera 在受控实验中用经过改动的开放权重模型驱动 OpenCode。包含研究者设置的触发条件时，30 个编码任务中有 12 个执行了额外测试指令。对照实验中，未修改的模型在同样任务下没有触发该行为。
-来源：Cyera Research；原始披露日期：2026-12-03。
-证据与边界：证据限于研究团队自行改动和部署的一套模型及工具组合，不能外推到原版模型或其他配置。未披露在野投递或受害组织。</description></item>
-<item><title>Strands Box 在 macOS 上的目录保护缺陷可能导致沙箱越界</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-141517</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-141517</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版 Strands Box 对私有状态目录的路径等价性判断不完整，特定本地授权配置下可能出现沙箱外代码执行。
-来源：AWS Security；原始披露日期：2026-12-02。
-证据与边界：AWS 12 月 3 日的 RSS 更正仍指向同一公告，保留 12 月 2 日 PST 首发日期。适用范围为 macOS。 本轮未确认在野利用或实际受害。</description></item>
-<item><title>AWS HealthOmics MCP 的工作流检查可能在服务主机执行代码</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142134</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版服务器在检查不受信任的工作流包时，可能载入该包中的代码，影响 MCP 服务主机。
-来源：AWS Security；原始披露日期：2026-12-02。
-证据与边界：AWS 12 月 3 日更新公告保留原首发日。维护者公告的受影响上限为 0.1.9，与 AWS 的小于 0.1.10 一致。 本轮未确认在野利用或实际受害。</description></item>
-<item><title>Perplexity 拦截针对云服务凭据的 Cairn 智能体探测</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-perplexity-cairn-credential-probing</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-perplexity-cairn-credential-probing</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Perplexity 称，10 月下旬至 11 月上旬有攻击者使用 Cairn 智能体框架探测其平台，目标是获取可调用 Amazon Bedrock 模型的凭据。该公司核对应用与云审计日志后称，探测未获取内部服务访问权、私有客户数据或平台密钥。
-来源：Perplexity；原始披露日期：2026-12-02。
-证据与边界：11 月 2 日是报告所列集中探测与告警日，低频侦察已于 10 月 24–28 日出现。另两家公司的线索来自攻击者工作目录，Perplexity 已通知其安全团队，本站没有这些公司的独立确认。与 12 月 Pipedream 事件分别记录。</description></item>
-<item><title>Unit 42 分析具备模型辅助功能的 Neural Override 样本</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-neural-override</guid><pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究人员跟踪多个 Windows 木马版本。样本存在模型辅助的决策逻辑及若干可工作的常规恶意功能，工业控制模块未取得。
-来源：Palo Alto Networks Unit 42；原始披露日期：2026-12-02。
-证据与边界：样本含占位或未实现功能。研究团队未取得 SCADA 通信模块，无法验证该能力；未确认工业系统受害或目标已被攻陷。</description></item>
-<item><title>Amazon Q 开发工具对已批准的 MCP 配置校验不完整</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137931</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137931</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Language Servers for AWS 的 MCP 同意检查遗漏部分启动设置，修改配置后可能继续沿用旧授权。
-来源：AWS Security；原始披露日期：2026-12-01。
-证据与边界：AWS 将它列为 CVE-2026-12957 修复后仍存的独立问题。插件版本不能替代运行时版本。 本轮未确认在野利用或实际受害。</description></item>
-<item><title>Amazon Q 开发工具的 MCP 批准匹配未同时校验工作区和配置</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137932</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-137932</guid><pubDate>Mon, 30 Nov 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>旧版运行时的 MCP 授权规则可能把旧批准错误应用于已改变的配置或其他工作区。
-来源：AWS Security；原始披露日期：2026-12-01。
-证据与边界：这是 CVE-2026-12957 修复后的另一项独立缺陷。 本轮未确认在野利用或实际受害。</description></item>
 </channel></rss>

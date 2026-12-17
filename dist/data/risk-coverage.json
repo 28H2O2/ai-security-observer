@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 223,
+  "total": 245,
   "byKind": {
-    "advisory": 92,
-    "incident": 60,
-    "research": 71
+    "advisory": 107,
+    "incident": 63,
+    "research": 75
   },
   "byRisk": {
-    "abuse": 37,
-    "attack": 166,
+    "abuse": 39,
+    "attack": 186,
     "autonomy": 14,
     "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 214
+    "primary": 236
   },
-  "withCve": 91,
+  "withCve": 107,
   "statuses": {
-    "scored": 160,
+    "scored": 179,
     "insufficient_evidence": 35,
-    "not_applicable": 28,
+    "not_applicable": 31,
     "needs_review": 0
   },
-  "assessed": 223,
+  "assessed": 245,
   "applicability": {
-    "applicable": 195,
-    "notApplicable": 28,
+    "applicable": 214,
+    "notApplicable": 31,
     "undetermined": 0
   },
   "pending": [
@@ -205,7 +205,7 @@
     },
     {
       "itemId": "primary-pipedream-connector-credentials-compromise",
-      "title": "Pipedream 工作区失陷，Perplexity 停用受影响的连接器",
+      "title": "Pipedream 工作区失陷，Perplexity 曾停用受影响的连接器",
       "status": "insufficient_evidence",
       "reason": "以工作区邀请漏洞导致的凭据外泄为评估对象，入口的完整利用条件未知。",
       "missingDimensions": [

@@ -12,15 +12,15 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 资料审阅日期 | 2026-12-15（Asia/Shanghai） |
-| 去重资料 | 223 条（真实事件 60 / 漏洞公告 92 / 研究披露 71） |
-| 附原始披露 | 214 条 |
-| 带明确 CVE 编号 | 91 条 |
-| 实际供稿来源 | 54 个 |
+| 资料审阅日期 | 2026-12-17（Asia/Shanghai） |
+| 去重资料 | 245 条（真实事件 63 / 漏洞公告 107 / 研究披露 75） |
+| 附原始披露 | 236 条 |
+| 带明确 CVE 编号 | 107 条 |
+| 实际供稿来源 | 57 个 |
 | PDF 汇编原始收录 | 16 条 |
-| ASO 评分 | 160 已评分 / 35 证据不足 / 28 不适用 / 0 待处理 |
+| ASO 评分 | 179 已评分 / 35 证据不足 / 31 不适用 / 0 待处理 |
 
-12 月 15 日补核新增 12 条，修订 NemesIIS 蜜罐观测。按北京时间的原始披露日期归档，14 日无新增首发，15 日收录微软 SerDia 调查和 AWS Edge CV Portal 三项公告，另补录 8 条早期资料。[核验记录](research/update-2026-12-15.md)
+相对 12 月 15 日公开快照，新增 22 条、修订 2 条。两起恶意模型投递均未确认感染人数。17 日发布编号的 Kiro CLI 问题按 8 月 14 日的补丁说明归档。[16 日核验](research/update-2026-12-16.md) · [17 日核验](research/update-2026-12-17.md)
 
 这是**人工整理的静态快照**：没有实时抓取、定时采集、在线模型摘要或自动事实核验，部署也不会自动产生新情报。日期只表示审阅快照，不表示采集器运行时间。AI 辅助生成的摘要与评分均**尚未人工复核**。
 
@@ -107,7 +107,7 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 - [DESIGN.md](DESIGN.md)：视觉、排印与交互约定
 - [docs/aso-risk-score.md](docs/aso-risk-score.md)：ASO 评分公式、四维锚点与维护步骤
 - [research/site-methodology.md](research/site-methodology.md)：来源、消息格式与核验方法
-- [research/update-2026-12-13.md](research/update-2026-12-13.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
+- [research/update-2026-12-17.md](research/update-2026-12-17.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md)：ASO 全量评估记录
 - 工程参考：[AIHOT](https://github.com/KKKKhazix/AIHOT)（MIT）、[AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia)、[S33R](https://github.com/clivoa/S33R)；本项目未复制其品牌、界面或后台代码
 

@@ -7,14 +7,15 @@ const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
 test('12-06 区分确认失陷、被拦截的探测和受控研究，保留补录条目日期',()=>{
- const added=items.filter(item=>item.reviewedAt==='2026-12-06');
+ const added=items.filter(item=>item.reviewedAt==='2026-12-06'||item.id==='primary-pipedream-connector-credentials-compromise');
  assert.equal(added.length,5);
  const get=id=>added.find(item=>item.id===id);
  const pipedream=get('primary-pipedream-connector-credentials-compromise');
  assert.equal(pipedream.occurredAt,'2026-12-03');
  assert.equal(pipedream.originalPublishedAt,'2026-12-04');
- assert.equal(pipedream.sourceUpdatedAt,'2026-12-11');
- assert.match(pipedream.impact,/Connect 已恢复.*Workflows 后续安排待公布/);
+ assert.equal(pipedream.sourceUpdatedAt,'2026-12-15');
+ assert.match(pipedream.impact,/Connect 恢复.*10:59 标为已解决/);
+ assert.match(pipedream.limitations,/不能据此确认 Pipedream Workflows 已恢复/);
  assert.equal(pipedream.riskAssessment.activity,'confirmed_exploitation');
  assert.equal(get('primary-perplexity-cairn-credential-probing').riskAssessment.activity,'observed_attempts');
  assert.equal(get('research-openai-anthropic-cryptography-joint-statement').riskAssessment.score,null);
@@ -286,7 +287,7 @@ test('审核日期独立于新闻日期，补录历史事件不会成为今日�
  assert.equal(makeBriefing(items,'2026-12-05','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-06','daily').total,3);
  assert.equal(makeBriefing(items,'2026-12-08','daily').total,7);
- assert.equal(makeBriefing(items,'2026-12-09','daily').total,8);
+ assert.equal(makeBriefing(items,'2026-12-09','daily').total,9);
  assert.equal(makeBriefing(items,'2026-12-10','daily').total,7);
  assert.equal(makeBriefing(items,'2026-12-11','daily').total,2);
  assert.equal(makeBriefing(items,'2026-12-12','daily').total,1);
@@ -411,7 +412,7 @@ test('11-10 更新保留原始披露日期，5 条早于上次审阅的资料按
 
 test('11-11 核验保留旧公告日期、上海 CVE 日期和未完成的外传边界',()=>{
  const get=id=>items.find(i=>i.id===id);
- assert.equal(makeBriefing(items,'2026-11-11','daily').total,5);
+ assert.equal(makeBriefing(items,'2026-11-11','daily').total,6);
  assert.equal(get('advisory-agent-router-mcp-session-subject').originalPublishedAt,'2026-10-07');
  assert.equal(get('advisory-agent-router-mcp-session-subject').riskAssessment.activity,'attack_path');
  const dynatrace=get('cve-2026-123809');
@@ -443,8 +444,8 @@ test('12-14 至 15 日补核按原文日期归档，区分配置要求、真实�
  const reviewed=items.filter(i=>i.reviewedAt==='2026-12-15');
  assert.equal(reviewed.length,13);
  const get=id=>reviewed.find(i=>i.id===id);
- assert.equal(makeBriefing(items,'2026-12-14','daily').total,0);
- assert.equal(makeBriefing(items,'2026-12-15','daily').total,4);
+ assert.equal(makeBriefing(items,'2026-12-14','daily').total,1);
+ assert.equal(makeBriefing(items,'2026-12-15','daily').total,8);
  assert.equal(get('cve-2026-115487').originalPublishedAt,'2026-10-12');
  assert.equal(get('cve-2026-115487').cvePublishedAt,'2026-12-14');
  assert.match(get('cve-2026-150291').recommendation,/PORTAL_REGISTRY_ENFORCED=true/);
@@ -456,5 +457,48 @@ test('12-14 至 15 日补核按原文日期归档，区分配置要求、真实�
  assert.equal(serdia.riskAssessment.score,null);
  assert.equal(get('primary-air-ai-hulud-repository-config').riskAssessment.activity,'in_the_wild');
  assert.equal(get('research-arxiv-swarm-containment').riskAssessment.status,'not_applicable');
+ assert.ok(reviewed.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
+test('12-16 以原始安全披露归档 Loom，区分实验、账号滥用和事件结案',()=>{
+ const reviewed=items.filter(i=>i.reviewedAt==='2026-12-16');
+ assert.equal(reviewed.length,16);
+ const get=id=>reviewed.find(i=>i.id===id);
+ assert.equal(makeBriefing(items,'2026-12-16','daily').total,5);
+ const loom=reviewed.filter(i=>i.entities.includes('Loom for AWS'));
+ assert.equal(loom.length,9);
+ assert.equal(new Set(loom.map(i=>i.externalId)).size,9);
+ assert.ok(loom.every(i=>i.cvePublishedAt==='2026-12-16'&&i.originalPublishedAt<'2026-12-01'&&i.riskAssessment.activity==='attack_path'));
+ assert.equal(get('cve-2026-150479').originalPublishedAt,'2026-11-11');
+ assert.match(get('cve-2026-150481').recommendation,/1\.10\.6.*重新部署/);
+ assert.equal(get('cve-2026-135413').affectedPackages[0].fixedVersion,'1.1.9');
+ assert.equal(get('cve-2026-135219').originalPublishedAt,'2026-12-15');
+ assert.equal(get('primary-anthropic-gtg-23003-recruitment').kind,'incident');
+ const nginx=get('research-openai-nginx-http2-evaluation');
+ assert.equal(nginx.cvePublishedAt,'2026-11-18');
+ assert.equal(nginx.riskAssessment.activity,'controlled_poc');
+ assert.equal(get('research-arxiv-coding-agent-guard-effects').riskAssessment.status,'not_applicable');
+ assert.match(get('primary-maryland-beacon-cyber-incident').impact,/已收到停机首周/);
+ assert.ok(reviewed.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
+test('12-17 区分模型投递与终端失陷，保留服务修复和编号日期',()=>{
+ const reviewed=items.filter(i=>i.reviewedAt==='2026-12-17');
+ assert.equal(reviewed.length,8);
+ const get=id=>reviewed.find(i=>i.id===id);
+ assert.equal(makeBriefing(items,'2026-12-17','daily').total,0);
+ const kiro=get('cve-2026-152905');
+ assert.equal(kiro.originalPublishedAt,'2026-08-14');
+ assert.equal(kiro.cvePublishedAt,'2026-12-17');
+ assert.equal(get('cve-2026-115499').affectedPackages[0].fixedVersion,'2026-10-09');
+ assert.equal(get('cve-2026-154174').originalPublishedAt,'2026-09-30');
+ assert.match(get('cve-2026-152929').limitations,/都未能移动工单/);
+ for(const id of ['primary-jfrog-agent-takeout','primary-kaspersky-pickle-models']){
+  assert.equal(get(id).kind,'incident');
+  assert.equal(get(id).riskAssessment.activity,'observed_attempts');
+  assert.equal(get(id).occurredAt,null);
+ }
+ assert.equal(get('research-arxiv-routeleak').riskAssessment.activity,'controlled_poc');
+ assert.equal(get('research-cert-pl-kosa-csirt').riskAssessment.status,'not_applicable');
  assert.ok(reviewed.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
 });

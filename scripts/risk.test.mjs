@@ -136,10 +136,10 @@ test('条目材料变化使旧分数失效，键顺序变化不影响指纹',()=
 test('覆盖清单区分已评分、证据不足、不适用和尚未逐项评估',()=>{
   const coverage=riskCoverage(items);
   assert.deepEqual(coverage,read('dist/data/risk-coverage.json'));
-  assert.equal(coverage.total,223);assert.equal(coverage.withCve,91);
-  assert.equal(coverage.assessed,223);
-  assert.deepEqual(coverage.statuses,{scored:160,insufficient_evidence:35,not_applicable:28,needs_review:0});
-  assert.deepEqual(coverage.applicability,{applicable:195,notApplicable:28,undetermined:0});
+  assert.equal(coverage.total,245);assert.equal(coverage.withCve,107);
+  assert.equal(coverage.assessed,245);
+  assert.deepEqual(coverage.statuses,{scored:179,insufficient_evidence:35,not_applicable:31,needs_review:0});
+  assert.deepEqual(coverage.applicability,{applicable:214,notApplicable:31,undetermined:0});
   assert.equal(coverage.pending.length,35);
   assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,35);
   assert.ok(dataset.assessments.every(a=>a.reviewed===false));
@@ -205,11 +205,11 @@ test('0 分仍是有效评分，不与 null 混排',()=>{
 });
 
 test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',()=>{
-  assert.equal(filterItems(items,{assessment:'scored'}).length,160);
+  assert.equal(filterItems(items,{assessment:'scored'}).length,179);
   assert.equal(filterItems(items,{assessment:'pending'}).length,35);
-  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,28);
-  assert.equal(filterItems(items).length,223);
-  assert.equal(filterItems(facts,{assessment:'pending'}).length,223);
+  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,31);
+  assert.equal(filterItems(items).length,245);
+  assert.equal(filterItems(facts,{assessment:'pending'}).length,245);
   assert.equal(filterItems(facts,{assessment:'scored'}).length,0);
   assert.match(riskAssessmentMarkup(facts[0]),/待评估/);
   assert.equal(riskBadge(undefined),'');
@@ -218,12 +218,12 @@ test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',
 test('新增筛选可与搜索、CVE、来源、类别、日期和已读条件组合',()=>{
   const filters={assessment:'scored',topic:'cve',source:'cve',q:'MCP',sort:'risk'};
   const result=filterItems(items,filters);
-  assert.deepEqual(result.map(item=>item.id),['cve-2026-105697','cve-2026-115487','cve-2026-59951','cve-2026-111770','cve-2026-145358','cve-2026-104850','cve-2026-134803','cve-2026-123809','cve-2026-150263','cve-2026-134817','cve-2026-111767']);
+  assert.deepEqual(result.map(item=>item.id),['cve-2026-105697','cve-2026-115499','cve-2026-115487','cve-2026-59951','cve-2026-111770','cve-2026-145358','cve-2026-104850','cve-2026-134803','cve-2026-123809','cve-2026-150263','cve-2026-134817','cve-2026-111767']);
   assert.deepEqual(filterItems(items,{...filters,unread:true},new Set([result[0].id])).map(i=>i.id),result.slice(1).map(i=>i.id));
   assert.deepEqual(new Set(filterItems(items,{assessment:'scored',view:'incidents',risk:'attack',evidence:'primary'}).map(i=>i.id)),new Set([
-    'primary-air-ai-hulud-repository-config','primary-bitdefender-agent-repository-malware','primary-agent-framework-pypi-malware','primary-cursor-claude-extension-compromise','primary-litellm-release-compromise-october','primary-litellm-admin-api-observed-attacks',
+    'primary-jfrog-agent-takeout','primary-kaspersky-pickle-models','primary-air-ai-hulud-repository-config','primary-bitdefender-agent-repository-malware','primary-agent-framework-pypi-malware','primary-cursor-claude-extension-compromise','primary-litellm-release-compromise-october','primary-litellm-admin-api-observed-attacks',
     'pdf-2026-0007','expanded-chaindrop-agent-hooks','expanded-ollama-pull-ssrf-observed','expanded-litellm-guardrail-exploit-attempts']));
-  assert.equal(filterItems(items,{...filters,period:'7'},new Set(),meta.updatedAt).length,1);
+  assert.equal(filterItems(items,{...filters,period:'7'},new Set(),meta.updatedAt).length,2);
   assert.equal(filterItems(items,{...filters,q:'no-match-985'}).length,0);
   assert.deepEqual(filterItems(items).map(item=>item.id),filterItems(facts).map(item=>item.id));
   assert.deepEqual(filterItems(items,{sort:'oldest'}).map(item=>item.id),filterItems(facts,{sort:'oldest'}).map(item=>item.id));
