@@ -11,8 +11,8 @@
     "primaryRecords": 244,
     "cveRecords": 110,
     "activeSources": 57,
-    "siteUrl": "http://127.0.0.1:4173/",
-    "preview": true,
+    "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
+    "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
