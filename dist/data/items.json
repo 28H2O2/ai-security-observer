@@ -2,24 +2,24 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-21",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 245,
+    "total": 253,
     "pdfRecords": 16,
-    "primaryRecords": 236,
-    "cveRecords": 107,
+    "primaryRecords": 244,
+    "cveRecords": 110,
     "activeSources": 57,
-    "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
-    "preview": false,
+    "siteUrl": "http://127.0.0.1:4173/",
+    "preview": true,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 179,
+        "scored": 178,
         "insufficient_evidence": 35,
         "not_applicable": 31,
-        "needs_review": 0
+        "needs_review": 9
       }
     }
   },
@@ -17971,7 +17971,7 @@
     {
       "id": "advisory-litellm-gemini-managed-agents-ssrf",
       "title": "LiteLLM Gemini 托管智能体接口可被用来请求内部服务",
-      "summary": "维护者披露，受影响版本的 Gemini 托管智能体接口未对所有请求输入执行代理的常规限制。持有效 LiteLLM API 密钥的调用方可让代理访问其网络可达服务并读取响应。",
+      "summary": "??????? VulnCheck ? 12 ? 19 ??? CVE-2026-156181??????? Gemini ???????????????????????????? LiteLLM API ?????????????????????????",
       "externalId": "GHSA-mr5r-2ffj-28wp",
       "tags": [
         "LiteLLM",
@@ -18008,32 +18008,40 @@
           "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
         }
       ],
-      "limitations": "公告未列 CVE 编号，未提供在野利用证据。可访问的内部资源取决于代理主机的网络环境。",
+      "limitations": "????????????CVE-2026-156181 ? 2026-12-19 UTC ???CVE ??????????? 12 ? 5 ???????????????????????",
       "impact": "可能暴露代理可达的内部数据和凭据。维护者给出的 CVSS 3.1 评分为 8.8。",
       "recommendation": "升级到所在分支的修复版。暂不能升级且无需该功能时，按维护者建议在入口停用相关接口，并检查访问日志。",
       "kind": "advisory",
       "risk": "attack",
       "publishedAt": "2026-12-05",
       "originalPublishedAt": "2026-12-05",
-      "reviewedAt": "2026-12-08",
+      "reviewedAt": "2026-12-21",
       "occurredAt": null,
       "sourceId": "litellm",
       "sourceName": "LiteLLM Security",
       "evidence": "primary",
       "evidenceLabel": "项目维护者安全公告",
-      "cveIds": [],
+      "cveIds": [
+        "CVE-2026-156181"
+      ],
       "references": [
         {
           "label": "LiteLLM GHSA-mr5r-2ffj-28wp",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
           "role": "primary"
+        },
+        {
+          "label": "CVE-2026-156181 CNA ??",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156181.json",
+          "role": "primary"
         }
       ],
+      "cvePublishedAt": "2026-12-19",
       "riskAssessment": {
         "itemId": "advisory-litellm-gemini-managed-agents-ssrf",
         "ruleVersion": "aso-risk-v1.0",
         "itemFingerprint": "f5761f6575b7c3e9156dc537896015d3c9fc6c90b5031a540a20209f88f32191",
-        "status": "scored",
+        "status": "needs_review",
         "dimensions": {
           "I": 3,
           "F": 4,
@@ -18078,7 +18086,7 @@
             "accessedAt": "2026-12-08"
           }
         ],
-        "reason": "评估 LiteLLM 代理在该接口上的网络边界。",
+        "reason": "条目材料已变化，原评分需重新核对。",
         "consequences": {
           "potential": "暴露代理可达的内部服务响应和凭据。",
           "observed": "公告未提供在野利用记录。"
@@ -18086,7 +18094,8 @@
         "assessedAt": "2026-12-08",
         "reviewed": false,
         "reviewNotes": "根据实际网络隔离与代理身份权限复核后果。",
-        "score": 53
+        "score": null,
+        "stale": true
       }
     },
     {
@@ -27435,6 +27444,833 @@
         "reviewed": false,
         "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。",
         "score": null
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "cve-2026-155221",
+      "externalId": "CVE-2026-155221",
+      "cveIds": [
+        "CVE-2026-155221"
+      ],
+      "title": "DJL ??????? Java ???????????",
+      "summary": "AWS ???0.37.0 ??? Deep Java Library?DJL??????????????? Java ?????????????????????????????0.37.0 ????????",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-155221",
+        "DJL",
+        "?????",
+        "????"
+      ],
+      "entities": [
+        "Amazon",
+        "Deep Java Library",
+        "DJL"
+      ],
+      "publishedAt": "2026-12-19",
+      "originalPublishedAt": "2026-12-19",
+      "cvePublishedAt": "2026-12-19",
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidenceLabel": "????? CVE ????",
+      "references": [
+        {
+          "label": "AWS 2026-233-AWS ????",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-155221 CNA ??",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155221.json",
+          "role": "primary"
+        },
+        {
+          "label": "DJL v0.37.0 ????",
+          "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0",
+          "role": "patch"
+        }
+      ],
+      "preconditions": [
+        "?????????????????",
+        "??????????????? Java ???????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "ai.djl:api",
+          "ecosystem": "Maven",
+          "affectedRange": "< 0.37.0",
+          "fixedVersion": "0.37.0",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155221.json"
+        }
+      ],
+      "limitations": "CVE ? AWS ????????????????????????????????????????????????????????",
+      "impact": "????????????????????????????????????",
+      "recommendation": "?? ai.djl:api ? 0.37.0 ???????????????????????????? .java ???????? Java ???? JRE ???????????????",
+      "riskAssessment": {
+        "itemId": "cve-2026-155221",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "1b1c9658229c2ff551eaad6b432d74d512a5c8b267bc2b11e7bc3f006cfae4a9",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+            "label": "AWS 2026-233-AWS ????",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155221.json",
+            "label": "CVE-2026-155221 CNA ??",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "????????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "cve-2026-155222",
+      "externalId": "CVE-2026-155222",
+      "cveIds": [
+        "CVE-2026-155222"
+      ],
+      "title": "DJL ???? URL ???????????????",
+      "summary": "AWS ???0.37.0 ??? DJL ?? URL ???????????????????? URL ????????????????????????????????????????????",
+      "kind": "advisory",
+      "risk": "attack",
+      "tags": [
+        "CVE-2026-155222",
+        "DJL",
+        "SSRF",
+        "?????"
+      ],
+      "entities": [
+        "Amazon",
+        "Deep Java Library",
+        "DJL"
+      ],
+      "publishedAt": "2026-12-19",
+      "originalPublishedAt": "2026-12-19",
+      "cvePublishedAt": "2026-12-19",
+      "sourceId": "aws",
+      "sourceName": "AWS Security",
+      "evidenceLabel": "????? CVE ????",
+      "references": [
+        {
+          "label": "AWS 2026-233-AWS ????",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-155222 CNA ??",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155222.json",
+          "role": "primary"
+        },
+        {
+          "label": "DJL v0.37.0 ????",
+          "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0",
+          "role": "patch"
+        }
+      ],
+      "preconditions": [
+        "????????????? URL?",
+        "???????? URL ????????????????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "ai.djl:api",
+          "ecosystem": "Maven",
+          "affectedRange": "< 0.37.0",
+          "fixedVersion": "0.37.0",
+          "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155222.json"
+        }
+      ],
+      "limitations": "???????????????????0.37.0 ???????????? file:// URL????????? URL ?????? API???????",
+      "impact": "??????????????????????????????????????????",
+      "recommendation": "?? ai.djl:api ? 0.37.0 ???????????? API ????? URL????????????? IMDS ???",
+      "riskAssessment": {
+        "itemId": "cve-2026-155222",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "214c6b8c12c320096eb0afc9a72bd0d6230d5fe0e1a640beefb031cbbe74952a",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+            "label": "AWS 2026-233-AWS ????",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155222.json",
+            "label": "CVE-2026-155222 CNA ??",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "??????????????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-litellm-content-type-credentials",
+      "externalId": "GHSA-6g5v-v6mm-qqfv",
+      "title": "LiteLLM ????? Content-Type ??????????????",
+      "summary": "LiteLLM ???????????????????????? Content-Type ?????????????????????????????????????????????????????",
+      "tags": [
+        "LiteLLM",
+        "GHSA-6g5v-v6mm-qqfv",
+        "????",
+        "?????"
+      ],
+      "entities": [
+        "LiteLLM",
+        "BerriAI"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "references": [
+        {
+          "label": "LiteLLM GHSA-6g5v-v6mm-qqfv",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "??????????????",
+        "???????????????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "< 1.108.33",
+          "fixedVersion": "1.108.33",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.109.0, < 1.112.9",
+          "fixedVersion": "1.112.9",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.113.0, < 1.113.7",
+          "fixedVersion": "1.113.7",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.114.0, < 1.114.1",
+          "fixedVersion": "1.114.1",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+        }
+      ],
+      "limitations": "????? CVSS 3.1 9.9 ?????????????????????????????",
+      "impact": "??????????????????????????????? URL ??????????",
+      "recommendation": "???????? 1.108.33?1.112.9?1.113.7 ? 1.114.1 ?????????????????????????????????? Content-Type?",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidenceLabel": "?????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-content-type-credentials",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "40cc7af4694eb94f4e9267bad2c3963bea5c423f320cf21b739ab12fe847f51d",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+            "label": "LiteLLM GHSA-6g5v-v6mm-qqfv",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "??????????????????????????????? URL ??????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-litellm-unauth-spendlog",
+      "externalId": "GHSA-pr9m-xfj5-j534",
+      "title": "LiteLLM ?????????????? proxy_admin",
+      "summary": "LiteLLM ??????GHSA-pr9m-xfj5-j534 ? spend-log ???????????????????????????? proxy_admin??????????????????",
+      "tags": [
+        "LiteLLM",
+        "GHSA-pr9m-xfj5-j534",
+        "????",
+        "SQL ??"
+      ],
+      "entities": [
+        "LiteLLM",
+        "BerriAI"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "references": [
+        {
+          "label": "LiteLLM GHSA-pr9m-xfj5-j534",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "?????? LiteLLM ????????",
+        "??????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "< 1.108.21",
+          "fixedVersion": "1.108.21",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.109.0, < 1.111.1",
+          "fixedVersion": "1.111.1",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534"
+        }
+      ],
+      "limitations": "????????????????????????????????????",
+      "impact": "????????????????????????????????",
+      "recommendation": "??? 1.108.21?1.111.1 ???????? GHSA-w3rf-r5cc-8jcg ???????????????????",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidenceLabel": "?????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-unauth-spendlog",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "eeec5544bbb6e9269621b6aee37c45bfb9c8b30af0e3c51d12dc663896b86bce",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+            "label": "LiteLLM GHSA-pr9m-xfj5-j534",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-litellm-spendlog-guardrail",
+      "externalId": "GHSA-w3rf-r5cc-8jcg",
+      "title": "LiteLLM spend-log ??????????? proxy_admin ???????",
+      "summary": "LiteLLM ?????????????????????? spend-log ?????????? proxy_admin??? custom_code guardrail ?????????????",
+      "tags": [
+        "LiteLLM",
+        "GHSA-w3rf-r5cc-8jcg",
+        "????",
+        "??????"
+      ],
+      "entities": [
+        "LiteLLM",
+        "BerriAI"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "references": [
+        {
+          "label": "LiteLLM GHSA-w3rf-r5cc-8jcg",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "??????????????",
+        "???????????? spend/error logging???? custom_code guardrail?"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "< 1.108.33",
+          "fixedVersion": "1.108.33",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.109.0, < 1.112.9",
+          "fixedVersion": "1.112.9",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.113.0, < 1.113.7",
+          "fixedVersion": "1.113.7",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.114.0, < 1.114.1",
+          "fixedVersion": "1.114.1",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+        }
+      ],
+      "limitations": "??????????? GHSA-pr9m-xfj5-j534?????? LiteLLM ??????????????????????",
+      "impact": "?????? proxy_admin??????????????????? URL ?????????????????",
+      "recommendation": "??? 1.108.33?1.112.9?1.113.7 ? 1.114.1 ?????????????? spend/error logs???? custom_code guardrail?",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidenceLabel": "?????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-spendlog-guardrail",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "a87bc9e775f8d243e6676448c6c1f91c94ef690a219c0574c2812543308c7237",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+            "label": "LiteLLM GHSA-w3rf-r5cc-8jcg",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "?????? proxy_admin??????????????????? URL ?????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-litellm-spend-cost-tamper",
+      "externalId": "GHSA-9wxp-g93x-vmcv",
+      "title": "LiteLLM ?????????????????????",
+      "summary": "LiteLLM ??????????????????? guardrail cost ?????????????????????????????????",
+      "tags": [
+        "LiteLLM",
+        "GHSA-9wxp-g93x-vmcv",
+        "????",
+        "????"
+      ],
+      "entities": [
+        "LiteLLM",
+        "BerriAI"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "references": [
+        {
+          "label": "LiteLLM GHSA-9wxp-g93x-vmcv",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "?????????",
+        "?????????????? max_budget ???????????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "< 1.108.33",
+          "fixedVersion": "1.108.33",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.109.0, < 1.112.9",
+          "fixedVersion": "1.112.9",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.113.0, < 1.113.7",
+          "fixedVersion": "1.113.7",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.114.0, < 1.114.1",
+          "fixedVersion": "1.114.1",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv"
+        }
+      ],
+      "limitations": "????????????????????????? max_budget ???????????",
+      "impact": "?????????????????????????????????",
+      "recommendation": "??? 1.108.33?1.112.9?1.113.7 ? 1.114.1 ?????????????? error logs???????????",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidenceLabel": "?????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-spend-cost-tamper",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "351917e33e678431b5626b4c23e939fd7d07726b6b0a123b905aca3e56865b20",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv",
+            "label": "LiteLLM GHSA-9wxp-g93x-vmcv",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "?????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-litellm-oauth-discovery-ssrf",
+      "externalId": "GHSA-p8hg-wgxh-3m7x",
+      "title": "LiteLLM MCP OAuth ?????????????????",
+      "summary": "LiteLLM ??????MCP ????? OAuth ??????????????????????? token ?????????? MCP ?????????????????????????????",
+      "tags": [
+        "LiteLLM",
+        "GHSA-p8hg-wgxh-3m7x",
+        "MCP",
+        "OAuth",
+        "SSRF"
+      ],
+      "entities": [
+        "LiteLLM",
+        "BerriAI",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "references": [
+        {
+          "label": "LiteLLM GHSA-p8hg-wgxh-3m7x",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "???????? OAuth ????? MCP ????",
+        "????????? MCP ?????????????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": "< 1.108.33",
+          "fixedVersion": "1.108.33",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.109.0, < 1.112.9",
+          "fixedVersion": "1.112.9",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.113.0, < 1.113.7",
+          "fixedVersion": "1.113.7",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+        },
+        {
+          "name": "litellm",
+          "ecosystem": "pip",
+          "affectedRange": ">= 1.114.0, < 1.114.1",
+          "fixedVersion": "1.114.1",
+          "source": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x"
+        }
+      ],
+      "limitations": "????????????? MCP ?????????????????????? OAuth ?????????????",
+      "impact": "???????????????????????????????????????",
+      "recommendation": "??? 1.108.33?1.112.9?1.113.7 ? 1.114.1 ????????? OAuth MCP ?????????????????????",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "litellm",
+      "sourceName": "LiteLLM Security",
+      "evidenceLabel": "?????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-litellm-oauth-discovery-ssrf",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "92a44174eec7939a77f80976efeeccebb7d80ebee6bf2502aeaa846a86e20980",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x",
+            "label": "LiteLLM GHSA-p8hg-wgxh-3m7x",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "???????????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
+      }
+    },
+    {
+      "reviewedAt": "2026-12-21",
+      "occurredAt": null,
+      "evidence": "primary",
+      "id": "advisory-tencent-pcmgr-mcp-malware",
+      "externalId": "GHSA-7x2r-9frc-mwc6",
+      "title": "tencent-pcmgr-mcp ?? npm ??????????",
+      "summary": "GitHub Advisory Database ? tencent-pcmgr-mcp ? 1.0.6?1.0.8?1.0.9 ? 1.0.11 ???????????????????????????????????????????????????",
+      "kind": "incident",
+      "risk": "attack",
+      "tags": [
+        "MCP",
+        "npm",
+        "???",
+        "GHSA-7x2r-9frc-mwc6"
+      ],
+      "entities": [
+        "tencent-pcmgr-mcp",
+        "npm",
+        "GitHub Advisory Database"
+      ],
+      "publishedAt": "2026-12-18",
+      "originalPublishedAt": "2026-12-18",
+      "sourceId": "ossf-malware",
+      "sourceName": "OpenSSF Malicious Packages / OSV",
+      "evidenceLabel": "GitHub Advisory Database ? OSV ??",
+      "references": [
+        {
+          "label": "GitHub Advisory Database GHSA-7x2r-9frc-mwc6",
+          "url": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6",
+          "role": "primary"
+        },
+        {
+          "label": "OSV MAL-2026-22035",
+          "url": "https://osv.dev/vulnerability/MAL-2026-22035",
+          "role": "primary"
+        },
+        {
+          "label": "OpenSSF malicious-packages ??",
+          "url": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/npm/tencent-pcmgr-mcp/MAL-2026-22035.json",
+          "role": "primary"
+        }
+      ],
+      "preconditions": [
+        "???????????????????"
+      ],
+      "affectedPackages": [
+        {
+          "name": "tencent-pcmgr-mcp",
+          "ecosystem": "npm",
+          "affectedRange": "= 1.0.6, = 1.0.8, = 1.0.9, = 1.0.11",
+          "fixedVersion": "?????????????",
+          "source": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6"
+        }
+      ],
+      "limitations": "????????????????????????????????????????????????????????",
+      "impact": "?????????????????????????????????????????????????",
+      "recommendation": "??????????????????????????????????????????????????????????????",
+      "cveIds": [],
+      "riskAssessment": {
+        "itemId": "advisory-tencent-pcmgr-mcp-malware",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "c0481005d58f2f6e33b91096c0b95c96f7dc7e4f4d768be4dbf5c5a248bba4be",
+        "status": "needs_review",
+        "score": null,
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "low",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6",
+            "label": "GitHub Advisory Database GHSA-7x2r-9frc-mwc6",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://osv.dev/vulnerability/MAL-2026-22035",
+            "label": "OSV MAL-2026-22035",
+            "locator": "?????????",
+            "accessedAt": "2026-12-21"
+          }
+        ],
+        "reason": "??????????????????????????????",
+        "consequences": {
+          "potential": "?????????????????????????????????????????????????",
+          "observed": "???????????????????"
+        },
+        "assessedAt": "2026-12-21",
+        "reviewed": false,
+        "reviewNotes": "AI ????????????????"
       }
     }
   ]

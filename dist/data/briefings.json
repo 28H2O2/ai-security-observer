@@ -1,10 +1,67 @@
 {
   "meta": {
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-21",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
+    {
+      "mode": "daily",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-155221",
+            "cve-2026-155222"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "total": 6,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "advisory-tencent-pcmgr-mcp-malware"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "advisory-litellm-content-type-credentials",
+            "advisory-litellm-oauth-discovery-ssrf",
+            "advisory-litellm-spend-cost-tamper",
+            "advisory-litellm-spendlog-guardrail",
+            "advisory-litellm-unauth-spendlog"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
     {
       "mode": "daily",
       "start": "2026-12-16",
@@ -2830,12 +2887,13 @@
       "mode": "weekly",
       "start": "2026-12-14",
       "end": "2026-12-20",
-      "total": 14,
+      "total": 22,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "advisory-tencent-pcmgr-mcp-malware",
             "primary-kaspersky-pickle-models",
             "primary-anthropic-gtg-23003-recruitment",
             "primary-jfrog-agent-takeout",
@@ -2846,6 +2904,13 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-155221",
+            "cve-2026-155222",
+            "advisory-litellm-content-type-credentials",
+            "advisory-litellm-oauth-discovery-ssrf",
+            "advisory-litellm-spend-cost-tamper",
+            "advisory-litellm-spendlog-guardrail",
+            "advisory-litellm-unauth-spendlog",
             "cve-2026-115499",
             "cve-2026-135413",
             "cve-2026-135219",

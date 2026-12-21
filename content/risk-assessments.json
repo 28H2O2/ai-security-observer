@@ -15378,6 +15378,302 @@
       "assessedAt": "2026-12-17",
       "reviewed": false,
       "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。"
+    },
+    {
+      "itemId": "cve-2026-155221",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "1b1c9658229c2ff551eaad6b432d74d512a5c8b267bc2b11e7bc3f006cfae4a9",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "label": "AWS 2026-233-AWS ????",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155221.json",
+          "label": "CVE-2026-155221 CNA ??",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "????????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "cve-2026-155222",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "214c6b8c12c320096eb0afc9a72bd0d6230d5fe0e1a640beefb031cbbe74952a",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "label": "AWS 2026-233-AWS ????",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155222.json",
+          "label": "CVE-2026-155222 CNA ??",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "??????????????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-litellm-content-type-credentials",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "40cc7af4694eb94f4e9267bad2c3963bea5c423f320cf21b739ab12fe847f51d",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+          "label": "LiteLLM GHSA-6g5v-v6mm-qqfv",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "??????????????????????????????? URL ??????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-litellm-unauth-spendlog",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "eeec5544bbb6e9269621b6aee37c45bfb9c8b30af0e3c51d12dc663896b86bce",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+          "label": "LiteLLM GHSA-pr9m-xfj5-j534",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-litellm-spendlog-guardrail",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "a87bc9e775f8d243e6676448c6c1f91c94ef690a219c0574c2812543308c7237",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+          "label": "LiteLLM GHSA-w3rf-r5cc-8jcg",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "?????? proxy_admin??????????????????? URL ?????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-litellm-spend-cost-tamper",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "351917e33e678431b5626b4c23e939fd7d07726b6b0a123b905aca3e56865b20",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv",
+          "label": "LiteLLM GHSA-9wxp-g93x-vmcv",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "?????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-litellm-oauth-discovery-ssrf",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "92a44174eec7939a77f80976efeeccebb7d80ebee6bf2502aeaa846a86e20980",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x",
+          "label": "LiteLLM GHSA-p8hg-wgxh-3m7x",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "???????????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
+    },
+    {
+      "itemId": "advisory-tencent-pcmgr-mcp-malware",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "c0481005d58f2f6e33b91096c0b95c96f7dc7e4f4d768be4dbf5c5a248bba4be",
+      "status": "needs_review",
+      "score": null,
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "low",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6",
+          "label": "GitHub Advisory Database GHSA-7x2r-9frc-mwc6",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://osv.dev/vulnerability/MAL-2026-22035",
+          "label": "OSV MAL-2026-22035",
+          "locator": "?????????",
+          "accessedAt": "2026-12-21"
+        }
+      ],
+      "reason": "??????????????????????????????",
+      "consequences": {
+        "potential": "?????????????????????????????????????????????????",
+        "observed": "???????????????????"
+      },
+      "assessedAt": "2026-12-21",
+      "reviewed": false,
+      "reviewNotes": "AI ????????????????"
     }
   ]
 }

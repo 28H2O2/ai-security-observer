@@ -126,7 +126,7 @@
     "category": "database",
     "description": "筛选 AI 产品与工具链的官方 CVE 记录，结合项目公告核对影响、版本和修复条件。",
     "status": "checked",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-21",
     "notes": "首批人工核验 8 条，官方 CVE 固定提交为 cd661319d2df8a740dfc3dfe118a7e79fa82ba60，均附项目公告。来源不提供统一 AI 分类；当前为人工快照，未启用自动采集。列表沿用项目公告日期，CVE 编号发布时间单独展示。"
   },
   {
@@ -139,7 +139,7 @@
     "category": "database",
     "description": "为 AI 开源组件漏洞补充公告标识、受影响版本与修复信息。",
     "status": "checked",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-21",
     "notes": "示范 API 查询 HTTP 200 且 JSON 可解析；该查询不代表完整 AI 漏洞覆盖，正式接入需维护包名表与分页，尚未实现自动采集。2026-11-10 起另有 2 条无 CVE 编号的项目公告由人工读取收录，不代表已审阅该数据库。"
   },
   {
@@ -204,7 +204,7 @@
     "category": "vendor",
     "description": "补充 Bedrock、Q 与相关 AI 服务的官方漏洞和修复公告。",
     "status": "reference",
-    "checkedAt": "2026-10-23",
+    "checkedAt": "2026-12-21",
     "notes": "已核对官方页面给出的 RSS 链接；订阅仅保留近 30 天，尚未完成 XML 入口解析检查、未实现自动采集。"
   },
   {
@@ -230,7 +230,7 @@
     "category": "vendor",
     "description": "LiteLLM 项目方安全公告、事故复盘与修复说明。",
     "status": "reference",
-    "checkedAt": "2026-10-27",
+    "checkedAt": "2026-12-21",
     "notes": "本次人工读取事故公告与定稿复盘，未接入自动采集。初稿与定稿冲突时以定稿为准。"
   },
   {
@@ -645,7 +645,7 @@
     "category": "database",
     "description": "软件包恶意行为的研究者记录，经 OSV 分发。",
     "status": "reference",
-    "checkedAt": "2026-12-10",
+    "checkedAt": "2026-12-21",
     "notes": "本轮读取原始材料，未接入自动采集。"
   },
   {
