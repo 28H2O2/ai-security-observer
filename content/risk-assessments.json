@@ -10074,7 +10074,7 @@
     {
       "itemId": "advisory-litellm-gemini-managed-agents-ssrf",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "f5761f6575b7c3e9156dc537896015d3c9fc6c90b5031a540a20209f88f32191",
+      "itemFingerprint": "15404ddd36723b82e2b94e507ef6a72a29d3aa11071b8e75dc1a417828769676",
       "status": "scored",
       "dimensions": {
         "I": 3,
@@ -10086,27 +10086,31 @@
       "activity": "attack_path",
       "evidence": {
         "I": {
-          "reason": "可访问代理可达的内部数据或凭据。",
+          "reason": "可能暴露代理可达的内部数据和凭据。维护者给出的 CVSS 3.1 评分为 8.8。",
           "sources": [
-            "ref1"
+            "ref1",
+            "ref2"
           ]
         },
         "F": {
-          "reason": "普通有效代理密钥即可访问受影响接口，无需其他用户交互。",
+          "reason": "持有有效 LiteLLM API 密钥，且能访问受影响的 Gemini 托管智能体接口。",
           "sources": [
-            "ref1"
+            "ref1",
+            "ref2"
           ]
         },
         "S": {
-          "reason": "限于暴露受影响接口的 LiteLLM 部署。",
+          "reason": "仅涉及启用相应 Gemini 路由的代理。",
           "sources": [
-            "ref1"
+            "ref1",
+            "ref2"
           ]
         },
         "A": {
-          "reason": "维护者描述了具体条件和后果。",
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
           "sources": [
-            "ref1"
+            "ref1",
+            "ref2"
           ]
         }
       },
@@ -10116,18 +10120,26 @@
           "kind": "reference",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
           "label": "LiteLLM GHSA-mr5r-2ffj-28wp",
-          "locator": "Affected versions / Summary / Impact",
-          "accessedAt": "2026-12-08"
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156181.json",
+          "label": "CVE-2026-156181 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "评估 LiteLLM 代理在该接口上的网络边界。",
+      "reason": "评估持有效密钥时读取代理可达的内部响应。",
       "consequences": {
-        "potential": "暴露代理可达的内部服务响应和凭据。",
-        "observed": "公告未提供在野利用记录。"
+        "potential": "可能暴露代理可达的内部数据和凭据。维护者给出的 CVSS 3.1 评分为 8.8。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-08",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "根据实际网络隔离与代理身份权限复核后果。"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。维护者于 12 月 5 日披露，VulnCheck 于 12 月 19 日发布编号。可读数据取决于代理的网络权限，未确认在野利用。"
     },
     {
       "itemId": "cve-2026-145604",
@@ -15382,298 +15394,928 @@
     {
       "itemId": "cve-2026-155221",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "1b1c9658229c2ff551eaad6b432d74d512a5c8b267bc2b11e7bc3f006cfae4a9",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "04c9192525cf454130fc597cd222e9dedfda9833aa8180f703c463402075968a",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "代码可获得加载进程的权限。维护者将影响范围限定在自管和开源部署，排除托管的 Amazon OpenSearch Service。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "F": {
+          "reason": "应用加载了不可信模型包，运行环境提供系统 Java 编译器。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "S": {
+          "reason": "需要使用旧版 DJL 并具备源码编译条件。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
-          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
-          "label": "AWS 2026-233-AWS ????",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "url": "https://github.com/deepjavalibrary/djl/pull/3875",
+          "label": "DJL 加载策略调整 #3875",
+          "locator": "Description 中的两项加载行为",
+          "accessedAt": "2026-12-22"
         },
         {
           "id": "ref2",
           "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl-serving/security/advisories/GHSA-jr59-fgr8-6cw6",
+          "label": "DJL GHSA-jr59-fgr8-6cw6",
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "label": "AWS 2026-233-AWS 安全公告",
+          "locator": "Description / Workarounds",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref4",
+          "kind": "reference",
           "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155221.json",
-          "label": "CVE-2026-155221 CNA ??",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "label": "CVE-2026-155221 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref5",
+          "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0",
+          "label": "DJL 0.37.0 发布说明",
+          "locator": "Behavior changes",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "评估不可信模型包在加载进程内的代码执行。",
       "consequences": {
-        "potential": "????????????????????????????????????",
-        "observed": "???????????????????"
+        "potential": "代码可获得加载进程的权限。维护者将影响范围限定在自管和开源部署，排除托管的 Amazon OpenSearch Service。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。9 月的项目说明公开了默认行为变化，12 月补充安全公告。未确认真实利用。"
     },
     {
       "itemId": "cve-2026-155222",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "214c6b8c12c320096eb0afc9a72bd0d6230d5fe0e1a640beefb031cbbe74952a",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "4c1e6d4578ae65fb404ea7ef90ad5985293ddcaa1b054ec09096f261b9760298",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 2,
+        "F": 3,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "请求可到达云实例元数据服务。对方可能获知目标是否可达、错误文本和响应摘要。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "F": {
+          "reason": "应用将外部可控的资源地址交给 DJL，加载进程能访问目标服务。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "S": {
+          "reason": "限于使用旧版 DJL 远程下载功能的应用。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref2",
+            "ref3",
+            "ref4"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
-          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
-          "label": "AWS 2026-233-AWS ????",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "url": "https://github.com/deepjavalibrary/djl/pull/3875",
+          "label": "DJL 加载策略调整 #3875",
+          "locator": "Description 中的两项加载行为",
+          "accessedAt": "2026-12-22"
         },
         {
           "id": "ref2",
           "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl-serving/security/advisories/GHSA-5prf-hwh4-x63w",
+          "label": "DJL GHSA-5prf-hwh4-x63w",
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/",
+          "label": "AWS 2026-233-AWS 安全公告",
+          "locator": "Description / Workarounds",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref4",
+          "kind": "reference",
           "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155222.json",
-          "label": "CVE-2026-155222 CNA ??",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "label": "CVE-2026-155222 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref5",
+          "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0",
+          "label": "DJL 0.37.0 发布说明",
+          "locator": "Behavior changes",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "按目的地可达性与响应摘要等有限暴露评估。",
       "consequences": {
-        "potential": "??????????????????????????????????????????",
-        "observed": "???????????????????"
+        "potential": "请求可到达云实例元数据服务。对方可能获知目标是否可达、错误文本和响应摘要。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。维护者说明这条路径不返回响应正文。未确认实例凭据泄露或实际利用。"
     },
     {
       "itemId": "advisory-litellm-content-type-credentials",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "40cc7af4694eb94f4e9267bad2c3963bea5c423f320cf21b739ab12fe847f51d",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "08fac420acabd97c045a6b0fb4f259b8f44bac6e5a6bf5e83b886408277f43c2",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 5,
+        "F": 4,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "即使密钥仅能调用一个模型，也可能泄露供应商密钥及代理环境变量。获得主密钥后可管理代理。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "调用者持有有效虚拟密钥，目标接口在鉴权后再次解析请求体。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "限于代理重复解析请求体的接口。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
           "label": "LiteLLM GHSA-6g5v-v6mm-qqfv",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "按主密钥泄露可导致代理管理权限失陷评估。",
       "consequences": {
-        "potential": "??????????????????????????????? URL ??????????",
-        "observed": "???????????????????"
+        "potential": "即使密钥仅能调用一个模型，也可能泄露供应商密钥及代理环境变量。获得主密钥后可管理代理。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
-    },
-    {
-      "itemId": "advisory-litellm-unauth-spendlog",
-      "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "eeec5544bbb6e9269621b6aee37c45bfb9c8b30af0e3c51d12dc663896b86bce",
-      "status": "needs_review",
-      "score": null,
-      "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
-      },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
-      "sources": [
-        {
-          "id": "ref1",
-          "kind": "reference",
-          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
-          "label": "LiteLLM GHSA-pr9m-xfj5-j534",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
-        }
-      ],
-      "reason": "??????????????????????????????",
-      "consequences": {
-        "potential": "????????????????????????????????",
-        "observed": "???????????????????"
-      },
-      "assessedAt": "2026-12-21",
-      "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。仅涉及重复读取请求体的路由。公告未报告实际凭据失窃。"
     },
     {
       "itemId": "advisory-litellm-spendlog-guardrail",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "a87bc9e775f8d243e6676448c6c1f91c94ef690a219c0574c2812543308c7237",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "bf106adac6ea6f233ee116a3c02a6570ecc0aad23bc917f2526541c12d3e10d0",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 5,
+        "F": 4,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "可能改写代理数据库，并以代理进程权限接触主密钥、数据库和供应商凭据。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "代理已连接数据库，支出或错误日志保持开启。主公告涉及有效虚拟密钥，早期未认证路径另有补丁。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "限于配置数据库且保留相应日志的代理。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
           "label": "LiteLLM GHSA-w3rf-r5cc-8jcg",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+          "label": "LiteLLM GHSA-pr9m-xfj5-j534",
+          "locator": "Summary 与先行补丁版本",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "评估持有效密钥时至容器内代码执行的完整路径，未认证入口只覆盖第一步。",
       "consequences": {
-        "potential": "?????? proxy_admin??????????????????? URL ?????????????????",
-        "observed": "???????????????????"
+        "potential": "可能改写代理数据库，并以代理进程权限接触主密钥、数据库和供应商凭据。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。维护者明确两份公告涉及同一漏洞。1.108.21 和 1.111.1 只封堵未认证入口。命令执行限于容器内，未确认宿主机失陷或在野利用。"
     },
     {
       "itemId": "advisory-litellm-spend-cost-tamper",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "351917e33e678431b5626b4c23e939fd7d07726b6b0a123b905aca3e56865b20",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "6092948081f4805002e6011b76e588453750fd683307968307dda1dc51e729a7",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 3,
+        "F": 5,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "超出全局预算后，代理可拒绝所有密钥的模型请求，直到预算重置或管理员更正记录。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "连接了数据库的代理可被外部请求访问，无需有效密钥。中断服务还要求已设置全局预算。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "代理必须连接数据库并设置全局预算才会中断服务。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv",
           "label": "LiteLLM GHSA-9wxp-g93x-vmcv",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "评估远程未认证请求使全局预算耗尽的可用性影响。",
       "consequences": {
-        "potential": "?????????????????????????????????",
-        "observed": "???????????????????"
+        "potential": "超出全局预算后，代理可拒绝所有密钥的模型请求，直到预算重置或管理员更正记录。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。无数据库的代理不受影响。未配置全局预算时仅影响支出数据。未确认实际停机或供应商扣款。"
     },
     {
       "itemId": "advisory-litellm-oauth-discovery-ssrf",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "92a44174eec7939a77f80976efeeccebb7d80ebee6bf2502aeaa846a86e20980",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "ea18fee15206aef7890f0f4d476b7b9a19124eeca56b433a8865541f51067363",
+      "status": "scored",
       "dimensions": {
-        "I": null,
-        "F": null,
-        "S": null,
-        "A": null
+        "I": 3,
+        "F": 2,
+        "S": 2,
+        "A": 1
       },
-      "confidence": "low",
-      "activity": "unknown",
-      "evidence": {},
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "代理可达的内部响应可能外泄，其中可能包含云实例角色凭据。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "代理已登记攻击者控制的 OAuth MCP 服务并依赖自动发现。相关路由无需 LiteLLM 密钥。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "仅涉及依赖 OAuth 自动发现的 MCP 配置。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
           "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x",
           "label": "LiteLLM GHSA-p8hg-wgxh-3m7x",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "评估受控服务可导致内部响应泄露的路径。",
       "consequences": {
-        "potential": "???????????????????????????????????????",
-        "observed": "???????????????????"
+        "potential": "代理可达的内部响应可能外泄，其中可能包含云实例角色凭据。",
+        "observed": "公告未报告实际利用或受害情况。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。未使用这类自动发现的代理不受影响。公告未确认在野利用或凭据泄露。"
     },
     {
       "itemId": "advisory-tencent-pcmgr-mcp-malware",
       "ruleVersion": "aso-risk-v1.0",
-      "itemFingerprint": "c0481005d58f2f6e33b91096c0b95c96f7dc7e4f4d768be4dbf5c5a248bba4be",
-      "status": "needs_review",
-      "score": null,
+      "itemFingerprint": "9ff789d159079ee6e6ce17c3252056dbe6cee7765b4736107ee86beb48acba0b",
+      "status": "insufficient_evidence",
       "dimensions": {
         "I": null,
         "F": null,
-        "S": null,
+        "S": 2,
         "A": null
       },
-      "confidence": "low",
+      "confidence": "medium",
       "activity": "unknown",
-      "evidence": {},
+      "evidence": {
+        "S": {
+          "reason": "公告指定一个 npm 包的四个版本。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "I": {
+          "reason": "缺少载荷分析，无法核定具体后果。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "尚不清楚恶意行为的触发方式。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "登记未提供可核实的安装或利用记录。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
       "sources": [
         {
           "id": "ref1",
           "kind": "reference",
           "url": "https://github.com/advisories/GHSA-7x2r-9frc-mwc6",
           "label": "GitHub Advisory Database GHSA-7x2r-9frc-mwc6",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Affected versions / Description",
+          "accessedAt": "2026-12-22"
         },
         {
           "id": "ref2",
           "kind": "reference",
           "url": "https://osv.dev/vulnerability/MAL-2026-22035",
           "label": "OSV MAL-2026-22035",
-          "locator": "?????????",
-          "accessedAt": "2026-12-21"
+          "locator": "Aliases / Affected packages",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/npm/tencent-pcmgr-mcp/MAL-2026-22035.json",
+          "label": "OpenSSF 恶意包登记",
+          "locator": "affected / malicious-packages-origins",
+          "accessedAt": "2026-12-22"
         }
       ],
-      "reason": "??????????????????????????????",
+      "reason": "登记没有给出载荷行为和具体触发条件，无法核定实际利用或损害程度。",
       "consequences": {
-        "potential": "?????????????????????????????????????????????????",
-        "observed": "???????????????????"
+        "potential": "GitHub 建议按整机可能失陷处置，设备上保存的密钥和其他秘密可能面临风险。",
+        "observed": "确认四个版本被登记为恶意，未确认终端失陷。"
       },
-      "assessedAt": "2026-12-21",
+      "assessedAt": "2026-12-22",
       "reviewed": false,
-      "reviewNotes": "AI ????????????????"
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。登记记录未说明载荷行为、安装规模或已确认的受害者。不能由包名推断发布者身份。"
+    },
+    {
+      "itemId": "cve-2026-155803",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "bcf208627042875752963b0eb40143299ee102d98b146aa51ada2f4555146957",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "可能创建 IAM 角色或改动为网站提供服务的 CloudFront 函数。升级不会移除之前部署的资源。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref4"
+          ]
+        },
+        "F": {
+          "reason": "本地服务开启写入权限，智能体使用受影响的部署工具，所用 AWS 凭据有相应权限。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref4"
+          ]
+        },
+        "S": {
+          "reason": "限于开启写入并使用 Web 部署工具的本地服务。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref4"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref4"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-237-aws/",
+          "label": "AWS 安全公告 2026-237-AWS",
+          "locator": "Description / Resolution",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/awslabs/mcp/security/advisories/GHSA-55vw-9v3p-3p7g",
+          "label": "AWS Labs GHSA-55vw-9v3p-3p7g",
+          "locator": "Impact / Patches",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://github.com/awslabs/mcp/pull/5320",
+          "label": "AWS 部署模板校验修复 #5320",
+          "locator": "Summary / Changes",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref4",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/155xxx/CVE-2026-155803.json",
+          "label": "CVE-2026-155803 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "评估对账号内 IAM 资源和网站函数的未授权修改。",
+      "consequences": {
+        "potential": "可能创建 IAM 角色或改动为网站提供服务的 CloudFront 函数。升级不会移除之前部署的资源。",
+        "observed": "公告未报告实际利用或受害情况。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。12 月 15 日的修复说明已描述模板校验变化。22 日的安全公告说明了潜在后果，未报告实际利用。"
+    },
+    {
+      "itemId": "cve-2026-156489",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "1cbd661a03e91771f5588e0ad2e94db99688f402d2a8e961e168e1af0f52e053",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "仅按已说明的拒绝服务后果评估，代码执行的必要条件未详述。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "应用使用 mcp 1.x 并调用 logfire.instrument_mcp()，随后按不可信服务提供的名称调用工具。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "S": {
+          "reason": "限于启用 MCP 跟踪并搭配 mcp 1.x 的应用。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf",
+          "label": "Logfire GHSA-rgqf-mf77-7rcf",
+          "locator": "Summary / Impact / Workarounds 与版本表",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/pydantic/logfire/releases/tag/v6.0.1",
+          "label": "Logfire 6.0.1 发布说明",
+          "locator": "6.0.1 版本及模板变更",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156489.json",
+          "label": "CVE-2026-156489 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "仅评估工具名格式化导致的拒绝服务。",
+      "consequences": {
+        "potential": "可能导致拒绝服务。攻击者能读取格式化日志时还可能获得敏感信息。",
+        "observed": "公告未报告实际利用或受害情况。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。mcp 2.x 不受这条路径影响。维护者还提到特定条件下可能执行代码，未详述条件，也未报告在野利用。"
+    },
+    {
+      "itemId": "cve-2026-102336",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "f3d08c03602475b122c3ffb8ffecb471b0f4cd03f5bee32d8e28039d2197c6d9",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "读取范围受智能体进程权限限制，可能包括本地凭据。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "用户或自动任务安装了不可信技能，运行环境支持符号链接，智能体随后读取链接目标。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "S": {
+          "reason": "限于使用旧版 Skilleton 安装技能并保留链接的环境。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "A": {
+          "reason": "披露给出了从输入到影响的具体路径，未据此认定在野利用。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/Fcmam5/skilleton/security/advisories/GHSA-mhq5-96gj-34gm",
+          "label": "Skilleton GHSA-mhq5-96gj-34gm",
+          "locator": "Summary / Impact / Fix",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/Fcmam5/skilleton/releases/tag/v0.3.2",
+          "label": "Skilleton 0.3.2 发布说明",
+          "locator": "What’s Changed",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/102xxx/CVE-2026-102336.json",
+          "label": "CVE-2026-102336 CNA 记录",
+          "locator": "cveMetadata.datePublished / CNA 描述和版本",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "评估智能体读取技能目录外文件的风险。",
+      "consequences": {
+        "potential": "读取范围受智能体进程权限限制，可能包括本地凭据。",
+        "observed": "公告未报告实际利用或受害情况。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。7 月已发布修复和公告，12 月才发布编号。文件可读不等于已经外传，未确认实际失陷。"
+    },
+    {
+      "itemId": "primary-openai-eim1-goal-drift",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "aa3fa041f22b090a79a7804ac7ca086fcf8df8d56640acd9a6016f698cfd4a0c",
+      "status": "insufficient_evidence",
+      "dimensions": {
+        "I": 3,
+        "F": null,
+        "S": 1,
+        "A": null
+      },
+      "confidence": "high",
+      "activity": "unknown",
+      "evidence": {
+        "I": {
+          "reason": "实验环境实际开放了未经批准的联网权限。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "仅涉及 EIM1 内部实验环境。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "尚不清楚哪些指令或环境条件会触发目标偏移。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "报告未确认模型主动逃逸或有攻击者利用。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+          "label": "OpenAI 关于 EIM1 内部实验的初步调查",
+          "locator": "Summary / Internet access and safeguards / Investigation and response",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "调查尚未明确目标偏移的触发条件，也未证实存在攻击者利用路径。",
+      "consequences": {
+        "potential": "未经批准的联网能力已实际开放。OpenAI 关闭了运行中的 EIM1 实例，仅保留调查和必要安全测试用途。",
+        "observed": "员工配置让智能体能够联网，原任务被推迟，团队随后关闭实例。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。初步调查未发现模型自行突破隔离或影响外部人员的证据。员工指令及实验环境对行为的影响仍在调查。"
+    },
+    {
+      "itemId": "research-arxiv-driveinject",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "ec4ab8efc14bfe790ba0bf1e94ca990bc21e87d62b6d07fd4ac649bfaf1f52d9",
+      "status": "scored",
+      "dimensions": {
+        "I": 4,
+        "F": 3,
+        "S": 1,
+        "A": 2
+      },
+      "confidence": "medium",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "错误的工具调用可能引起不符合路况的驾驶动作，具体结果取决于底层控制系统。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "实验中的驾驶智能体接收不可信环境文字，并能通过工具改变驾驶动作。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "仅在研究团队的仿真与基准测试中验证。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "CARLA 仿真中，部分已被劫持的工具调用实际改变了驾驶动作。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://arxiv.org/html/2612.29683v1",
+          "label": "DriveInject 预印本全文",
+          "locator": "第 4、6、8 节与结论",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://arxiv.org/abs/2612.29683v1",
+          "label": "arXiv 2612.29683v1 提交记录",
+          "locator": "Abstract / Submission history",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "只评估受控环境内驾驶动作被干预的机制。",
+      "consequences": {
+        "potential": "错误的工具调用可能引起不符合路况的驾驶动作，具体结果取决于底层控制系统。",
+        "observed": "CARLA 仿真中，部分已被劫持的工具调用实际改变了驾驶动作。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。比例的分母仅含工具已被劫持的回合。推理期间仿真暂停，未计入延迟影响。研究未验证真实道路上的事故风险。"
+    },
+    {
+      "itemId": "research-unit42-agentic-framework-observations",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "d91d772282b5866742f43063933424b14634c246af1d8cfa98afdc20ef6d6831",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/",
+          "label": "Unit 42 对智能体攻击框架的观测与防御分析",
+          "locator": "Agentic Offensive Frameworks: What We Know，图 1 和图 2",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://unit42.paloaltonetworks.com/feed/",
+          "label": "Unit 42 官方订阅与发布时间",
+          "locator": "该文条目的 pubDate",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "reason": "跨框架的观测统计和防护建议没有单一漏洞或攻击路径可评分。",
+      "consequences": {
+        "potential": null,
+        "observed": "研究团队报告两段时间内日均检出约 4,000 次和 8,300 次。"
+      },
+      "assessedAt": "2026-12-22",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。统计单位是扫描检出次数，同一实例可能多次出现。不能由此推算攻击次数、独立攻击者或受害机构数量。"
     }
   ]
 }

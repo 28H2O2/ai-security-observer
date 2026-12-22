@@ -25,6 +25,7 @@ function toast(text){const el=document.querySelector('#toast');el.textContent=te
 function route(){
  const hash=location.hash.replace(/^#\/?/,'')||'feed';const [path,query='']=hash.split('?');const params=new URLSearchParams(query);let [view,id='']=path.split('/');
  if(['bookmarks','about'].includes(view))view='feed';try{id=decodeURIComponent(id);}catch{id='';}
+ if(view==='item')id=items.find(item=>item.mergedFrom?.includes(id))?.id??id;
  return {view,id,params,q:params.get('q')||'',source:params.get('source')||'all',topic:params.get('topic')||'all',risk:params.get('risk')||'all',evidence:params.get('evidence')||'all',assessment:params.get('assessment')||'all',period:params.get('period')||'all',sort:params.get('sort')||'latest',unread:params.get('unread')==='1'};
 }
 function setParam(key,value,{replace=false}={}){

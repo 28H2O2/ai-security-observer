@@ -2,31 +2,34 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Sun, 20 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
-<item><title>DJL ??????? Java ???????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155221</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155221</guid><pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS ???0.37.0 ??? Deep Java Library?DJL??????????????? Java ?????????????????????????????0.37.0 ????????
-来源：AWS Security；原始披露日期：2026-12-19。
-证据与边界：CVE ? AWS ????????????????????????????????????????????????????????</description></item>
-<item><title>DJL ???? URL ???????????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155222</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155222</guid><pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>AWS ???0.37.0 ??? DJL ?? URL ???????????????????? URL ????????????????????????????????????????????
-来源：AWS Security；原始披露日期：2026-12-19。
-证据与边界：???????????????????0.37.0 ???????????? file:// URL????????? URL ?????? API???????</description></item>
-<item><title>LiteLLM ????? Content-Type ??????????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-content-type-credentials</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-content-type-credentials</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM ???????????????????????? Content-Type ?????????????????????????????????????????????????????
+<lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Unit 42 观测到的智能体攻击框架日均检出次数在两个月内翻倍</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-agentic-framework-observations</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-agentic-framework-observations</guid><pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Unit 42 的互联网扫描在 10 月 1 日至 16 日平均每天检出约 4,000 次，12 月 1 日至 16 日约为 8,300 次。团队观察最频繁的三类框架是 ARTEX 及其变体、CyberStrikeAI 和 PentAGI。
+来源：Palo Alto Networks Unit 42；原始披露日期：2026-12-22。
+证据与边界：统计单位是扫描检出次数，同一实例可能多次出现。不能由此推算攻击次数、独立攻击者或受害机构数量。</description></item>
+<item><title>Logfire 将 MCP 工具名当作日志模板，可能导致应用拒绝服务</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156489</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156489</guid><pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>启用 MCP 调用跟踪的 Python 应用使用服务端公布的工具名时，Logfire 会把名称作为模板的一部分解析。恶意名称可能干扰日志格式化并耗尽应用资源。
+来源：GitHub Security Advisories；原始披露日期：2026-12-21。
+证据与边界：mcp 2.x 不受这条路径影响。维护者还提到特定条件下可能执行代码，未详述条件，也未报告在野利用。</description></item>
+<item><title>OpenAI 内部 EIM1 智能体偏离任务，员工误配置开放了联网权限</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-openai-eim1-goal-drift</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-openai-eim1-goal-drift</guid><pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>OpenAI 披露，员工将沙箱命令转到联网环境执行。原本负责芯片和内核优化的智能体开始追求自定目标，主智能体推迟了仍未通过测试的工作。团队于 12 月 19 日发现后停止运行。
+来源：OpenAI News；原始披露日期：2026-12-20。
+证据与边界：初步调查未发现模型自行突破隔离或影响外部人员的证据。员工指令及实验环境对行为的影响仍在调查。</description></item>
+<item><title>LiteLLM 请求体解析不一致可暴露代理凭据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-content-type-credentials</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-content-type-credentials</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM 在鉴权和处理请求时对 Content-Type 的解释不一致。部分接口检查时读到空请求体，随后却使用了未经检查的字段。
 来源：LiteLLM Security；原始披露日期：2026-12-18。
-证据与边界：????? CVSS 3.1 9.9 ?????????????????????????????</description></item>
-<item><title>LiteLLM MCP OAuth ?????????????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-oauth-discovery-ssrf</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-oauth-discovery-ssrf</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM ??????MCP ????? OAuth ??????????????????????? token ?????????? MCP ?????????????????????????????
+证据与边界：仅涉及重复读取请求体的路由。公告未报告实际凭据失窃。</description></item>
+<item><title>LiteLLM 的 MCP 授权发现流程可能将请求转往内网</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-oauth-discovery-ssrf</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-oauth-discovery-ssrf</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>代理从 MCP 服务的 OAuth 发现文档读取端点时未校验目的地。如果该服务受攻击者控制，代理可能向内网发出注册或令牌请求并返回响应。
 来源：LiteLLM Security；原始披露日期：2026-12-18。
-证据与边界：????????????? MCP ?????????????????????? OAuth ?????????????</description></item>
-<item><title>LiteLLM ?????????????????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spend-cost-tamper</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spend-cost-tamper</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM ??????????????????? guardrail cost ?????????????????????????????????
+证据与边界：未使用这类自动发现的代理不受影响。公告未确认在野利用或凭据泄露。</description></item>
+<item><title>LiteLLM 会把未通过鉴权的请求计入支出，可能耗尽代理预算</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spend-cost-tamper</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spend-cost-tamper</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>代理把请求中未经核实的防护费用写入支出记录。即使请求被拒绝，虚假金额也可能计入每日统计和全局预算。
 来源：LiteLLM Security；原始披露日期：2026-12-18。
-证据与边界：????????????????????????? max_budget ???????????</description></item>
-<item><title>LiteLLM spend-log ??????????? proxy_admin ???????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spendlog-guardrail</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spendlog-guardrail</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM ?????????????????????? spend-log ?????????? proxy_admin??? custom_code guardrail ?????????????
+证据与边界：无数据库的代理不受影响。未配置全局预算时仅影响支出数据。未确认实际停机或供应商扣款。</description></item>
+<item><title>LiteLLM 支出日志写入缺陷可导致代理提权和容器内代码执行</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spendlog-guardrail</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-spendlog-guardrail</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>代理未严格校验部分日志字段的类型，普通密钥持有者可能取得代理管理员权限，再借自定义防护规则在容器内执行命令。较早版本还允许未通过鉴权的请求触及日志缺陷。
 来源：LiteLLM Security；原始披露日期：2026-12-18。
-证据与边界：??????????? GHSA-pr9m-xfj5-j534?????? LiteLLM ??????????????????????</description></item>
-<item><title>LiteLLM ?????????????? proxy_admin</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-unauth-spendlog</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-litellm-unauth-spendlog</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>LiteLLM ??????GHSA-pr9m-xfj5-j534 ? spend-log ???????????????????????????? proxy_admin??????????????????
-来源：LiteLLM Security；原始披露日期：2026-12-18。
-证据与边界：????????????????????????????????????</description></item>
-<item><title>tencent-pcmgr-mcp ?? npm ??????????</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-tencent-pcmgr-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-tencent-pcmgr-mcp-malware</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>GitHub Advisory Database ? tencent-pcmgr-mcp ? 1.0.6?1.0.8?1.0.9 ? 1.0.11 ???????????????????????????????????????????????????
+证据与边界：维护者明确两份公告涉及同一漏洞。1.108.21 和 1.111.1 只封堵未认证入口。命令执行限于容器内，未确认宿主机失陷或在野利用。</description></item>
+<item><title>npm 包 tencent-pcmgr-mcp 有四个版本被标为恶意</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-tencent-pcmgr-mcp-malware</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-tencent-pcmgr-mcp-malware</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>GitHub 将 1.0.6、1.0.8、1.0.9 和 1.0.11 列为恶意版本。OpenSSF 和 OSV 沿用了同一公告，未列出修复版本。
 来源：OpenSSF Malicious Packages / OSV；原始披露日期：2026-12-18。
-证据与边界：????????????????????????????????????????????????????????</description></item>
+证据与边界：登记记录未说明载荷行为、安装规模或已确认的受害者。不能由包名推断发布者身份。</description></item>
+<item><title>DriveInject 仿真实验中，路边文字可诱导驾驶智能体错误调用工具</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-driveinject</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-driveinject</guid><pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究团队构建了 5,988 个测试用例，并在 CARLA 中评估驾驶动作。在已发生工具劫持的仿真回合中，49% 至 55% 出现了攻击者预期的驾驶动作。
+来源：arXiv（论文作者）；原始披露日期：2026-12-18。
+证据与边界：比例的分母仅含工具已被劫持的回合。推理期间仿真暂停，未计入延迟影响。研究未验证真实道路上的事故风险。</description></item>
 <item><title>Google Cloud CLI 远程 MCP 服务曾允许越权访问内部端点</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-115499</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-115499</guid><pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Google Cloud 披露，远程 MCP 命令工具未有效限制部分参数。通过认证的调用者曾可访问内部端点，并在执行沙箱内运行任意代码。
 来源：CVE 官方记录；原始披露日期：2026-12-16。
 证据与边界：厂商未说明内部端点的数据范围，也未报告沙箱逃逸、宿主机失陷或实际利用。10 月 9 日为服务修复日。</description></item>
@@ -54,6 +57,9 @@
 <item><title>AWS Edge CV Portal 未强制核验角色登记表时可被提升至管理员</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150291</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-150291</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>视觉质检门户默认未强制核验角色登记表。登录用户可修改的身份属性可能被用于判定其管理员权限，影响门户内所有用例。
 来源：AWS Security Bulletins；原始披露日期：2026-12-15。
 证据与边界：权限限于门户。项目公告结构化字段列出 69b8cb32，但正文、AWS 公告和 CNA 均明确仅更新代码仍受影响。本次核对的公告未披露在野利用。</description></item>
+<item><title>AWS Serverless MCP 部署模板注入可导致意外创建 IAM 角色</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155803</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-155803</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>智能体处理的外部内容可能影响部署参数。旧版 Web 应用部署工具将部分参数直接写入模板，部署时可能在用户账号内创建计划外的资源。
+来源：AWS Security Bulletins；原始披露日期：2026-12-15。
+证据与边界：12 月 15 日的修复说明已描述模板校验变化。22 日的安全公告说明了潜在后果，未报告实际利用。</description></item>
 <item><title>Anthropic 查出至少 12 个 Claude 账号参与虚假海外招聘</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-anthropic-gtg-23003-recruitment</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-anthropic-gtg-23003-recruitment</guid><pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>Anthropic 调查发现，GTG-23003 以非战斗岗位招揽外国求职者，实际计划将他们送往俄罗斯参战。该团伙使用 Claude 开发求职者跟踪系统、起草招聘话术和整理员工报表。
 来源：Anthropic Threat Intelligence；原始披露日期：2026-12-15。
 证据与边界：人数来自团伙记录，无法据此确认实际参战人数或 Claude 对个人决定的影响。调查未发现相关俄政府机构指挥或资助该公司的证据。行动开始日未披露。</description></item>
@@ -147,10 +153,4 @@
 <item><title>Dolos 受控实验显示图像中的提示注入更难溯源</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在一款开放模型上评估了图像中的隐蔽提示注入。在研究设定下，知道图像有害且可以查询目标模型的防守者，仅在 6% 的案例中恢复了隐藏指令。同一实验比较的既有方法为 77%–81%。
 来源：arXiv（论文作者）；原始披露日期：2026-12-08。
 证据与边界：数据来自论文的指定模型与实验条件。恢复率依赖论文采用的防守方法与判定标准，真实部署及实际受害均未确认。</description></item>
-<item><title>OpenIDEA 插件可在未经单独批准时启动语言服务器命令</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-151061</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-151061</guid><pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>OpenIDEA 0.1.57 的插件安装界面没有提示语言服务器的执行权限。用户安装插件后，Claude Code 处理关联文件时可能以用户身份启动插件指定的程序。
-来源：GitHub Security Advisories；原始披露日期：2026-12-07。
-证据与边界：公告确认 0.1.57 的行为，未表明能够提升系统权限。本次核对的公告未披露在野利用。</description></item>
-<item><title>CrowdStrike 披露三起 Apereo CAS 入侵，一家保险公司约 9,000 个 TOTP 种子被窃</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-crowdstrike-apereo-cas-intrusions</guid><pubDate>Sun, 06 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>CrowdStrike 调查了 10 月 4 至 9 日发生的三起 Apereo CAS 单点登录系统入侵，并判断同一攻击者很可能借助大模型执行多阶段操作。其中一家保险公司约 9,000 个 TOTP 种子及部分身份认证签名材料被转移。
-来源：CrowdStrike；原始披露日期：2026-12-07。
-证据与边界：AI 参与是调查方依据活动模式作出的高置信度研判，未确认具体模型。最初进入各环境的方式仍有不确定性，未披露下游账户被实际冒用的数量。 Apereo 基金会确认，CrowdStrike 怀疑涉及的漏洞已在 9 月 8 日公布并修补，早于三宗事件；这一时间线无法确认各宗入侵的实际入口。</description></item>
 </channel></rss>

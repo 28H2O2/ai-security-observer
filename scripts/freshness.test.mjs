@@ -6,6 +6,34 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('12-22 中文资料与评分可读，两份日志公告归于同一漏洞',()=>{
+ const reviewed=items.filter(i=>i.reviewedAt==='2026-12-22');
+ assert.equal(reviewed.length,14);
+ for(const i of items){
+  assert.doesNotMatch(JSON.stringify(i),/\?{3,}|\uFFFD/,i.id);
+ }
+ const get=id=>reviewed.find(i=>i.id===id);
+ const merged=get('advisory-litellm-spendlog-guardrail');
+ assert.deepEqual(merged.mergedFrom,['advisory-litellm-unauth-spendlog']);
+ for(const q of ['GHSA-pr9m-xfj5-j534','GHSA-w3rf-r5cc-8jcg']){
+  assert.deepEqual(filterItems(items,{q}).map(i=>i.id),[merged.id]);
+  assert.ok(merged.references.some(r=>r.url.endsWith(q)));
+ }
+ assert.equal(get('cve-2026-155803').originalPublishedAt,'2026-12-15');
+ assert.equal(get('cve-2026-155803').cvePublishedAt,'2026-12-22');
+ assert.equal(get('cve-2026-102336').originalPublishedAt,'2026-07-23');
+ assert.equal(get('cve-2026-156489').affectedPackages[0].fixedVersion,'6.0.1');
+ for(const id of ['cve-2026-155221','cve-2026-155222']){
+  assert.equal(get(id).originalPublishedAt,'2026-09-01');
+  assert.equal(get(id).cvePublishedAt,'2026-12-19');
+ }
+ assert.equal(get('primary-openai-eim1-goal-drift').riskAssessment.score,null);
+ assert.equal(get('advisory-tencent-pcmgr-mcp-malware').riskAssessment.score,null);
+ assert.equal(get('research-arxiv-driveinject').riskAssessment.activity,'controlled_poc');
+ assert.equal(get('research-unit42-agentic-framework-observations').riskAssessment.status,'not_applicable');
+ assert.ok(reviewed.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
 test('12-06 区分确认失陷、被拦截的探测和受控研究，保留补录条目日期',()=>{
  const added=items.filter(item=>item.reviewedAt==='2026-12-06'||item.id==='primary-pipedream-connector-credentials-compromise');
  assert.equal(added.length,5);
@@ -445,7 +473,7 @@ test('12-14 至 15 日补核按原文日期归档，区分配置要求、真实�
  assert.equal(reviewed.length,13);
  const get=id=>reviewed.find(i=>i.id===id);
  assert.equal(makeBriefing(items,'2026-12-14','daily').total,1);
- assert.equal(makeBriefing(items,'2026-12-15','daily').total,8);
+ assert.equal(makeBriefing(items,'2026-12-15','daily').total,9);
  assert.equal(get('cve-2026-115487').originalPublishedAt,'2026-10-12');
  assert.equal(get('cve-2026-115487').cvePublishedAt,'2026-12-14');
  assert.match(get('cve-2026-150291').recommendation,/PORTAL_REGISTRY_ENFORCED=true/);

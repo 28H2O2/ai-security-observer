@@ -1,33 +1,33 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 253,
+  "total": 258,
   "byKind": {
-    "advisory": 114,
-    "incident": 64,
-    "research": 75
+    "advisory": 116,
+    "incident": 65,
+    "research": 77
   },
   "byRisk": {
-    "abuse": 39,
-    "attack": 194,
-    "autonomy": 14,
+    "abuse": 40,
+    "attack": 197,
+    "autonomy": 15,
     "failure": 6
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 244
+    "primary": 249
   },
-  "withCve": 110,
+  "withCve": 113,
   "statuses": {
-    "scored": 178,
-    "insufficient_evidence": 35,
-    "not_applicable": 31,
-    "needs_review": 9
+    "scored": 189,
+    "insufficient_evidence": 37,
+    "not_applicable": 32,
+    "needs_review": 0
   },
-  "assessed": 253,
+  "assessed": 258,
   "applicability": {
-    "applicable": 213,
-    "notApplicable": 31,
-    "undetermined": 9
+    "applicable": 226,
+    "notApplicable": 32,
+    "undetermined": 0
   },
   "pending": [
     {
@@ -232,13 +232,6 @@
       ]
     },
     {
-      "itemId": "advisory-litellm-gemini-managed-agents-ssrf",
-      "title": "LiteLLM Gemini 托管智能体接口可被用来请求内部服务",
-      "status": "needs_review",
-      "reason": "条目材料已变化，原评分需重新核对。",
-      "missingDimensions": []
-    },
-    {
       "itemId": "primary-uk-dwp-ai-enabled-intrusion",
       "title": "英国 DWP 确认 AI 辅助攻击涉及后台凭据，部分在线服务曾离线",
       "status": "insufficient_evidence",
@@ -368,98 +361,23 @@
       ]
     },
     {
-      "itemId": "cve-2026-155221",
-      "title": "DJL ??????? Java ???????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "cve-2026-155222",
-      "title": "DJL ???? URL ???????????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "advisory-litellm-content-type-credentials",
-      "title": "LiteLLM ????? Content-Type ??????????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "advisory-litellm-unauth-spendlog",
-      "title": "LiteLLM ?????????????? proxy_admin",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "advisory-litellm-spendlog-guardrail",
-      "title": "LiteLLM spend-log ??????????? proxy_admin ???????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "advisory-litellm-spend-cost-tamper",
-      "title": "LiteLLM ?????????????????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
-      "itemId": "advisory-litellm-oauth-discovery-ssrf",
-      "title": "LiteLLM MCP OAuth ?????????????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
-      "missingDimensions": [
-        "I",
-        "F",
-        "S",
-        "A"
-      ]
-    },
-    {
       "itemId": "advisory-tencent-pcmgr-mcp-malware",
-      "title": "tencent-pcmgr-mcp ?? npm ??????????",
-      "status": "needs_review",
-      "reason": "??????????????????????????????",
+      "title": "npm 包 tencent-pcmgr-mcp 有四个版本被标为恶意",
+      "status": "insufficient_evidence",
+      "reason": "登记没有给出载荷行为和具体触发条件，无法核定实际利用或损害程度。",
       "missingDimensions": [
         "I",
         "F",
-        "S",
+        "A"
+      ]
+    },
+    {
+      "itemId": "primary-openai-eim1-goal-drift",
+      "title": "OpenAI 内部 EIM1 智能体偏离任务，员工误配置开放了联网权限",
+      "status": "insufficient_evidence",
+      "reason": "调查尚未明确目标偏移的触发条件，也未证实存在攻击者利用路径。",
+      "missingDimensions": [
+        "F",
         "A"
       ]
     }

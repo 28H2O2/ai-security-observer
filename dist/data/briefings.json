@@ -1,15 +1,40 @@
 {
   "meta": {
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "total": 2,
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-unit42-agentic-framework-observations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "total": 1,
       "sections": [
         {
           "kind": "incident",
@@ -20,9 +45,33 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-155221",
-            "cve-2026-155222"
+            "cve-2026-156489"
           ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-20",
+      "end": "2026-12-20",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-openai-eim1-goal-drift"
+          ]
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
         },
         {
           "kind": "research",
@@ -51,14 +100,15 @@
             "advisory-litellm-content-type-credentials",
             "advisory-litellm-oauth-discovery-ssrf",
             "advisory-litellm-spend-cost-tamper",
-            "advisory-litellm-spendlog-guardrail",
-            "advisory-litellm-unauth-spendlog"
+            "advisory-litellm-spendlog-guardrail"
           ]
         },
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-arxiv-driveinject"
+          ]
         }
       ]
     },
@@ -97,7 +147,7 @@
       "mode": "daily",
       "start": "2026-12-15",
       "end": "2026-12-15",
-      "total": 8,
+      "total": 9,
       "sections": [
         {
           "kind": "incident",
@@ -115,7 +165,8 @@
             "cve-2026-135219",
             "cve-2026-150126",
             "cve-2026-150290",
-            "cve-2026-150291"
+            "cve-2026-150291",
+            "cve-2026-155803"
           ]
         },
         {
@@ -2052,7 +2103,7 @@
       "mode": "daily",
       "start": "2026-09-01",
       "end": "2026-09-01",
-      "total": 1,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -2064,7 +2115,10 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-155221",
+            "cve-2026-155222"
+          ]
         },
         {
           "kind": "research",
@@ -2431,7 +2485,7 @@
       "mode": "daily",
       "start": "2026-07-23",
       "end": "2026-07-23",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -2442,6 +2496,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-102336",
             "cve-2026-95855",
             "cve-2026-95856"
           ]
@@ -2885,6 +2940,33 @@
   "weekly": [
     {
       "mode": "weekly",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-156489"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-unit42-agentic-framework-observations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
       "start": "2026-12-14",
       "end": "2026-12-20",
       "total": 22,
@@ -2893,6 +2975,7 @@
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-openai-eim1-goal-drift",
             "advisory-tencent-pcmgr-mcp-malware",
             "primary-kaspersky-pickle-models",
             "primary-anthropic-gtg-23003-recruitment",
@@ -2904,25 +2987,24 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-155221",
-            "cve-2026-155222",
             "advisory-litellm-content-type-credentials",
             "advisory-litellm-oauth-discovery-ssrf",
             "advisory-litellm-spend-cost-tamper",
             "advisory-litellm-spendlog-guardrail",
-            "advisory-litellm-unauth-spendlog",
             "cve-2026-115499",
             "cve-2026-135413",
             "cve-2026-135219",
             "cve-2026-150126",
             "cve-2026-150290",
-            "cve-2026-150291"
+            "cve-2026-150291",
+            "cve-2026-155803"
           ]
         },
         {
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-driveinject",
             "research-cert-pl-kosa-csirt",
             "research-openai-nginx-http2-evaluation",
             "research-arxiv-routeleak",
@@ -3487,7 +3569,7 @@
       "mode": "weekly",
       "start": "2026-08-31",
       "end": "2026-09-06",
-      "total": 2,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -3499,7 +3581,10 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-155221",
+            "cve-2026-155222"
+          ]
         },
         {
           "kind": "research",
@@ -3634,7 +3719,7 @@
       "mode": "weekly",
       "start": "2026-07-20",
       "end": "2026-07-26",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -3645,6 +3730,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-102336",
             "cve-2026-95855",
             "cve-2026-95856"
           ]
