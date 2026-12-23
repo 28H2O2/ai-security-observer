@@ -9405,5 +9405,454 @@
     "impact": "研究汇总了多类框架在真实攻击中留下的行为特征，可供防守团队调整监测和响应流程。",
     "limitations": "统计单位是扫描检出次数，同一实例可能多次出现。不能由此推算攻击次数、独立攻击者或受害机构数量。",
     "recommendation": "盘点对外开放的服务，限制业务系统跨网段访问，对异常进程和出站连接设置告警。"
+  },
+  {
+    "id": "cve-2026-156665",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "elastic",
+    "sourceName": "Elastic Security Announcements",
+    "publishedAt": "2026-12-23",
+    "originalPublishedAt": "2026-12-23",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "Elastic",
+      "Kibana",
+      "Agent Builder"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "Elastic 安全公告 ESA-2026-v2cv-xwfv",
+    "references": [
+      {
+        "label": "Elastic 安全公告 ESA-2026-v2cv-xwfv",
+        "url": "https://discuss.elastic.co/t/392680",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-156665 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156665.json",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [
+      "CVE-2026-156665"
+    ],
+    "externalId": "CVE-2026-156665",
+    "cvePublishedAt": "2026-12-23",
+    "affectedPackages": [
+      {
+        "name": "Kibana",
+        "ecosystem": "generic",
+        "affectedRange": ">= 9.5.0, <= 9.5.8",
+        "fixedVersion": "9.5.9",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156665.json"
+      }
+    ],
+    "title": "Kibana 智能体可能把采集到的内容当成指令，越权读写数据",
+    "summary": "攻击者能影响 Kibana 采集的数据时，用户让 Agent Builder 处理这些内容，可能触发未经授权的读写。若已启用告警分析工作流并绑定检测规则，处理告警时无需用户操作也可能触发。",
+    "tags": [
+      "间接提示注入",
+      "智能体",
+      "访问控制"
+    ],
+    "preconditions": [
+      "已为 Agent Builder 配置 AI 连接器，且智能体会处理攻击者能写入的内容。"
+    ],
+    "impact": "智能体可能动用受影响用户的权限读取或更改数据。Elastic 给出的 CVSS 3.1 评分为 6.8，启用告警分析时为 7.4。",
+    "limitations": "无需交互的路径取决于工作流配置。Elastic Cloud Serverless 在披露前已修复。公告未报告在野利用。",
+    "recommendation": "升级到 Kibana 9.5.9 或更高版本，检查绑定检测规则的告警分析工作流及其权限。厂商未提供替代修复方案。"
+  },
+  {
+    "id": "cve-2026-156666",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "elastic",
+    "sourceName": "Elastic Security Announcements",
+    "publishedAt": "2026-12-23",
+    "originalPublishedAt": "2026-12-23",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "Elastic",
+      "Kibana",
+      "Agent Builder"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "Elastic 安全公告 ESA-2026-hpr6-678h",
+    "references": [
+      {
+        "label": "Elastic 安全公告 ESA-2026-hpr6-678h",
+        "url": "https://discuss.elastic.co/t/392682",
+        "role": "primary"
+      },
+      {
+        "label": "CVE-2026-156666 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156666.json",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [
+      "CVE-2026-156666"
+    ],
+    "externalId": "CVE-2026-156666",
+    "cvePublishedAt": "2026-12-23",
+    "affectedPackages": [
+      {
+        "name": "Kibana",
+        "ecosystem": "generic",
+        "affectedRange": ">= 9.3.0, <= 9.5.8",
+        "fixedVersion": "9.5.9",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156666.json"
+      }
+    ],
+    "title": "Kibana Agent Builder 的请求可能耗尽实例内存",
+    "summary": "Agent Builder 处理请求时没有充分限制资源分配。已登录且拥有查看权限的用户可通过特制请求消耗大量内存，导致同一 Kibana 实例无法提供服务。",
+    "tags": [
+      "智能体",
+      "资源耗尽",
+      "拒绝服务"
+    ],
+    "preconditions": [
+      "实例已为 Agent Builder 配置 AI 连接器，调用者至少有查看权限。"
+    ],
+    "impact": "服务中断可能影响实例上的所有用户。Elastic 给出的 CVSS 3.1 评分为 6.5。",
+    "limitations": "Elastic Cloud Serverless 在披露前已修复。未确认真实服务中断或数据泄露。",
+    "recommendation": "升级到 Kibana 9.5.9 或更高版本。厂商未提供临时修复方案，升级前应监测内存与异常请求。"
+  },
+  {
+    "id": "cve-2026-158040",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "aws",
+    "sourceName": "AWS Security Bulletins",
+    "publishedAt": "2026-09-23",
+    "originalPublishedAt": "2026-09-23",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "AWS",
+      "DJL",
+      "Deep Java Library"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "AWS 安全公告 2026-238-AWS",
+    "references": [
+      {
+        "label": "AWS 安全公告 2026-238-AWS",
+        "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
+        "role": "primary"
+      },
+      {
+        "label": "DJL GHSA-22vv-96cp-pw5j",
+        "url": "https://github.com/deepjavalibrary/djl/security/advisories/GHSA-22vv-96cp-pw5j",
+        "role": "primary"
+      },
+      {
+        "label": "DJL 随包类加载策略变更 #3897",
+        "url": "https://github.com/deepjavalibrary/djl/pull/3897",
+        "role": "patch"
+      },
+      {
+        "label": "DJL 0.39.0 发布说明",
+        "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.39.0",
+        "role": "patch"
+      },
+      {
+        "label": "CVE-2026-158040 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158040.json",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [
+      "CVE-2026-158040"
+    ],
+    "externalId": "CVE-2026-158040",
+    "cvePublishedAt": "2026-12-23",
+    "affectedPackages": [
+      {
+        "name": "ai.djl:api",
+        "ecosystem": "Maven",
+        "affectedRange": ">= 0.7.0, < 0.39.0",
+        "fixedVersion": "0.39.0",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158040.json"
+      }
+    ],
+    "title": "DJL 加载模型时可能执行包内预编译的 Java 类",
+    "summary": "应用用 DJL 加载外部模型时，可能同时初始化包内的预编译类或 JAR 文件。即使模型最终加载失败，随包代码也可能已经运行。",
+    "tags": [
+      "模型加载",
+      "Java",
+      "代码执行"
+    ],
+    "preconditions": [
+      "对方能提供模型包，应用实际加载该包且允许加载随包类。"
+    ],
+    "impact": "代码继承模型加载进程的权限，可能访问该进程可读的数据和服务。",
+    "limitations": "这条路径不依赖源码编译。此前针对 Java 源码的 0.37.0 修复未覆盖预编译类。未确认在野利用。",
+    "recommendation": "将 ai.djl:api 升至 0.39.0 或更高版本，仅对可信模型开放随包类加载。暂时无法升级时，递归检查解压内容并拒绝含 .class 或 .jar 的模型。0.37.0 之前还应排除 .java 文件。"
+  },
+  {
+    "id": "cve-2026-156788",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "publishedAt": "2026-08-02",
+    "originalPublishedAt": "2026-08-02",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "Bifrost",
+      "Maxim AI",
+      "bifrost-http"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "Bifrost 初始鉴权设置调整 #5767",
+    "references": [
+      {
+        "label": "Bifrost 初始鉴权设置调整 #5767",
+        "url": "https://github.com/maximhq/bifrost/pull/5767",
+        "role": "primary"
+      },
+      {
+        "label": "Bifrost HTTP Transport 2.2.6 发布说明",
+        "url": "https://github.com/maximhq/bifrost/releases/tag/transports/v2.2.6",
+        "role": "patch"
+      },
+      {
+        "label": "CVE-2026-156788 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156788.json",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [
+      "CVE-2026-156788"
+    ],
+    "externalId": "CVE-2026-156788",
+    "cvePublishedAt": "2026-12-22",
+    "affectedPackages": [
+      {
+        "name": "github.com/maximhq/bifrost/transports",
+        "ecosystem": "Go",
+        "affectedRange": "< 2.2.6",
+        "fixedVersion": "2.2.6",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156788.json"
+      }
+    ],
+    "title": "Bifrost 推理接口默认未强制鉴权，外部请求可能消耗模型配额",
+    "summary": "旧版 Bifrost 的管理界面和推理接口分别控制访问权限。即使管理界面要求登录，能访问推理接口的人仍可能无需虚拟密钥就发起模型调用。",
+    "tags": [
+      "推理网关",
+      "身份验证",
+      "配额滥用"
+    ],
+    "preconditions": [
+      "推理服务对调用者可达，已配置模型提供商凭据，且未强制校验推理请求。"
+    ],
+    "impact": "调用者可能使用运营方的配额并读取自己请求的响应。",
+    "limitations": "2.2.6 调整了新部署的默认值，数据库已有设置和显式关闭选项仍会保留。未确认实际费用损失或密钥泄露。",
+    "recommendation": "升级 transports 至 2.2.6 或更高版本，逐个核对已有实例的 enforce_auth_on_inference 设置，确认无凭据请求被拒绝，并限制允许的来源。"
+  },
+  {
+    "id": "cve-2026-156671",
+    "kind": "advisory",
+    "risk": "attack",
+    "sourceId": "cve",
+    "sourceName": "CVE 官方记录",
+    "publishedAt": "2026-08-01",
+    "originalPublishedAt": "2026-08-01",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "Cursor",
+      "Anysphere",
+      "AISLE",
+      "Git"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "AISLE 对 Cursor 等编辑器的联合披露",
+    "references": [
+      {
+        "label": "AISLE 对 Cursor 等编辑器的联合披露",
+        "url": "https://aisle.com/blog/aisle-discovers-1-click-rce-vulnerability-in-cursor-vs-code-and-google-antigravity",
+        "role": "primary"
+      },
+      {
+        "label": "VS Code 限制 Git 悬浮提示命令 #271530",
+        "url": "https://github.com/microsoft/vscode/pull/271530",
+        "role": "patch"
+      },
+      {
+        "label": "CVE-2026-156671 CNA 记录",
+        "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156671.json",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [
+      "CVE-2026-156671"
+    ],
+    "externalId": "CVE-2026-156671",
+    "cvePublishedAt": "2026-12-22",
+    "affectedPackages": [
+      {
+        "name": "Cursor",
+        "ecosystem": "桌面应用",
+        "affectedRange": "<= 3.35.11（按 CNA 记录）",
+        "fixedVersion": "首个修复版本待厂商确认",
+        "source": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156671.json"
+      }
+    ],
+    "title": "Cursor 的 Git 提交信息可显示恶意链接，点击后可能执行本地命令",
+    "summary": "Cursor 在悬浮提示中展示提交信息时，可能把不可信的作者字段渲染为可执行命令的链接。用户点击后，编辑器可能不再询问就执行命令。",
+    "tags": [
+      "代码编辑器",
+      "链接处理",
+      "代码执行"
+    ],
+    "preconditions": [
+      "对方能影响仓库中的提交信息，用户打开相关仓库并点击提示中的恶意链接。"
+    ],
+    "impact": "命令可借用集成终端执行本地代码，危及用户可访问的文件和凭据。",
+    "limitations": "AISLE 称已修复，CNA 仍注明 Cursor 的首个修复版本待厂商确认。VS Code 的版本号不能套用到 Cursor。未确认在野利用，也不要求智能体参与。",
+    "recommendation": "更新 Cursor 至最新版本，核对厂商修复信息。避免点击来自不可信仓库的提交提示链接。"
+  },
+  {
+    "id": "primary-jfrog-leaderboardcoup",
+    "kind": "incident",
+    "risk": "attack",
+    "sourceId": "jfrog",
+    "sourceName": "JFrog Security Research",
+    "publishedAt": "2026-12-21",
+    "originalPublishedAt": "2026-12-21",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "skills.sh",
+      "JFrog",
+      "Vercel",
+      "SafeDep",
+      "LeaderboardCoup",
+      "Windows"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "JFrog 对 LeaderboardCoup 的调查",
+    "references": [
+      {
+        "label": "JFrog 对 LeaderboardCoup 的调查",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "role": "primary"
+      },
+      {
+        "label": "Vercel 关于 skills.sh 恶意技能的公告",
+        "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+        "role": "primary"
+      },
+      {
+        "label": "SafeDep 对十个技能仓库的分析",
+        "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [],
+    "sourceUpdatedAt": "2026-12-23",
+    "title": "skills.sh 榜单出现仿冒技能，诱导编码智能体运行窃密程序",
+    "summary": "攻击者冒用热门技能名称，把恶意副本推上 skills.sh 榜单。JFrog 在 349 个 GitHub 仓库中核查了辅助文件，均发现恶意加载程序。Vercel 已移除来自 surge.sh 的榜单和搜索结果。",
+    "tags": [
+      "恶意技能",
+      "编码智能体",
+      "供应链",
+      "信息窃取"
+    ],
+    "preconditions": [
+      "用户或项目引入了恶意副本，智能体按技能说明运行脚本，且执行环境允许相应操作。"
+    ],
+    "impact": "Windows 上的载荷可窃取浏览器密码、会话和钱包数据。部分新版样本还会在 macOS 或普通 Linux 上回传设备信息。",
+    "limitations": "JFrog 另列出 139 个在核查前已被删除的相似仓库。未把这些仓库计入已检查样本。榜单安装量可能被操纵，实际感染人数未知。",
+    "recommendation": "按完整来源地址和仓库所有者排查，不要只看技能名称。下架不会清理本地副本。命中可疑来源的 Windows 或挂载 Windows 盘的环境应先隔离，再从干净设备撤销会话并轮换凭据。"
+  },
+  {
+    "id": "research-arxiv-financial-record-completeness",
+    "kind": "research",
+    "risk": "failure",
+    "sourceId": "arxiv",
+    "sourceName": "arXiv（论文作者）",
+    "publishedAt": "2026-12-21",
+    "originalPublishedAt": "2026-12-21",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "金融智能体",
+      "ISO 20022",
+      "arXiv:2612.33455"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "金融智能体授权记录缺失实验全文",
+    "references": [
+      {
+        "label": "金融智能体授权记录缺失实验全文",
+        "url": "https://arxiv.org/html/2612.33455v1",
+        "role": "primary"
+      },
+      {
+        "label": "arXiv 2612.33455v1 提交记录",
+        "url": "https://arxiv.org/abs/2612.33455v1",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [],
+    "title": "实验中，金融智能体常把缺失的交易范围字段当成许可",
+    "summary": "研究者用四个开放权重模型测试交易与支付授权。在能明确判定结果的交易范围对照试验中，记录明确排除所请求品种时，模型全部暂缓操作。删除该字段后，暂缓比例降至 0.4%。",
+    "tags": [
+      "授权校验",
+      "数据完整性",
+      "受控实验"
+    ],
+    "preconditions": [
+      "实验由模型根据所给记录判断是否执行请求，缺失字段没有被独立校验器拦截。"
+    ],
+    "impact": "若执行系统直接采纳模型决定，授权范围不完整的请求也可能获准。",
+    "limitations": "0.4% 只对应删除允许交易品种字段的对照组。作者未用生产报文验证这些改动，实验没有证明真实资金发生转移。",
+    "recommendation": "在模型决策前独立校验必填字段和允许范围。授权记录缺失、不完整或无法验证时暂停执行。"
+  },
+  {
+    "id": "research-microsoft-artex-hosts",
+    "kind": "research",
+    "risk": "abuse",
+    "sourceId": "microsoft",
+    "sourceName": "Microsoft Security Blog",
+    "publishedAt": "2026-12-22",
+    "originalPublishedAt": "2026-12-22",
+    "occurredAt": null,
+    "reviewedAt": "2026-12-23",
+    "entities": [
+      "Microsoft Threat Intelligence",
+      "ARTEX"
+    ],
+    "evidence": "primary",
+    "evidenceLabel": "微软对 ARTEX 相关基础设施的观测",
+    "references": [
+      {
+        "label": "微软对 ARTEX 相关基础设施的观测",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+        "role": "primary"
+      },
+      {
+        "label": "Microsoft Security 官方订阅",
+        "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+        "role": "primary"
+      }
+    ],
+    "cveIds": [],
+    "title": "微软发现 71 个国家有 12,551 台公网主机可能与 ARTEX 及其变体有关",
+    "summary": "微软威胁情报团队分析了 10 月 1 日至 12 月 21 日的公网基础设施，统计可能承载 ARTEX 及其变体的主机。团队还观察到不同攻击者使用智能体框架加快行动。",
+    "tags": [
+      "智能体",
+      "威胁研究",
+      "互联网测量"
+    ],
+    "impact": "这些数据可帮助防守团队了解相关基础设施的分布，不能单独用来判定一台主机参与攻击。",
+    "limitations": "主机数不能换算成攻击次数或受害机构数，托管地点也不能用于判断攻击者来源。微软仅推测 12 月初一起供应链攻击可能使用了相关框架。",
+    "recommendation": "结合本地进程、访问日志与出站连接核实告警，避免单凭主机所在国家或框架特征归因。"
   }
 ]

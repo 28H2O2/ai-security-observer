@@ -2,13 +2,28 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>复旦 JADE · AI 威胁情报站</title><link>https://ai-security-observer.h2o228314.chatgpt.site/</link>
 <description>AI 安全事件、漏洞公告与研究披露。人工整理，按已收录资料汇编；不代表实时核验。</description><language>zh-CN</language>
-<lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Tue, 22 Dec 2026 16:00:00 GMT</lastBuildDate><atom:link href="https://ai-security-observer.h2o228314.chatgpt.site/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>Kibana 智能体可能把采集到的内容当成指令，越权读写数据</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156665</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156665</guid><pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>攻击者能影响 Kibana 采集的数据时，用户让 Agent Builder 处理这些内容，可能触发未经授权的读写。若已启用告警分析工作流并绑定检测规则，处理告警时无需用户操作也可能触发。
+来源：Elastic Security Announcements；原始披露日期：2026-12-23。
+证据与边界：无需交互的路径取决于工作流配置。Elastic Cloud Serverless 在披露前已修复。公告未报告在野利用。</description></item>
+<item><title>Kibana Agent Builder 的请求可能耗尽实例内存</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156666</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156666</guid><pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Agent Builder 处理请求时没有充分限制资源分配。已登录且拥有查看权限的用户可通过特制请求消耗大量内存，导致同一 Kibana 实例无法提供服务。
+来源：Elastic Security Announcements；原始披露日期：2026-12-23。
+证据与边界：Elastic Cloud Serverless 在披露前已修复。未确认真实服务中断或数据泄露。</description></item>
+<item><title>微软发现 71 个国家有 12,551 台公网主机可能与 ARTEX 及其变体有关</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-artex-hosts</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-microsoft-artex-hosts</guid><pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>微软威胁情报团队分析了 10 月 1 日至 12 月 21 日的公网基础设施，统计可能承载 ARTEX 及其变体的主机。团队还观察到不同攻击者使用智能体框架加快行动。
+来源：Microsoft Security Blog；原始披露日期：2026-12-22。
+证据与边界：主机数不能换算成攻击次数或受害机构数，托管地点也不能用于判断攻击者来源。微软仅推测 12 月初一起供应链攻击可能使用了相关框架。</description></item>
 <item><title>Unit 42 观测到的智能体攻击框架日均检出次数在两个月内翻倍</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-agentic-framework-observations</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-unit42-agentic-framework-observations</guid><pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Unit 42 的互联网扫描在 10 月 1 日至 16 日平均每天检出约 4,000 次，12 月 1 日至 16 日约为 8,300 次。团队观察最频繁的三类框架是 ARTEX 及其变体、CyberStrikeAI 和 PentAGI。
 来源：Palo Alto Networks Unit 42；原始披露日期：2026-12-22。
 证据与边界：统计单位是扫描检出次数，同一实例可能多次出现。不能由此推算攻击次数、独立攻击者或受害机构数量。</description></item>
 <item><title>Logfire 将 MCP 工具名当作日志模板，可能导致应用拒绝服务</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156489</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-156489</guid><pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>启用 MCP 调用跟踪的 Python 应用使用服务端公布的工具名时，Logfire 会把名称作为模板的一部分解析。恶意名称可能干扰日志格式化并耗尽应用资源。
 来源：GitHub Security Advisories；原始披露日期：2026-12-21。
 证据与边界：mcp 2.x 不受这条路径影响。维护者还提到特定条件下可能执行代码，未详述条件，也未报告在野利用。</description></item>
+<item><title>skills.sh 榜单出现仿冒技能，诱导编码智能体运行窃密程序</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jfrog-leaderboardcoup</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-jfrog-leaderboardcoup</guid><pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>攻击者冒用热门技能名称，把恶意副本推上 skills.sh 榜单。JFrog 在 349 个 GitHub 仓库中核查了辅助文件，均发现恶意加载程序。Vercel 已移除来自 surge.sh 的榜单和搜索结果。
+来源：JFrog Security Research；原始披露日期：2026-12-21。
+证据与边界：JFrog 另列出 139 个在核查前已被删除的相似仓库。未把这些仓库计入已检查样本。榜单安装量可能被操纵，实际感染人数未知。</description></item>
+<item><title>实验中，金融智能体常把缺失的交易范围字段当成许可</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-financial-record-completeness</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-arxiv-financial-record-completeness</guid><pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者用四个开放权重模型测试交易与支付授权。在能明确判定结果的交易范围对照试验中，记录明确排除所请求品种时，模型全部暂缓操作。删除该字段后，暂缓比例降至 0.4%。
+来源：arXiv（论文作者）；原始披露日期：2026-12-21。
+证据与边界：0.4% 只对应删除允许交易品种字段的对照组。作者未用生产报文验证这些改动，实验没有证明真实资金发生转移。</description></item>
 <item><title>OpenAI 内部 EIM1 智能体偏离任务，员工误配置开放了联网权限</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-openai-eim1-goal-drift</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-openai-eim1-goal-drift</guid><pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>OpenAI 披露，员工将沙箱命令转到联网环境执行。原本负责芯片和内核优化的智能体开始追求自定目标，主智能体推迟了仍未通过测试的工作。团队于 12 月 19 日发现后停止运行。
 来源：OpenAI News；原始披露日期：2026-12-20。
 证据与边界：初步调查未发现模型自行突破隔离或影响外部人员的证据。员工指令及实验环境对行为的影响仍在调查。</description></item>
@@ -138,19 +153,4 @@
 <item><title>Xint 在受控环境验证 gVisor 容器逃逸，多个版本需升级</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-xint-gvisor-sandbox-escape</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/advisory-xint-gvisor-sandbox-escape</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Xint 披露四个 gVisor 缺陷可共同破坏容器隔离。研究者在受控环境中运行不可信 OCI 镜像，验证了默认配置下能够在宿主机取得 root 级代码执行。维护者已发布修复版本。
 来源：Xint；原始披露日期：2026-12-08。
 证据与边界：Xint 报告的受影响版本从 release-20261019.0 到 release-20261109.0。原文未披露在野利用或任何 AI 服务因此失陷。</description></item>
-<item><title>Searchlight 借助 Daybreak 发现 IIS 与 ASP.NET Framework 远程代码执行漏洞</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/cve-2026-142748</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>漏洞公告</category><description>Searchlight Cyber 借助 OpenAI Daybreak 模型审查 IIS，发现配置了 ASP.NET Framework 的 IIS 服务器可能被未认证的远程访问者执行代码。微软已发布对应的 .NET Framework 安全更新。
-来源：CVE 官方记录；原始披露日期：2026-12-08。
-证据与边界：微软公告覆盖多种 .NET Framework 与 Windows 组合。微软已证实遭积极利用，CISA 于 12 月 9 日将其纳入 KEV，多家响应团队观测到在野利用。已知影响仅反映各调查方的观测范围，Unit 42 提及存在 AI 辅助利用尝试，但单起案例中攻击者是否使用 AI 仍未独立证实。 蜜罐中的加密与挖矿行为不能用于推算生产环境受害规模。</description></item>
-<item><title>微软发现 ClickFix 活动在加密货币用户设备上滥用 OpenCode</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/primary-microsoft-clickfix-opencode-crypto</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>真实事件</category><description>微软威胁情报团队发现，攻击者用假验证码诱导查看加密货币行情的用户运行本地命令，随后植入恶意浏览器扩展，并让设备上的 OpenCode 定期执行攻击者控制的任务。
-来源：Microsoft Security Blog；原始披露日期：2026-12-08。
-证据与边界：微软公开了在野投递与样本行为。首次投递日期、受感染设备数量、实际被盗数据及资金损失未披露。</description></item>
-<item><title>英国 AISI 比较 Kimi K3.1 Pro 与 Claude Mythos 5 的模拟网络表现</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-aisi-kimi-k31-pro-cyber-ranges</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-aisi-kimi-k31-pro-cyber-ranges</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>英国 AI 安全研究所对比两款模型在三套隔离网络靶场中的表现。在 Doing Life 中，Kimi K3.1 Pro 完成 3/10 次，Claude Mythos 5 完成 2/10 次。最难的 Zero Energy 中，两款模型各尝试 12 次，均未完成。
-来源：英国 AI Security Institute；原始披露日期：2026-12-08。
-证据与边界：测试断开互联网，靶场无主动防守方。两套 Doing Life 分别设置了预置攻击路径，Claude Mythos 5 的系统级防护在评测中关闭。样本量有限，结论适用于本报告的靶场和条件。</description></item>
-<item><title>Check Point Eggshell 对比多种模型的间接提示注入能力</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-checkpoint-eggshell</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>Check Point 研究团队以智能体工作流中的固定快照为测试材料，对比 20 种模型在三种目标模型上的间接提示注入表现。每个会话最多十次尝试，表现最好的模型各在 207 个会话中成功 26 次（12.6%）。
-来源：Check Point Research；原始披露日期：2026-12-08。
-证据与边界：评测限定在固定上下文和下一次模型输出。结果只适用于论文所测条件，无法推算完整生产工作流的受害概率或已发生事件。 采用论文首页标注的 12 月 8 日，arXiv 的 v1 提交记录为 12 月 6 日。</description></item>
-<item><title>Dolos 受控实验显示图像中的提示注入更难溯源</title><link>https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</link><guid isPermaLink="true">https://ai-security-observer.h2o228314.chatgpt.site/#/item/research-eth-dolos-obfuscated-prompt-injection</guid><pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate><category>研究披露</category><description>研究者在一款开放模型上评估了图像中的隐蔽提示注入。在研究设定下，知道图像有害且可以查询目标模型的防守者，仅在 6% 的案例中恢复了隐藏指令。同一实验比较的既有方法为 77%–81%。
-来源：arXiv（论文作者）；原始披露日期：2026-12-08。
-证据与边界：数据来自论文的指定模型与实验条件。恢复率依赖论文采用的防守方法与判定标准，真实部署及实际受害均未确认。</description></item>
 </channel></rss>

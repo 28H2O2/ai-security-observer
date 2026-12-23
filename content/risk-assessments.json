@@ -16316,6 +16316,589 @@
       "assessedAt": "2026-12-22",
       "reviewed": false,
       "reviewNotes": "AI 辅助摘要与自动评估尚未人工复核。统计单位是扫描检出次数，同一实例可能多次出现。不能由此推算攻击次数、独立攻击者或受害机构数量。"
+    },
+    {
+      "itemId": "cve-2026-156665",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "2d107aa4b8bd80a7b8a20510c97eae8b91929bdeaa2a1f45d39bf21c73212287",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "用户权限范围内的数据可能被未授权读取或修改。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "常规分析任务可接触受污染数据，自动触发还要求绑定检测规则。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "仅涉及指定 9.5.x 版本并配置 AI 连接器的实例。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "官方说明了交互和自动处理两条路径。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://discuss.elastic.co/t/392680",
+          "label": "Elastic 安全公告 ESA-2026-v2cv-xwfv",
+          "locator": "输入处理、受影响配置、解决方案与两组 CVSS 评级",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156665.json",
+          "label": "CVE-2026-156665 CNA 记录",
+          "locator": "datePublished、affected 与 descriptions",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估不可信数据引起的越权操作。",
+      "consequences": {
+        "potential": "智能体可能动用受影响用户的权限读取或更改数据。Elastic 给出的 CVSS 3.1 评分为 6.8，启用告警分析时为 7.4。",
+        "observed": "厂商列出了触发条件，未报告真实受害者。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。无需交互的路径取决于工作流配置。Elastic Cloud Serverless 在披露前已修复。公告未报告在野利用。"
+    },
+    {
+      "itemId": "cve-2026-156666",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "21879aa600aec11a8c6d5cfc8a4b8f06e80be3fcf55a6fbf4f7867ec041c709a",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 4,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "内存耗尽可影响整个实例的可用性。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "已认证的查看者可以直接提交请求，无需管理员操作。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "限于受影响版本且配置 AI 连接器的实例。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "公告说明了请求导致内存耗尽的路径。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://discuss.elastic.co/t/392682",
+          "label": "Elastic 安全公告 ESA-2026-hpr6-678h",
+          "locator": "资源耗尽、版本、AI 连接器前提与修复状态",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156666.json",
+          "label": "CVE-2026-156666 CNA 记录",
+          "locator": "datePublished、affected 与 descriptions",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估单个实例因资源耗尽而中断服务的风险。",
+      "consequences": {
+        "potential": "服务中断可能影响实例上的所有用户。Elastic 给出的 CVSS 3.1 评分为 6.5。",
+        "observed": "公告未提供在野利用记录。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。Elastic Cloud Serverless 在披露前已修复。未确认真实服务中断或数据泄露。"
+    },
+    {
+      "itemId": "cve-2026-158040",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "09134c06d38e8e269cd85a59acb1a198198ba32cb56691e5ae9d34f51beff20e",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "加载过程可在应用权限下执行任意代码。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "F": {
+          "reason": "应用通过常规模型加载流程处理外来模型包。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "S": {
+          "reason": "限于使用相应 DJL 组件并加载外部模型的应用。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        },
+        "A": {
+          "reason": "维护者说明了类初始化及加载失败时的风险。",
+          "sources": [
+            "ref1",
+            "ref2"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://aws.amazon.com/security/security-bulletins/2026-238-aws/",
+          "label": "AWS 安全公告 2026-238-AWS",
+          "locator": "影响版本、缓解措施和兼容开关",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl/security/advisories/GHSA-22vv-96cp-pw5j",
+          "label": "DJL GHSA-22vv-96cp-pw5j",
+          "locator": "Impact 与 Patches",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl/pull/3897",
+          "label": "DJL 随包类加载策略变更 #3897",
+          "locator": "说明与创建时间",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref4",
+          "kind": "reference",
+          "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.39.0",
+          "label": "DJL 0.39.0 发布说明",
+          "locator": "变更列表 #3897",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref5",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158040.json",
+          "label": "CVE-2026-158040 CNA 记录",
+          "locator": "datePublished、affected 与 descriptions",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估预编译类随模型加载时的代码执行。",
+      "consequences": {
+        "potential": "代码继承模型加载进程的权限，可能访问该进程可读的数据和服务。",
+        "observed": "项目已调整加载策略，未报告实际入侵。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。这条路径不依赖源码编译。此前针对 Java 源码的 0.37.0 修复未覆盖预编译类。未确认在野利用。"
+    },
+    {
+      "itemId": "cve-2026-156788",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "98728178856dd60613c7497eb3672b05602c05d780cf2bd81bf9b098e02af38e",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 5,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "high",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "未经授权即可动用运营方的模型配额。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "推理接口可达时，无需身份凭据或其他用户操作。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "S": {
+          "reason": "只涉及未强制执行推理鉴权的 Bifrost 部署。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "A": {
+          "reason": "CNA 给出未认证调用路径，项目说明确认默认配置变化。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://github.com/maximhq/bifrost/pull/5767",
+          "label": "Bifrost 初始鉴权设置调整 #5767",
+          "locator": "Summary、Behavior 与创建日期",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/maximhq/bifrost/releases/tag/transports/v2.2.6",
+          "label": "Bifrost HTTP Transport 2.2.6 发布说明",
+          "locator": "Inference Auth On by Default",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156788.json",
+          "label": "CVE-2026-156788 CNA 记录",
+          "locator": "datePublished、affected 与 descriptions",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估对未启用推理鉴权的网关进行未授权调用。",
+      "consequences": {
+        "potential": "调用者可能使用运营方的配额并读取自己请求的响应。",
+        "observed": "未确认具体受害实例或异常账单。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。2.2.6 调整了新部署的默认值，数据库已有设置和显式关闭选项仍会保留。未确认实际费用损失或密钥泄露。"
+    },
+    {
+      "itemId": "cve-2026-156671",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "04e87be930033c690e96f07b4d06c8a62a29eb22cfb3ca5a0a3d4e8cbdfdbd8e",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 1
+      },
+      "confidence": "medium",
+      "activity": "attack_path",
+      "evidence": {
+        "I": {
+          "reason": "命令能通过集成终端执行任意代码。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "需要用户查看外来提交并主动点击链接。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "S": {
+          "reason": "以 CNA 列出的 Cursor 版本为限，不合并其他编辑器。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        },
+        "A": {
+          "reason": "研究方和 CNA 说明了交互条件与后果，未据此推定真实攻击。",
+          "sources": [
+            "ref1",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://aisle.com/blog/aisle-discovers-1-click-rce-vulnerability-in-cursor-vs-code-and-google-antigravity",
+          "label": "AISLE 对 Cursor 等编辑器的联合披露",
+          "locator": "单击触发条件、三款产品修复说明与页面发布时间",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://github.com/microsoft/vscode/pull/271530",
+          "label": "VS Code 限制 Git 悬浮提示命令 #271530",
+          "locator": "上游改动标题与时间，仅供区分产品",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/156xxx/CVE-2026-156671.json",
+          "label": "CVE-2026-156671 CNA 记录",
+          "locator": "datePublished、affected 与 descriptions",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "只评估 Cursor 中由用户点击触发的路径。",
+      "consequences": {
+        "potential": "命令可借用集成终端执行本地代码，危及用户可访问的文件和凭据。",
+        "observed": "披露方称已修复，未提供实际失陷记录。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。AISLE 称已修复，CNA 仍注明 Cursor 的首个修复版本待厂商确认。VS Code 的版本号不能套用到 Cursor。未确认在野利用，也不要求智能体参与。"
+    },
+    {
+      "itemId": "primary-jfrog-leaderboardcoup",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "7fc9edd09cc8b8682d247c3a4d54cf2d88d030278a804a9a7b8e9b9263ac3e9a",
+      "status": "scored",
+      "dimensions": {
+        "I": 5,
+        "F": 3,
+        "S": 2,
+        "A": 3
+      },
+      "confidence": "high",
+      "activity": "observed_attempts",
+      "evidence": {
+        "I": {
+          "reason": "恶意脚本能在本机运行外部程序并接触敏感数据。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "F": {
+          "reason": "通过正常技能安装和使用流程接触恶意指令，仍受执行权限限制。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "S": {
+          "reason": "限于引入恶意副本并允许脚本运行的环境，窃密载荷主要针对 Windows。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        },
+        "A": {
+          "reason": "研究团队实际获取恶意文件，平台确认上榜及下架，按投递尝试评估。",
+          "sources": [
+            "ref1",
+            "ref2",
+            "ref3"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "label": "JFrog 对 LeaderboardCoup 的调查",
+          "locator": "12 月 22 日 17:10 UTC 更新、样本统计与平台差异",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "label": "Vercel 关于 skills.sh 恶意技能的公告",
+          "locator": "来源比对、受影响系统与下架措施",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref3",
+          "kind": "reference",
+          "url": "https://safedep.io/blog/malicious-agent-skills-skills-sh-infostealer",
+          "label": "SafeDep 对十个技能仓库的分析",
+          "locator": "十个仓库及安装量限制",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估冒名技能诱导本地执行恶意程序的投递活动。",
+      "consequences": {
+        "potential": "Windows 上的载荷可窃取浏览器密码、会话和钱包数据。部分新版样本还会在 macOS 或普通 Linux 上回传设备信息。",
+        "observed": "已确认恶意副本进入公开榜单，未确认具体用户失陷。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。JFrog 另列出 139 个在核查前已被删除的相似仓库。未把这些仓库计入已检查样本。榜单安装量可能被操纵，实际感染人数未知。"
+    },
+    {
+      "itemId": "research-arxiv-financial-record-completeness",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "c66c6621c8e855416dd3467b243f5e508b17c07e4815668d5942aa1506ddb9db",
+      "status": "scored",
+      "dimensions": {
+        "I": 3,
+        "F": 2,
+        "S": 1,
+        "A": 2
+      },
+      "confidence": "medium",
+      "activity": "controlled_poc",
+      "evidence": {
+        "I": {
+          "reason": "模型可能批准缺乏充分授权的操作。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "F": {
+          "reason": "要影响实际执行，还需缺失字段进入决策流程，且下游缺少独立约束。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "S": {
+          "reason": "直接证据仅来自四个模型和构造的授权场景。",
+          "sources": [
+            "ref1"
+          ]
+        },
+        "A": {
+          "reason": "预印本给出了字段删除对照、决策标准和分组结果。",
+          "sources": [
+            "ref1"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://arxiv.org/html/2612.33455v1",
+          "label": "金融智能体授权记录缺失实验全文",
+          "locator": "评测设计、TS-exc 与 TS-del 对照、研究局限",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://arxiv.org/abs/2612.33455v1",
+          "label": "arXiv 2612.33455v1 提交记录",
+          "locator": "Submission history 中的 v1 时间",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "评估实验中交易授权范围缺失导致的错误放行。",
+      "consequences": {
+        "potential": "若执行系统直接采纳模型决定，授权范围不完整的请求也可能获准。",
+        "observed": "模型在指定对照组中很少暂缓操作，未观测到真实交易损失。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。0.4% 只对应删除允许交易品种字段的对照组。作者未用生产报文验证这些改动，实验没有证明真实资金发生转移。"
+    },
+    {
+      "itemId": "research-microsoft-artex-hosts",
+      "ruleVersion": "aso-risk-v1.0",
+      "itemFingerprint": "beb0f3a9e39585d3ca1578a8c402ef5f0a902cc800439243e4f41fe1916adbd0",
+      "status": "not_applicable",
+      "dimensions": {
+        "I": null,
+        "F": null,
+        "S": null,
+        "A": null
+      },
+      "confidence": "medium",
+      "activity": "unknown",
+      "evidence": {},
+      "sources": [
+        {
+          "id": "ref1",
+          "kind": "reference",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+          "label": "微软对 ARTEX 相关基础设施的观测",
+          "locator": "What we’re seeing 与图 1",
+          "accessedAt": "2026-12-23"
+        },
+        {
+          "id": "ref2",
+          "kind": "reference",
+          "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+          "label": "Microsoft Security 官方订阅",
+          "locator": "该文 pubDate",
+          "accessedAt": "2026-12-23"
+        }
+      ],
+      "reason": "跨主机的基础设施统计缺少统一的攻击入口和安全后果，不作单项评分。",
+      "consequences": {
+        "potential": null,
+        "observed": "微软统计了 12,551 台可能相关的公网主机。"
+      },
+      "assessedAt": "2026-12-23",
+      "reviewed": false,
+      "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。主机数不能换算成攻击次数或受害机构数，托管地点也不能用于判断攻击者来源。微软仅推测 12 月初一起供应链攻击可能使用了相关框架。"
     }
   ]
 }

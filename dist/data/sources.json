@@ -789,5 +789,18 @@
     "status": "reference",
     "checkedAt": "2026-12-17",
     "notes": "核对五个项目的 AI 辅助审计方法与编号清单。"
+  },
+  {
+    "id": "elastic",
+    "name": "Elastic Security Announcements",
+    "shortName": "Elastic",
+    "url": "https://discuss.elastic.co/t/392680",
+    "endpoint": "https://discuss.elastic.co/t/392680",
+    "method": "manual",
+    "category": "vendor",
+    "description": "跟踪 Elastic 对 Kibana 智能体及相关功能的安全公告。",
+    "status": "reference",
+    "checkedAt": "2026-12-23",
+    "notes": "核对 Agent Builder 两项公告的受影响配置、版本与云服务修复状态。"
   }
 ]

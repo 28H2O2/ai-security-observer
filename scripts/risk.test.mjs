@@ -136,10 +136,10 @@ test('条目材料变化使旧分数失效，键顺序变化不影响指纹',()=
 test('覆盖清单区分已评分、证据不足、不适用和尚未逐项评估',()=>{
   const coverage=riskCoverage(items);
   assert.deepEqual(coverage,read('dist/data/risk-coverage.json'));
-  assert.equal(coverage.total,258);assert.equal(coverage.withCve,113);
-  assert.equal(coverage.assessed,258);
-  assert.deepEqual(coverage.statuses,{scored:189,insufficient_evidence:37,not_applicable:32,needs_review:0});
-  assert.deepEqual(coverage.applicability,{applicable:226,notApplicable:32,undetermined:0});
+  assert.equal(coverage.total,266);assert.equal(coverage.withCve,118);
+  assert.equal(coverage.assessed,266);
+  assert.deepEqual(coverage.statuses,{scored:196,insufficient_evidence:37,not_applicable:33,needs_review:0});
+  assert.deepEqual(coverage.applicability,{applicable:233,notApplicable:33,undetermined:0});
   assert.equal(coverage.pending.length,37);
   assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,37);
   assert.ok(dataset.assessments.every(a=>a.reviewed===false));
@@ -205,11 +205,11 @@ test('0 分仍是有效评分，不与 null 混排',()=>{
 });
 
 test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',()=>{
-  assert.equal(filterItems(items,{assessment:'scored'}).length,189);
+  assert.equal(filterItems(items,{assessment:'scored'}).length,196);
   assert.equal(filterItems(items,{assessment:'pending'}).length,37);
-  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,32);
-  assert.equal(filterItems(items).length,258);
-  assert.equal(filterItems(facts,{assessment:'pending'}).length,258);
+  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,33);
+  assert.equal(filterItems(items).length,266);
+  assert.equal(filterItems(facts,{assessment:'pending'}).length,266);
   assert.equal(filterItems(facts,{assessment:'scored'}).length,0);
   assert.match(riskAssessmentMarkup(facts[0]),/待评估/);
   assert.equal(riskBadge(undefined),'');
@@ -221,7 +221,7 @@ test('新增筛选可与搜索、CVE、来源、类别、日期和已读条件�
   assert.deepEqual(result.map(item=>item.id),['cve-2026-105697','cve-2026-115499','cve-2026-115487','cve-2026-59951','cve-2026-111770','cve-2026-145358','cve-2026-104850','cve-2026-134803','cve-2026-123809','cve-2026-150263','cve-2026-134817','cve-2026-111767']);
   assert.deepEqual(filterItems(items,{...filters,unread:true},new Set([result[0].id])).map(i=>i.id),result.slice(1).map(i=>i.id));
   assert.deepEqual(new Set(filterItems(items,{assessment:'scored',view:'incidents',risk:'attack',evidence:'primary'}).map(i=>i.id)),new Set([
-    'primary-jfrog-agent-takeout','primary-kaspersky-pickle-models','primary-air-ai-hulud-repository-config','primary-bitdefender-agent-repository-malware','primary-agent-framework-pypi-malware','primary-cursor-claude-extension-compromise','primary-litellm-release-compromise-october','primary-litellm-admin-api-observed-attacks',
+    'primary-jfrog-leaderboardcoup','primary-jfrog-agent-takeout','primary-kaspersky-pickle-models','primary-air-ai-hulud-repository-config','primary-bitdefender-agent-repository-malware','primary-agent-framework-pypi-malware','primary-cursor-claude-extension-compromise','primary-litellm-release-compromise-october','primary-litellm-admin-api-observed-attacks',
     'pdf-2026-0007','expanded-chaindrop-agent-hooks','expanded-ollama-pull-ssrf-observed','expanded-litellm-guardrail-exploit-attempts']));
   assert.equal(filterItems(items,{...filters,period:'7'},new Set(),meta.updatedAt).length,1);
   assert.equal(filterItems(items,{...filters,q:'no-match-985'}).length,0);

@@ -6,6 +6,34 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('12-23 分开记录公告、投递和实验，按首次披露归档',()=>{
+ const batch=items.filter(i=>i.reviewedAt==='2026-12-23');
+ assert.equal(batch.length,8);
+ const get=id=>batch.find(i=>i.id===id);
+ assert.equal(makeBriefing(items,'2026-12-23','daily').total,2);
+ for(const id of ['cve-2026-156665','cve-2026-156666']){
+  const item=get(id);
+  assert.equal(item.originalPublishedAt,'2026-12-23');
+  assert.equal(item.affectedPackages[0].fixedVersion,'9.5.9');
+  assert.equal(item.riskAssessment.activity,'attack_path');
+ }
+ assert.match(get('cve-2026-156665').summary,/绑定检测规则/);
+ assert.match(get('cve-2026-156666').summary,/查看权限/);
+ const djl=get('cve-2026-158040');
+ assert.equal(djl.originalPublishedAt,'2026-09-23');
+ assert.equal(djl.cvePublishedAt,'2026-12-23');
+ assert.equal(djl.affectedPackages[0].fixedVersion,'0.39.0');
+ assert.equal(get('cve-2026-156788').originalPublishedAt,'2026-08-02');
+ assert.match(get('cve-2026-156671').affectedPackages[0].fixedVersion,/待厂商确认/);
+ const skills=get('primary-jfrog-leaderboardcoup');
+ assert.equal(skills.riskAssessment.activity,'observed_attempts');
+ assert.equal(skills.originalPublishedAt,'2026-12-21');
+ assert.match(skills.limitations,/感染人数未知/);
+ assert.equal(get('research-arxiv-financial-record-completeness').riskAssessment.activity,'controlled_poc');
+ assert.equal(get('research-microsoft-artex-hosts').riskAssessment.status,'not_applicable');
+ assert.ok(batch.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
 test('12-22 中文资料与评分可读，两份日志公告归于同一漏洞',()=>{
  const reviewed=items.filter(i=>i.reviewedAt==='2026-12-22');
  assert.equal(reviewed.length,14);

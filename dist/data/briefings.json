@@ -1,15 +1,41 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-156665",
+            "cve-2026-156666"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-12-22",
       "end": "2026-12-22",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -25,6 +51,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-microsoft-artex-hosts",
             "research-unit42-agentic-framework-observations"
           ]
         }
@@ -34,12 +61,14 @@
       "mode": "daily",
       "start": "2026-12-21",
       "end": "2026-12-21",
-      "total": 1,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
-          "itemIds": []
+          "itemIds": [
+            "primary-jfrog-leaderboardcoup"
+          ]
         },
         {
           "kind": "advisory",
@@ -51,7 +80,9 @@
         {
           "kind": "research",
           "label": "研究披露",
-          "itemIds": []
+          "itemIds": [
+            "research-arxiv-financial-record-completeness"
+          ]
         }
       ]
     },
@@ -1898,7 +1929,7 @@
       "mode": "daily",
       "start": "2026-09-23",
       "end": "2026-09-23",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -1909,7 +1940,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-105757"
+            "cve-2026-105757",
+            "cve-2026-158040"
           ]
         },
         {
@@ -2483,6 +2515,56 @@
     },
     {
       "mode": "daily",
+      "start": "2026-08-02",
+      "end": "2026-08-02",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-156788"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-08-01",
+      "end": "2026-08-01",
+      "total": 1,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-156671"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
+        }
+      ]
+    },
+    {
+      "mode": "daily",
       "start": "2026-07-23",
       "end": "2026-07-23",
       "total": 4,
@@ -2942,17 +3024,21 @@
       "mode": "weekly",
       "start": "2026-12-21",
       "end": "2026-12-27",
-      "total": 2,
+      "total": 7,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
-          "itemIds": []
+          "itemIds": [
+            "primary-jfrog-leaderboardcoup"
+          ]
         },
         {
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-156665",
+            "cve-2026-156666",
             "cve-2026-156489"
           ]
         },
@@ -2960,7 +3046,9 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
-            "research-unit42-agentic-framework-observations"
+            "research-microsoft-artex-hosts",
+            "research-unit42-agentic-framework-observations",
+            "research-arxiv-financial-record-completeness"
           ]
         }
       ]
@@ -3480,7 +3568,7 @@
       "mode": "weekly",
       "start": "2026-09-21",
       "end": "2026-09-27",
-      "total": 3,
+      "total": 4,
       "sections": [
         {
           "kind": "incident",
@@ -3492,7 +3580,8 @@
           "label": "漏洞公告",
           "itemIds": [
             "primary-aws-kiro-global-config-write",
-            "cve-2026-105757"
+            "cve-2026-105757",
+            "cve-2026-158040"
           ]
         },
         {
@@ -3712,6 +3801,32 @@
             "expanded-adk-cross-agent-boundary",
             "primary-llm-heist-gateway-routing"
           ]
+        }
+      ]
+    },
+    {
+      "mode": "weekly",
+      "start": "2026-07-27",
+      "end": "2026-08-02",
+      "total": 2,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": [
+            "cve-2026-156788",
+            "cve-2026-156671"
+          ]
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": []
         }
       ]
     },

@@ -12,15 +12,15 @@
 
 | 项目 | 数值 |
 | --- | --- |
-| 资料审阅日期 | 2026-12-17（Asia/Shanghai） |
-| 去重资料 | 245 条（真实事件 63 / 漏洞公告 107 / 研究披露 75） |
-| 附原始披露 | 236 条 |
-| 带明确 CVE 编号 | 107 条 |
-| 实际供稿来源 | 57 个 |
+| 资料审阅日期 | 2026-12-23（Asia/Shanghai） |
+| 去重资料 | 266 条（真实事件 66 / 漏洞公告 121 / 研究披露 79） |
+| 附原始披露 | 257 条 |
+| 带明确 CVE 编号 | 118 条 |
+| 实际供稿来源 | 58 个 |
 | PDF 汇编原始收录 | 16 条 |
-| ASO 评分 | 179 已评分 / 35 证据不足 / 31 不适用 / 0 待处理 |
+| ASO 评分 | 196 已评分 / 37 证据不足 / 33 不适用 / 0 待处理 |
 
-相对 12 月 15 日公开快照，新增 22 条、修订 2 条。两起恶意模型投递均未确认感染人数。17 日发布编号的 Kiro CLI 问题按 8 月 14 日的补丁说明归档。[16 日核验](research/update-2026-12-16.md) · [17 日核验](research/update-2026-12-17.md)
+本轮新增 8 条。两项 Kibana 公告按上海时间归入 12 月 23 日，DJL、Bifrost 和 Cursor 按较早的公开说明归档。skills.sh 恶意技能的实际感染人数未知。[12 月 23 日核验记录](research/update-2026-12-23.md)
 
 这是**人工整理的静态快照**：没有实时抓取、定时采集、在线模型摘要或自动事实核验，部署也不会自动产生新情报。日期只表示审阅快照，不表示采集器运行时间。AI 辅助生成的摘要与评分均**尚未人工复核**。
 
@@ -107,7 +107,7 @@ SITE_URL='https://你的正式域名/' npm run package   # 生产包
 - [DESIGN.md](DESIGN.md)：视觉、排印与交互约定
 - [docs/aso-risk-score.md](docs/aso-risk-score.md)：ASO 评分公式、四维锚点与维护步骤
 - [research/site-methodology.md](research/site-methodology.md)：来源、消息格式与核验方法
-- [research/update-2026-12-17.md](research/update-2026-12-17.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
+- [research/update-2026-12-23.md](research/update-2026-12-23.md)：最近一次内容更新与核验范围（`research/update-*.md` 为历次记录）
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md)：ASO 全量评估记录
 - 工程参考：[AIHOT](https://github.com/KKKKhazix/AIHOT)（MIT）、[AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia)、[S33R](https://github.com/clivoa/S33R)；本项目未复制其品牌、界面或后台代码
 
