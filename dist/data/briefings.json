@@ -1,20 +1,47 @@
 {
   "meta": {
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "mode": "curated-snapshot",
     "timeZone": "Asia/Shanghai"
   },
   "daily": [
     {
       "mode": "daily",
-      "start": "2026-12-23",
-      "end": "2026-12-23",
-      "total": 2,
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "total": 1,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": []
+        },
+        {
+          "kind": "advisory",
+          "label": "漏洞公告",
+          "itemIds": []
+        },
+        {
+          "kind": "research",
+          "label": "研究披露",
+          "itemIds": [
+            "research-microsoft-cyberstrikeai-inference"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "daily",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "total": 3,
+      "sections": [
+        {
+          "kind": "incident",
+          "label": "真实事件",
+          "itemIds": [
+            "primary-microsoft-storm-3429"
+          ]
         },
         {
           "kind": "advisory",
@@ -35,7 +62,7 @@
       "mode": "daily",
       "start": "2026-12-22",
       "end": "2026-12-22",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -51,6 +78,7 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-arxiv-insightleak",
             "research-microsoft-artex-hosts",
             "research-unit42-agentic-framework-observations"
           ]
@@ -670,7 +698,7 @@
       "mode": "daily",
       "start": "2026-11-27",
       "end": "2026-11-27",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -682,7 +710,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-158227"
+          ]
         },
         {
           "kind": "research",
@@ -695,7 +725,7 @@
       "mode": "daily",
       "start": "2026-11-26",
       "end": "2026-11-26",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -705,7 +735,9 @@
         {
           "kind": "advisory",
           "label": "漏洞公告",
-          "itemIds": []
+          "itemIds": [
+            "cve-2026-128880"
+          ]
         },
         {
           "kind": "research",
@@ -721,7 +753,7 @@
       "mode": "daily",
       "start": "2026-11-25",
       "end": "2026-11-25",
-      "total": 1,
+      "total": 2,
       "sections": [
         {
           "kind": "incident",
@@ -732,6 +764,7 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
+            "cve-2026-130568",
             "cve-2026-136267"
           ]
         },
@@ -939,7 +972,7 @@
       "mode": "daily",
       "start": "2026-11-16",
       "end": "2026-11-16",
-      "total": 4,
+      "total": 5,
       "sections": [
         {
           "kind": "incident",
@@ -954,7 +987,8 @@
           "itemIds": [
             "cve-2026-126681",
             "cve-2026-126816",
-            "cve-2026-129266"
+            "cve-2026-129266",
+            "cve-2026-130559"
           ]
         },
         {
@@ -1542,7 +1576,7 @@
       "mode": "daily",
       "start": "2026-10-15",
       "end": "2026-10-15",
-      "total": 2,
+      "total": 3,
       "sections": [
         {
           "kind": "incident",
@@ -1555,7 +1589,8 @@
           "kind": "advisory",
           "label": "漏洞公告",
           "itemIds": [
-            "cve-2026-111770"
+            "cve-2026-111770",
+            "cve-2026-158811"
           ]
         },
         {
@@ -3024,12 +3059,13 @@
       "mode": "weekly",
       "start": "2026-12-21",
       "end": "2026-12-27",
-      "total": 7,
+      "total": 10,
       "sections": [
         {
           "kind": "incident",
           "label": "真实事件",
           "itemIds": [
+            "primary-microsoft-storm-3429",
             "primary-jfrog-leaderboardcoup"
           ]
         },
@@ -3046,6 +3082,8 @@
           "kind": "research",
           "label": "研究披露",
           "itemIds": [
+            "research-microsoft-cyberstrikeai-inference",
+            "research-arxiv-insightleak",
             "research-microsoft-artex-hosts",
             "research-unit42-agentic-framework-observations",
             "research-arxiv-financial-record-completeness"
@@ -3209,7 +3247,7 @@
       "mode": "weekly",
       "start": "2026-11-23",
       "end": "2026-11-29",
-      "total": 13,
+      "total": 16,
       "sections": [
         {
           "kind": "incident",
@@ -3227,6 +3265,9 @@
             "cve-2026-151508",
             "cve-2026-145356",
             "cve-2026-145358",
+            "cve-2026-158227",
+            "cve-2026-128880",
+            "cve-2026-130568",
             "cve-2026-136267",
             "cve-2026-135614",
             "cve-2026-147683"
@@ -3248,7 +3289,7 @@
       "mode": "weekly",
       "start": "2026-11-16",
       "end": "2026-11-22",
-      "total": 19,
+      "total": 20,
       "sections": [
         {
           "kind": "incident",
@@ -3275,7 +3316,8 @@
             "cve-2026-133161",
             "cve-2026-126681",
             "cve-2026-126816",
-            "cve-2026-129266"
+            "cve-2026-129266",
+            "cve-2026-130559"
           ]
         },
         {
@@ -3451,7 +3493,7 @@
       "mode": "weekly",
       "start": "2026-10-12",
       "end": "2026-10-18",
-      "total": 7,
+      "total": 8,
       "sections": [
         {
           "kind": "incident",
@@ -3465,6 +3507,7 @@
           "label": "漏洞公告",
           "itemIds": [
             "cve-2026-111770",
+            "cve-2026-158811",
             "primary-aws-sagemaker-git-log-secrets",
             "cve-2026-115487"
           ]

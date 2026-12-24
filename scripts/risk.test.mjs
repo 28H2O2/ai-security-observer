@@ -136,12 +136,12 @@ test('条目材料变化使旧分数失效，键顺序变化不影响指纹',()=
 test('覆盖清单区分已评分、证据不足、不适用和尚未逐项评估',()=>{
   const coverage=riskCoverage(items);
   assert.deepEqual(coverage,read('dist/data/risk-coverage.json'));
-  assert.equal(coverage.total,266);assert.equal(coverage.withCve,118);
-  assert.equal(coverage.assessed,266);
-  assert.deepEqual(coverage.statuses,{scored:196,insufficient_evidence:37,not_applicable:33,needs_review:0});
-  assert.deepEqual(coverage.applicability,{applicable:233,notApplicable:33,undetermined:0});
-  assert.equal(coverage.pending.length,37);
-  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,37);
+  assert.equal(coverage.total,274);assert.equal(coverage.withCve,123);
+  assert.equal(coverage.assessed,274);
+  assert.deepEqual(coverage.statuses,{scored:202,insufficient_evidence:38,not_applicable:34,needs_review:0});
+  assert.deepEqual(coverage.applicability,{applicable:240,notApplicable:34,undetermined:0});
+  assert.equal(coverage.pending.length,38);
+  assert.equal(new Set(coverage.pending.map(item=>item.itemId)).size,38);
   assert.ok(dataset.assessments.every(a=>a.reviewed===false));
 });
 
@@ -205,11 +205,11 @@ test('0 分仍是有效评分，不与 null 混排',()=>{
 });
 
 test('评估筛选保留未评估条目，旧数据没有新字段也能浏览',()=>{
-  assert.equal(filterItems(items,{assessment:'scored'}).length,196);
-  assert.equal(filterItems(items,{assessment:'pending'}).length,37);
-  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,33);
-  assert.equal(filterItems(items).length,266);
-  assert.equal(filterItems(facts,{assessment:'pending'}).length,266);
+  assert.equal(filterItems(items,{assessment:'scored'}).length,202);
+  assert.equal(filterItems(items,{assessment:'pending'}).length,38);
+  assert.equal(filterItems(items,{assessment:'not_applicable'}).length,34);
+  assert.equal(filterItems(items).length,274);
+  assert.equal(filterItems(facts,{assessment:'pending'}).length,274);
   assert.equal(filterItems(facts,{assessment:'scored'}).length,0);
   assert.match(riskAssessmentMarkup(facts[0]),/待评估/);
   assert.equal(riskBadge(undefined),'');
@@ -223,7 +223,7 @@ test('新增筛选可与搜索、CVE、来源、类别、日期和已读条件�
   assert.deepEqual(new Set(filterItems(items,{assessment:'scored',view:'incidents',risk:'attack',evidence:'primary'}).map(i=>i.id)),new Set([
     'primary-jfrog-leaderboardcoup','primary-jfrog-agent-takeout','primary-kaspersky-pickle-models','primary-air-ai-hulud-repository-config','primary-bitdefender-agent-repository-malware','primary-agent-framework-pypi-malware','primary-cursor-claude-extension-compromise','primary-litellm-release-compromise-october','primary-litellm-admin-api-observed-attacks',
     'pdf-2026-0007','expanded-chaindrop-agent-hooks','expanded-ollama-pull-ssrf-observed','expanded-litellm-guardrail-exploit-attempts']));
-  assert.equal(filterItems(items,{...filters,period:'7'},new Set(),meta.updatedAt).length,1);
+  assert.equal(filterItems(items,{...filters,period:'7'},new Set(),'2026-12-23').length,1);
   assert.equal(filterItems(items,{...filters,q:'no-match-985'}).length,0);
   assert.deepEqual(filterItems(items).map(item=>item.id),filterItems(facts).map(item=>item.id));
   assert.deepEqual(filterItems(items,{sort:'oldest'}).map(item=>item.id),filterItems(facts,{sort:'oldest'}).map(item=>item.id));

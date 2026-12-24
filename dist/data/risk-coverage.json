@@ -1,32 +1,32 @@
 {
   "ruleVersion": "aso-risk-v1.0",
-  "total": 266,
+  "total": 274,
   "byKind": {
-    "advisory": 121,
-    "incident": 66,
-    "research": 79
+    "advisory": 126,
+    "incident": 67,
+    "research": 81
   },
   "byRisk": {
-    "abuse": 41,
-    "attack": 203,
+    "abuse": 43,
+    "attack": 209,
     "autonomy": 15,
     "failure": 7
   },
   "byEvidence": {
     "compilation": 9,
-    "primary": 257
+    "primary": 265
   },
-  "withCve": 118,
+  "withCve": 123,
   "statuses": {
-    "scored": 196,
-    "insufficient_evidence": 37,
-    "not_applicable": 33,
+    "scored": 202,
+    "insufficient_evidence": 38,
+    "not_applicable": 34,
     "needs_review": 0
   },
-  "assessed": 266,
+  "assessed": 274,
   "applicability": {
-    "applicable": 233,
-    "notApplicable": 33,
+    "applicable": 240,
+    "notApplicable": 34,
     "undetermined": 0
   },
   "pending": [
@@ -379,6 +379,15 @@
       "missingDimensions": [
         "F",
         "A"
+      ]
+    },
+    {
+      "itemId": "primary-microsoft-storm-3429",
+      "title": "Storm-3429 利用 Ivanti 集成凭据登录多个租户并读取邮件",
+      "status": "insufficient_evidence",
+      "reason": "初始凭据如何取得、智能体承担了哪些操作仍不明确，保留可利用性未知。",
+      "missingDimensions": [
+        "F"
       ]
     }
   ]

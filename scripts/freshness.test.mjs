@@ -6,11 +6,34 @@ import {makeBriefing} from '../dist/publication.js';
 const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const {items,meta}=read('dist/data/items.json');
 
+test('12-24 分开记录真实访问、推理成本估算、受控实验和早期修复',()=>{
+ const batch=items.filter(i=>i.reviewedAt==='2026-12-24');
+ assert.equal(batch.length,8);
+ const get=id=>batch.find(i=>i.id===id);
+ assert.equal(makeBriefing(items,'2026-12-23','daily').total,3);
+ assert.deepEqual(makeBriefing(items,'2026-12-24','daily').sections.flatMap(s=>s.itemIds),['research-microsoft-cyberstrikeai-inference']);
+ assert.equal(get('research-microsoft-cyberstrikeai-inference').riskAssessment.status,'not_applicable');
+ const storm=get('primary-microsoft-storm-3429');
+ assert.equal(storm.occurredAt,'2026-12-18');
+ assert.equal(storm.riskAssessment.activity,'in_the_wild');
+ assert.equal(storm.riskAssessment.dimensions.F,null);
+ assert.equal(storm.riskAssessment.score,null);
+ assert.equal(get('research-arxiv-insightleak').riskAssessment.activity,'controlled_poc');
+ for(const [n,day,fix] of [[128880,'11-26','1.1.3'],[130568,'11-25','1.1.2'],[130559,'11-16','1.1.2'],[158227,'11-27','0.3.0'],[158811,'10-15','1.3.73']]){
+  const item=get('cve-2026-'+n);
+  assert.equal(item.originalPublishedAt,'2026-'+day);
+  assert.equal(item.cvePublishedAt,n===158811?'2026-12-23':'2026-12-24');
+  assert.equal(item.affectedPackages[0].fixedVersion,fix);
+  assert.equal(item.riskAssessment.activity,item.sourceId==='ibm'?'attack_path':'controlled_poc');
+ }
+ assert.ok(batch.every(i=>!i.riskAssessment.reviewed&&!i.riskAssessment.stale));
+});
+
 test('12-23 分开记录公告、投递和实验，按首次披露归档',()=>{
  const batch=items.filter(i=>i.reviewedAt==='2026-12-23');
  assert.equal(batch.length,8);
  const get=id=>batch.find(i=>i.id===id);
- assert.equal(makeBriefing(items,'2026-12-23','daily').total,2);
+ assert.equal(makeBriefing(batch,'2026-12-23','daily').total,2);
  for(const id of ['cve-2026-156665','cve-2026-156666']){
   const item=get(id);
   assert.equal(item.originalPublishedAt,'2026-12-23');

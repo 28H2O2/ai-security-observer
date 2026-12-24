@@ -2,23 +2,23 @@
   "meta": {
     "title": "AI 威胁情报站",
     "version": "0.4.1",
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "timeZone": "Asia/Shanghai",
     "mode": "curated-snapshot",
     "scheduledCollection": false,
-    "total": 266,
+    "total": 274,
     "pdfRecords": 16,
-    "primaryRecords": 257,
-    "cveRecords": 118,
+    "primaryRecords": 265,
+    "cveRecords": 123,
     "activeSources": 58,
     "siteUrl": "https://ai-security-observer.h2o228314.chatgpt.site/",
     "preview": false,
     "riskScoring": {
       "ruleVersion": "aso-risk-v1.0",
       "statuses": {
-        "scored": 196,
-        "insufficient_evidence": 37,
-        "not_applicable": 33,
+        "scored": 202,
+        "insufficient_evidence": 38,
+        "not_applicable": 34,
         "needs_review": 0
       }
     }
@@ -30250,6 +30250,1041 @@
         "reviewed": false,
         "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。主机数不能换算成攻击次数或受害机构数，托管地点也不能用于判断攻击者来源。微软仅推测 12 月初一起供应链攻击可能使用了相关框架。",
         "score": null
+      }
+    },
+    {
+      "id": "research-microsoft-cyberstrikeai-inference",
+      "kind": "research",
+      "risk": "abuse",
+      "sourceId": "microsoft",
+      "sourceName": "Microsoft Security Blog",
+      "publishedAt": "2026-12-24",
+      "originalPublishedAt": "2026-12-24",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "CyberStrikeAI",
+        "Microsoft Security Research"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "微软对攻击者与智能体对话及用量的分析",
+      "references": [
+        {
+          "label": "微软对攻击者与智能体对话及用量的分析",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "role": "primary"
+        },
+        {
+          "label": "Microsoft Security 官方订阅",
+          "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "title": "微软估算，一个 CyberStrikeAI 实例五天的模型推理费用约为 30 美元",
+      "summary": "微软分析了攻击者公开暴露的对话和用量记录。其中一个实例在约五天内调用模型超过 1.7 万次，目标涉及金融机构的 25 个不同主机名。近 95% 的输入词元命中了缓存。",
+      "tags": [
+        "智能体",
+        "威胁研究",
+        "推理成本"
+      ],
+      "impact": "这组数据说明，频繁调用模型的费用可能很低。仅按用量或账单金额告警，可能漏掉持续多日的活动。",
+      "limitations": "30 美元是单个实例的推理费估算，未计入其他开支。25 个主机名不能换算成受害机构数，对话里的成功声明也未经逐项证实。",
+      "recommendation": "结合应用身份、访问目标和操作结果审查异常行为，区分智能体声称完成的动作与系统实际执行的动作。",
+      "riskAssessment": {
+        "itemId": "research-microsoft-cyberstrikeai-inference",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "7ee748d22ef59b9bcea1875d43a4f55e1471689c3a4f1b328688ee7546000558",
+        "status": "not_applicable",
+        "dimensions": {
+          "I": null,
+          "F": null,
+          "S": null,
+          "A": null
+        },
+        "confidence": "medium",
+        "activity": "unknown",
+        "evidence": {},
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+            "label": "微软对攻击者与智能体对话及用量的分析",
+            "locator": "Estimating the inference cost of agentic attacks 及前文的单实例统计",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+            "label": "Microsoft Security 官方订阅",
+            "locator": "对应文章的 pubDate",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "研究衡量单个实例的用量和费用，无法界定统一的攻击入口与后果。",
+        "consequences": {
+          "potential": null,
+          "observed": "微软在该实例的记录中观察到超过 1.7 万次模型调用。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。30 美元是单个实例的推理费估算，未计入其他开支。25 个主机名不能换算成受害机构数，对话里的成功声明也未经逐项证实。",
+        "score": null
+      }
+    },
+    {
+      "id": "primary-microsoft-storm-3429",
+      "kind": "incident",
+      "risk": "abuse",
+      "sourceId": "microsoft",
+      "sourceName": "Microsoft Security Blog",
+      "publishedAt": "2026-12-23",
+      "originalPublishedAt": "2026-12-23",
+      "occurredAt": "2026-12-18",
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "Storm-3429",
+        "Ivanti ITSM",
+        "Microsoft Entra ID",
+        "Microsoft Graph"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "微软对 Storm-3429 登录和邮箱访问的调查",
+      "references": [
+        {
+          "label": "微软对 Storm-3429 登录和邮箱访问的调查",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "role": "primary"
+        },
+        {
+          "label": "Microsoft Security 官方订阅",
+          "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "title": "Storm-3429 利用 Ivanti 集成凭据登录多个租户并读取邮件",
+      "summary": "微软最早于 12 月 18 日观察到成功登录。攻击者使用与 Ivanti 集成的应用凭据访问 Microsoft Entra 租户，在权限允许时搜索邮箱并获取部分邮件，还在一些租户中为其他应用添加了凭据。",
+      "tags": [
+        "云身份",
+        "凭据滥用",
+        "智能体"
+      ],
+      "preconditions": [
+        "攻击者已持有有效的应用凭据，可访问哪些数据取决于该应用获授的权限。"
+      ],
+      "impact": "除邮件内容外，部分租户的存储账户密钥和 AKS 集群凭据也被获取。新增的应用凭据可能让攻击者继续访问租户。",
+      "limitations": "12 月 18 日是微软最早观察到成功登录的日期。微软研判攻击者使用了智能体框架进行自动化。日志能证实访问行为，尚不能确定哪些步骤由智能体完成。受害机构总数未披露。",
+      "recommendation": "从 12 月 17 日起排查服务主体登录和邮箱访问记录。停用可疑集成，轮换暴露的凭据，并检查其他应用中新加的密钥和证书。",
+      "riskAssessment": {
+        "itemId": "primary-microsoft-storm-3429",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "2576872b86e0e2422d50ed1a8e9c6b5d756cf2cf9b13f98fbbe88dad7f51a917",
+        "status": "insufficient_evidence",
+        "dimensions": {
+          "I": 4,
+          "F": null,
+          "S": 3,
+          "A": 4
+        },
+        "confidence": "medium",
+        "activity": "in_the_wild",
+        "evidence": {
+          "I": {
+            "reason": "已读取邮件，部分租户还暴露了云资源凭据。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "初始凭据获取过程和智能体参与的具体条件尚未核清。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "微软在多个实际租户观察到活动，具体影响受应用授权限制。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "微软确认成功登录和读取邮件。该项仅评估凭据滥用。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+            "label": "微软对 Storm-3429 登录和邮箱访问的调查",
+            "locator": "开篇研判、Campaign timeline、邮箱访问与处置建议",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+            "label": "Microsoft Security 官方订阅",
+            "locator": "对应文章的 pubDate",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "初始凭据如何取得、智能体承担了哪些操作仍不明确，保留可利用性未知。",
+        "consequences": {
+          "potential": "除邮件内容外，部分租户的存储账户密钥和 AKS 集群凭据也被获取。新增的应用凭据可能让攻击者继续访问租户。",
+          "observed": "微软在多个租户中记录到登录活动，还观察到邮件读取和新增凭据。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。微软研判攻击者使用了智能体框架进行自动化。日志能证实访问行为，尚不能确定哪些步骤由智能体完成。受害机构总数未披露。",
+        "score": null
+      }
+    },
+    {
+      "id": "research-arxiv-insightleak",
+      "kind": "research",
+      "risk": "attack",
+      "sourceId": "arxiv",
+      "sourceName": "arXiv（论文作者）",
+      "publishedAt": "2026-12-22",
+      "originalPublishedAt": "2026-12-22",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "InsightLeak",
+        "Federation over Text",
+        "Qwen3-32B",
+        "arXiv:2612.36803"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "InsightLeak 预印本全文",
+      "references": [
+        {
+          "label": "InsightLeak 预印本全文",
+          "url": "https://arxiv.org/html/2612.36803v1",
+          "role": "primary"
+        },
+        {
+          "label": "arXiv 2612.36803v1 提交记录",
+          "url": "https://arxiv.org/abs/2612.36803v1",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [],
+      "title": "InsightLeak 实验显示，共享推理记录可能暴露智能体处理过的任务",
+      "summary": "研究者让服务器从 280 道候选题中判断上传记录对应哪一题。在 Qwen3-32B 实验中，记录与原题语料的连续四词重合率只有 0.32%，BM25 检索仍能为 46.7% 的上传记录匹配到原题。",
+      "tags": [
+        "智能体",
+        "隐私",
+        "受控实验"
+      ],
+      "preconditions": [
+        "服务器能读取单条推理记录，且候选集包含原题。"
+      ],
+      "impact": "即使记录很少照抄原文，接收方仍可能借助特定数字和罕见词识别用户处理过的任务。",
+      "limitations": "实验衡量从已知候选集中认出原题的比例。没有证明能还原任意未知任务，也未报告生产环境泄露。",
+      "recommendation": "上传前尽量删去与任务相关的细节。评估脱敏效果时，测试接收方能否将记录与已知任务对应起来。",
+      "riskAssessment": {
+        "itemId": "research-arxiv-insightleak",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "f064b7bd15aac14683dead0cd926db80121446a6a274c80cdfc8223d7aeabd53",
+        "status": "scored",
+        "dimensions": {
+          "I": 2,
+          "F": 2,
+          "S": 1,
+          "A": 2
+        },
+        "confidence": "medium",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "验证了有限候选集中的任务身份暴露。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需同时掌握单条记录和含原题的候选集。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "所引数字限于指定模型和测试题集。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "A": {
+            "reason": "作者报告了受控匹配实验和随机基线。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://arxiv.org/html/2612.36803v1",
+            "label": "InsightLeak 预印本全文",
+            "locator": "摘要、图 1 与 LiveMathBench 来源匹配实验",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://arxiv.org/abs/2612.36803v1",
+            "label": "arXiv 2612.36803v1 提交记录",
+            "locator": "Submission history",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估共享记录暴露任务身份的风险。",
+        "consequences": {
+          "potential": "即使记录很少照抄原文，接收方仍可能借助特定数字和罕见词识别用户处理过的任务。",
+          "observed": "在这一组实验中，46.7% 的上传记录匹配到原题。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。实验衡量从已知候选集中认出原题的比例。没有证明能还原任意未知任务，也未报告生产环境泄露。",
+        "score": 36
+      }
+    },
+    {
+      "id": "cve-2026-128880",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "ibm",
+      "sourceName": "IBM Security",
+      "publishedAt": "2026-11-26",
+      "originalPublishedAt": "2026-11-26",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "A2A"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "IBM 安全公告 CVE-2026-128880",
+      "references": [
+        {
+          "label": "IBM 安全公告 CVE-2026-128880",
+          "url": "https://www.ibm.com/support/pages/node/7302156",
+          "role": "primary"
+        },
+        {
+          "label": "ContextForge 团队范围修复 #7690",
+          "url": "https://github.com/IBM/mcp-context-forge/pull/7690",
+          "role": "primary"
+        },
+        {
+          "label": "ContextForge 1.1.3 发布说明",
+          "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.3",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-128880 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/128xxx/CVE-2026-128880.json",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [
+        "CVE-2026-128880"
+      ],
+      "externalId": "CVE-2026-128880",
+      "cvePublishedAt": "2026-12-24",
+      "affectedPackages": [
+        {
+          "name": "IBM ContextForge MCP Gateway",
+          "ecosystem": "generic",
+          "affectedRange": ">= 1.0.0, <= 1.1.2",
+          "fixedVersion": "1.1.3",
+          "source": "https://www.ibm.com/support/pages/node/7302156"
+        }
+      ],
+      "title": "IBM ContextForge 的团队令牌可能被用来修改其他团队的 A2A 智能体",
+      "summary": "管理 A2A 智能体时，网关没有落实 API 令牌的团队限制。持有受限令牌的用户可能修改、停用或删除令牌范围以外的智能体。",
+      "tags": [
+        "MCP",
+        "访问控制",
+        "权限管理"
+      ],
+      "preconditions": [
+        "已通过认证，持有团队范围受限的 API 令牌，目标网关登记了其他团队的 A2A 智能体。"
+      ],
+      "impact": "若智能体被改指向不可信服务，已保存的上游凭据可能泄露。IBM 给出的 CVSS 3.1 评分为 8.1。",
+      "limitations": "公告未确认在野利用。跨团队操作与实际取得上游凭据是两种不同后果。",
+      "recommendation": "升级至 1.1.3 或更高版本。检查跨团队变更和上游地址，轮换可能已暴露的凭据。",
+      "riskAssessment": {
+        "itemId": "cve-2026-128880",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "f0e2adc1e24965096e19638c66c33fe6ad3b1b3308e6bca2faf57d09530967ab",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 4,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "若智能体被改指向不可信服务，已保存的上游凭据可能泄露。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "受限令牌即可直接接触管理接口，无需其他用户操作。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限于 IBM 指明的网关版本和上述授权条件。",
+            "sources": [
+              "ref1",
+              "ref4"
+            ]
+          },
+          "A": {
+            "reason": "厂商说明了具体权限检查缺口和后果。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.ibm.com/support/pages/node/7302156",
+            "label": "IBM 安全公告 CVE-2026-128880",
+            "locator": "Summary、Affected Products and Versions、Remediation/Fixes 与缓解措施",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://github.com/IBM/mcp-context-forge/pull/7690",
+            "label": "ContextForge 团队范围修复 #7690",
+            "locator": "创建时间、标题与验证说明",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.3",
+            "label": "ContextForge 1.1.3 发布说明",
+            "locator": "Fixed 中的 A2A agent team scoping",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref4",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/128xxx/CVE-2026-128880.json",
+            "label": "CVE-2026-128880 CNA 记录",
+            "locator": "datePublished、affected 与 descriptions",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估跨团队修改智能体。",
+        "consequences": {
+          "potential": "若智能体被改指向不可信服务，已保存的上游凭据可能泄露。",
+          "observed": "IBM 已说明修复措施，未报告实际利用。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。公告未确认在野利用。跨团队操作与实际取得上游凭据是两种不同后果。",
+        "score": 53
+      }
+    },
+    {
+      "id": "cve-2026-130568",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "ibm",
+      "sourceName": "IBM Security",
+      "publishedAt": "2026-11-25",
+      "originalPublishedAt": "2026-11-25",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "OAuth"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "IBM 安全公告 CVE-2026-130568",
+      "references": [
+        {
+          "label": "IBM 安全公告 CVE-2026-130568",
+          "url": "https://www.ibm.com/support/pages/node/7300253",
+          "role": "primary"
+        },
+        {
+          "label": "ContextForge 1.1.2 发布说明",
+          "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.2",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-130568 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/130xxx/CVE-2026-130568.json",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [
+        "CVE-2026-130568"
+      ],
+      "externalId": "CVE-2026-130568",
+      "cvePublishedAt": "2026-12-24",
+      "affectedPackages": [
+        {
+          "name": "IBM ContextForge MCP Gateway",
+          "ecosystem": "generic",
+          "affectedRange": ">= 1.0.0, <= 1.1.1",
+          "fixedVersion": "1.1.2",
+          "source": "https://www.ibm.com/support/pages/node/7300253"
+        }
+      ],
+      "title": "IBM ContextForge 虚拟服务器可错误信任外部身份，导致用户被冒用",
+      "summary": "有权配置虚拟服务器的用户可以选择外部 OAuth 签发方。网关信任该签发方声明的身份，并将其映射到已有本地账户。",
+      "tags": [
+        "MCP",
+        "访问控制",
+        "身份认证"
+      ],
+      "preconditions": [
+        "能创建或修改虚拟服务器，并能控制其信任的外部身份声明。"
+      ],
+      "impact": "攻击者可能在自己配置的端点冒用平台管理员，执行管理操作或使用他人保存的上游凭据。IBM 给出的 CVSS 3.1 评分为 7.1。",
+      "limitations": "公告未确认在野利用。冒用范围限于该用户配置的端点。",
+      "recommendation": "升级至 1.1.2 或更高版本。复查虚拟服务器的 OAuth 信任设置和管理员审批记录。",
+      "riskAssessment": {
+        "itemId": "cve-2026-130568",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "909f3e51f3fb85540d641d8596749927e41ebb107de0695608e448659f70cadf",
+        "status": "scored",
+        "dimensions": {
+          "I": 4,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "攻击者可能在自己配置的端点冒用平台管理员，执行管理操作或使用他人保存的上游凭据。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要配置虚拟服务器并控制受信任的外部身份声明。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限于 IBM 指明的网关版本和上述授权条件。",
+            "sources": [
+              "ref1",
+              "ref3"
+            ]
+          },
+          "A": {
+            "reason": "厂商说明了具体权限检查缺口和后果。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.ibm.com/support/pages/node/7300253",
+            "label": "IBM 安全公告 CVE-2026-130568",
+            "locator": "Summary、Affected Products and Versions、Remediation/Fixes 与缓解措施",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.2",
+            "label": "ContextForge 1.1.2 发布说明",
+            "locator": "Security & Auth 与 Breaking Changes",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/130xxx/CVE-2026-130568.json",
+            "label": "CVE-2026-130568 CNA 记录",
+            "locator": "datePublished、affected 与 descriptions",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估虚拟服务器上的账户冒用。",
+        "consequences": {
+          "potential": "攻击者可能在自己配置的端点冒用平台管理员，执行管理操作或使用他人保存的上游凭据。",
+          "observed": "IBM 已说明修复措施，未报告实际利用。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。公告未确认在野利用。冒用范围限于该用户配置的端点。",
+        "score": 50
+      }
+    },
+    {
+      "id": "cve-2026-130559",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "ibm",
+      "sourceName": "IBM Security",
+      "publishedAt": "2026-11-16",
+      "originalPublishedAt": "2026-11-16",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "IBM",
+        "ContextForge MCP Gateway",
+        "RBAC"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "IBM 安全公告 CVE-2026-130559",
+      "references": [
+        {
+          "label": "IBM 安全公告 CVE-2026-130559",
+          "url": "https://www.ibm.com/support/pages/node/7300254",
+          "role": "primary"
+        },
+        {
+          "label": "ContextForge 全局授权修复 #7554",
+          "url": "https://github.com/IBM/mcp-context-forge/pull/7554",
+          "role": "primary"
+        },
+        {
+          "label": "ContextForge 1.1.2 发布说明",
+          "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.2",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-130559 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/130xxx/CVE-2026-130559.json",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [
+        "CVE-2026-130559"
+      ],
+      "externalId": "CVE-2026-130559",
+      "cvePublishedAt": "2026-12-24",
+      "affectedPackages": [
+        {
+          "name": "IBM ContextForge MCP Gateway",
+          "ecosystem": "generic",
+          "affectedRange": ">= 1.0.0, <= 1.1.1",
+          "fixedVersion": "1.1.2",
+          "source": "https://www.ibm.com/support/pages/node/7300254"
+        }
+      ],
+      "title": "IBM ContextForge 团队用户管理权限可能被用来授予平台管理员角色",
+      "summary": "网关分配角色时没有核对用户管理权限的作用范围。原本只能管理单个团队的用户可能为自己或他人授予全局角色。",
+      "tags": [
+        "MCP",
+        "访问控制",
+        "权限管理"
+      ],
+      "preconditions": [
+        "登录用户持有团队范围的用户管理权限。"
+      ],
+      "impact": "攻击者可能取得整个平台的管理员权限，跨团队控制用户和角色。IBM 给出的 CVSS 3.1 评分为 7.2。",
+      "limitations": "公告未确认在野利用。普通团队成员是否受影响取决于已获授权。",
+      "recommendation": "升级至 1.1.2 或更高版本。撤销不必要的团队级用户管理授权，核查新增的全局角色和跨团队角色。",
+      "riskAssessment": {
+        "itemId": "cve-2026-130559",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "997814e4c7022a5a43c33b9f5a3f315aec3bea3584be264bcbbe0a698d6696f3",
+        "status": "scored",
+        "dimensions": {
+          "I": 5,
+          "F": 2,
+          "S": 2,
+          "A": 1
+        },
+        "confidence": "high",
+        "activity": "attack_path",
+        "evidence": {
+          "I": {
+            "reason": "攻击者可能取得整个平台的管理员权限，跨团队控制用户和角色。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "依赖预先授予的团队用户管理权限。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限于 IBM 指明的网关版本和上述授权条件。",
+            "sources": [
+              "ref1",
+              "ref4"
+            ]
+          },
+          "A": {
+            "reason": "厂商说明了具体权限检查缺口和后果。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://www.ibm.com/support/pages/node/7300254",
+            "label": "IBM 安全公告 CVE-2026-130559",
+            "locator": "Summary、Affected Products and Versions、Remediation/Fixes 与缓解措施",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://github.com/IBM/mcp-context-forge/pull/7554",
+            "label": "ContextForge 全局授权修复 #7554",
+            "locator": "创建时间与 Summary",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.2",
+            "label": "ContextForge 1.1.2 发布说明",
+            "locator": "Security & Auth 与 Breaking Changes",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref4",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/130xxx/CVE-2026-130559.json",
+            "label": "CVE-2026-130559 CNA 记录",
+            "locator": "datePublished、affected 与 descriptions",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估团队管理权提升到平台级。",
+        "consequences": {
+          "potential": "攻击者可能取得整个平台的管理员权限，跨团队控制用户和角色。",
+          "observed": "IBM 已说明修复措施，未报告实际利用。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。公告未确认在野利用。普通团队成员是否受影响取决于已获授权。",
+        "score": 57
+      }
+    },
+    {
+      "id": "cve-2026-158227",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "publishedAt": "2026-11-27",
+      "originalPublishedAt": "2026-11-27",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "Google",
+        "Agent Mesh",
+        "MCP",
+        "JSON-RPC"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "Google Agent Mesh GHSA-g9hr-vm84-pjjr",
+      "references": [
+        {
+          "label": "Google Agent Mesh GHSA-g9hr-vm84-pjjr",
+          "url": "https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr",
+          "role": "primary"
+        },
+        {
+          "label": "Agent Mesh 0.3.0 发布说明",
+          "url": "https://github.com/google/agentmesh/releases/tag/v0.3.0",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-158227 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158227.json",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [
+        "CVE-2026-158227"
+      ],
+      "externalId": "CVE-2026-158227",
+      "cvePublishedAt": "2026-12-24",
+      "affectedPackages": [
+        {
+          "name": "github.com/google/agentmesh",
+          "ecosystem": "Go",
+          "affectedRange": ">= 0.1.0-rc.9, <= 0.2.0",
+          "fixedVersion": "0.3.0",
+          "source": "https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr"
+        }
+      ],
+      "title": "Google Agent Mesh 与后端解析不一致，可能放行未获授权的 MCP 工具",
+      "summary": "网关和后端对同一请求中的字段名有不同理解。网关判定调用符合任务权限时，后端可能把它识别成另一项工具调用。",
+      "tags": [
+        "MCP",
+        "工具授权",
+        "解析差异"
+      ],
+      "preconditions": [
+        "调用方持有受任务权限限制的有效凭据，且后端与网关对字段名的解析规则不同。"
+      ],
+      "impact": "调用方可能在后端已有权限内使用任务清单以外的工具。",
+      "limitations": "公告验证了解析结果的差异，示例中的工具名仅作占位。没有证据表明真实数据已被删除。",
+      "recommendation": "升级到 0.3.0 或更高版本。检查网关授权记录与后端实际执行的工具是否一致。",
+      "riskAssessment": {
+        "itemId": "cve-2026-158227",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "3999a46187cab9597ea147c420cfc04450cf4970d89c413fa74e3965b2b15bd8",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 2
+        },
+        "confidence": "high",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "可能执行超出任务授权的工具操作。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要有效任务凭据和解析规则不同的后端。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限受影响的 Agent Mesh 版本和相关 MCP 后端。",
+            "sources": [
+              "ref1",
+              "ref3"
+            ]
+          },
+          "A": {
+            "reason": "项目公告展示了对同一输入的解析对照。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/google/agentmesh/security/advisories/GHSA-g9hr-vm84-pjjr",
+            "label": "Google Agent Mesh GHSA-g9hr-vm84-pjjr",
+            "locator": "Summary、Proof of concept、Impact 与版本表",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://github.com/google/agentmesh/releases/tag/v0.3.0",
+            "label": "Agent Mesh 0.3.0 发布说明",
+            "locator": "安全公告表中的 GHSA-g9hr-vm84-pjjr",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158227.json",
+            "label": "CVE-2026-158227 CNA 记录",
+            "locator": "datePublished、affected 与 descriptions",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估工具权限检查和实际调用不一致的风险。",
+        "consequences": {
+          "potential": "调用方可能在后端已有权限内使用任务清单以外的工具。",
+          "observed": "研究者验证了网关与后端的解析差异。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。公告验证了解析结果的差异，示例中的工具名仅作占位。没有证据表明真实数据已被删除。",
+        "score": 47
+      }
+    },
+    {
+      "id": "cve-2026-158811",
+      "kind": "advisory",
+      "risk": "attack",
+      "sourceId": "github",
+      "sourceName": "GitHub Security Advisories",
+      "publishedAt": "2026-10-15",
+      "originalPublishedAt": "2026-10-15",
+      "occurredAt": null,
+      "reviewedAt": "2026-12-24",
+      "entities": [
+        "Archestra Platform",
+        "MCP"
+      ],
+      "evidence": "primary",
+      "evidenceLabel": "Archestra GHSA-mr62-rhg7-9m4v",
+      "references": [
+        {
+          "label": "Archestra GHSA-mr62-rhg7-9m4v",
+          "url": "https://github.com/archestra-ai/archestra/security/advisories/GHSA-mr62-rhg7-9m4v",
+          "role": "primary"
+        },
+        {
+          "label": "Archestra 审批策略修复 #8893",
+          "url": "https://github.com/archestra-ai/archestra/pull/8893",
+          "role": "primary"
+        },
+        {
+          "label": "Archestra Platform 1.3.73 发布说明",
+          "url": "https://github.com/archestra-ai/archestra/releases/tag/platform-v1.3.73",
+          "role": "primary"
+        },
+        {
+          "label": "CVE-2026-158811 CNA 记录",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158811.json",
+          "role": "primary"
+        }
+      ],
+      "cveIds": [
+        "CVE-2026-158811"
+      ],
+      "externalId": "CVE-2026-158811",
+      "cvePublishedAt": "2026-12-23",
+      "affectedPackages": [
+        {
+          "name": "Archestra Platform",
+          "ecosystem": "generic",
+          "affectedRange": ">= 1.0.48, < 1.3.73",
+          "fixedVersion": "1.3.73",
+          "source": "https://github.com/archestra-ai/archestra/security/advisories/GHSA-mr62-rhg7-9m4v"
+        }
+      ],
+      "title": "Archestra 的工具调用同时命中例外和审批规则时，可能跳过人工审批",
+      "summary": "同一次工具调用匹配多条具体策略时，Archestra 只采用先匹配到的规则。若例外规则排在前面，界面上仍能看到的审批要求可能不生效。",
+      "tags": [
+        "智能体",
+        "人工审批",
+        "访问控制"
+      ],
+      "preconditions": [
+        "工具调用同时满足例外和审批条件，且系统先检查例外规则。"
+      ],
+      "impact": "本应等人批准的操作可能直接执行，后果取决于工具权限。",
+      "limitations": "研究者在测试数据库上验证了审批判断函数，没有通过完整 MCP 网关执行端到端测试。未确认在野利用。",
+      "recommendation": "升级到 1.3.73 或更高版本，复查规则重叠的工具，确认命中任一审批要求时都会等待批准。",
+      "riskAssessment": {
+        "itemId": "cve-2026-158811",
+        "ruleVersion": "aso-risk-v1.0",
+        "itemFingerprint": "2fcb828a82d8f0d178969b5b836f3097d6b71951aae0106beb8bbc2ecba79739",
+        "status": "scored",
+        "dimensions": {
+          "I": 3,
+          "F": 2,
+          "S": 2,
+          "A": 2
+        },
+        "confidence": "high",
+        "activity": "controlled_poc",
+        "evidence": {
+          "I": {
+            "reason": "原本需要人工批准的操作可能被放行。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "F": {
+            "reason": "需要策略重叠且例外优先匹配。",
+            "sources": [
+              "ref1"
+            ]
+          },
+          "S": {
+            "reason": "限配置相关策略的 Archestra Platform 实例。",
+            "sources": [
+              "ref1",
+              "ref4"
+            ]
+          },
+          "A": {
+            "reason": "公告明确说明了审批函数和测试数据库的验证范围。",
+            "sources": [
+              "ref1"
+            ]
+          }
+        },
+        "sources": [
+          {
+            "id": "ref1",
+            "kind": "reference",
+            "url": "https://github.com/archestra-ai/archestra/security/advisories/GHSA-mr62-rhg7-9m4v",
+            "label": "Archestra GHSA-mr62-rhg7-9m4v",
+            "locator": "Summary、Impact 与 Scope of our testing",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref2",
+            "kind": "reference",
+            "url": "https://github.com/archestra-ai/archestra/pull/8893",
+            "label": "Archestra 审批策略修复 #8893",
+            "locator": "标题与创建时间",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref3",
+            "kind": "reference",
+            "url": "https://github.com/archestra-ai/archestra/releases/tag/platform-v1.3.73",
+            "label": "Archestra Platform 1.3.73 发布说明",
+            "locator": "policies 修复项",
+            "accessedAt": "2026-12-24"
+          },
+          {
+            "id": "ref4",
+            "kind": "reference",
+            "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/158xxx/CVE-2026-158811.json",
+            "label": "CVE-2026-158811 CNA 记录",
+            "locator": "datePublished、affected 与 descriptions",
+            "accessedAt": "2026-12-24"
+          }
+        ],
+        "reason": "评估重叠策略导致的人工审批缺失。",
+        "consequences": {
+          "potential": "本应等人批准的操作可能直接执行，后果取决于工具权限。",
+          "observed": "受控测试中，审批函数未要求批准。"
+        },
+        "assessedAt": "2026-12-24",
+        "reviewed": false,
+        "reviewNotes": "AI 辅助摘要和自动评估尚未人工复核。研究者在测试数据库上验证了审批判断函数，没有通过完整 MCP 网关执行端到端测试。未确认在野利用。",
+        "score": 47
       }
     }
   ]

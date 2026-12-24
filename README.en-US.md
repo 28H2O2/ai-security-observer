@@ -12,15 +12,15 @@ Current snapshot metrics (governed by the review date in `content/review.json`):
 
 | Metric | Value |
 | --- | --- |
-| Snapshot review date | 2026-12-23 (`Asia/Shanghai`) |
-| Deduplicated entries | 266 (66 real-world incidents / 121 vulnerability advisories / 79 research disclosures) |
-| With primary disclosure | 257 |
-| With explicit CVE IDs | 118 |
+| Snapshot review date | 2026-12-24 (`Asia/Shanghai`) |
+| Deduplicated entries | 274 (67 real-world incidents / 126 vulnerability advisories / 81 research disclosures) |
+| With primary disclosure | 265 |
+| With explicit CVE IDs | 123 |
 | Contributing sources | 58 |
 | Originally from PDF digests | 16 |
-| ASO assessment coverage | 196 scored / 37 insufficient evidence / 33 not applicable / 0 pending |
+| ASO assessment coverage | 202 scored / 38 insufficient evidence / 34 not applicable / 0 pending |
 
-The December 23 review added eight entries. Both Kibana advisories fall on December 23 in Shanghai. DJL, Bifrost and Cursor are filed under their earlier disclosures. The number of devices infected through malicious skills on skills.sh remains unknown. [December 23 review](research/update-2026-12-23.md)
+The December 24 review added eight entries. Microsoft observed Storm-3429 retrieving email. The extent of agent involvement remains unclear. Five vulnerabilities are filed under earlier project disclosures. [December 24 review](research/update-2026-12-24.md)
 
 This dataset is a **human-curated static snapshot**. There is no live scraping, scheduled crawling, online model summarization, or automated fact-checking, and deploying the site never generates new intelligence entries on its own. Dates mark the review snapshot rather than crawler execution time. AI-assisted summaries and scores **have not yet undergone full manual review**.
 
@@ -107,7 +107,7 @@ SITE_URL='https://your-production-domain/' npm run package # production release 
 - [DESIGN.md](DESIGN.md): typography, color, and interaction conventions
 - [docs/aso-risk-score.md](docs/aso-risk-score.md): ASO risk formula, four-dimension anchors, and maintenance workflow
 - [research/site-methodology.md](research/site-methodology.md): source selection, entry schema, and verification rules
-- [research/update-2026-12-23.md](research/update-2026-12-23.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
+- [research/update-2026-12-24.md](research/update-2026-12-24.md): latest content batch and verification scope (`research/update-*.md` tracks earlier batches)
 - [research/risk-assessment-2026-11-04.md](research/risk-assessment-2026-11-04.md): full ASO baseline assessment log
 - Engineering references: [AIHOT](https://github.com/KKKKhazix/AIHOT) (MIT), [AI Safety Radar](https://github.com/nrc-cnrc/ai-safety-radar-securite-ia), and [S33R](https://github.com/clivoa/S33R); this project reuses none of their branding, UI, or backend code
 
